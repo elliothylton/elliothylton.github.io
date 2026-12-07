@@ -89,6 +89,20 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 <body>
 <div class="topbar"></div>
 
+<div id="pwgate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>Portfolio <span>visitors</span></h1>
+    <p>This page is private. Enter the password to continue.</p>
+    <form id="pw-form" autocomplete="off">
+      <label for="pw-input">Password</label>
+      <input id="pw-input" type="password" autocomplete="current-password">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Continue</button>
+    </form>
+    <p id="pw-err" class="fine" style="color:var(--red);display:none">That password isn’t right.</p>
+  </div>
+</div>
+
 <div id="gate" class="wrap gate hidden">
   <div class="card keep">
     <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
@@ -124,7 +138,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
       </div>
       <button class="btn" type="button" id="refresh">Refresh</button>
       <a class="btn" href="https://elliothylton.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a>
-      <button class="btn" type="button" id="signout" title="Forget the API key on this browser">Sign out</button>
+      <button class="btn" type="button" id="signout" title="Forget the password and API key on this browser">Sign out</button>
     </div>
   </header>
 
@@ -327,7 +341,33 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   }));
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => lastSeries.length && chart(lastSeries), 120); });
 
-  if (getKey()) { showApp(); load(); } else { showGate(); }
+  const PW_SALT = 'a13b397e6f291021fc7ab909713a8d15';
+  const PW_HASH = '33360e62d5c5cf4d750673a015daa6072fdf5ddeea5cf41e0cffa14d5e300ae6';
+  const PW_OK = 'statsPwOk';
+  async function pwHash(v) {
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(v), 'PBKDF2', false, ['deriveBits']);
+    const salt = new Uint8Array(PW_SALT.match(/../g).map((x) => parseInt(x, 16)));
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 250000 }, base, 256);
+    return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  function pwPassed() { try { return localStorage.getItem(PW_OK) === PW_HASH.slice(0, 16); } catch (e) { return false; } }
+  function start() {
+    $('pwgate').classList.add('hidden');
+    if (getKey()) { showApp(); load(); } else { showGate(); }
+  }
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('pw-input').value;
+    let ok = false;
+    try { ok = (await pwHash(v)) === PW_HASH; } catch (err) { ok = false; }
+    if (!ok) { $('pw-err').style.display = 'block'; $('pw-input').select(); return; }
+    try { localStorage.setItem(PW_OK, PW_HASH.slice(0, 16)); } catch (err) {}
+    $('pw-input').value = '';
+    start();
+  });
+  $('signout').addEventListener('click', () => { try { localStorage.removeItem(PW_OK); } catch (e) {} $('gate').classList.add('hidden'); $('pw-err').style.display = 'none'; $('pwgate').classList.remove('hidden'); });
+  if (pwPassed()) { start(); } else { $('pwgate').classList.remove('hidden'); setTimeout(() => $('pw-input').focus(), 0); }
 })();
 </script>
 </body>
