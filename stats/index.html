@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio visitors · Elliot Hylton</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--border:#e3e6ea;--border-soft:#eef0f3;
+  --text:#14171c;--body:#3b414a;--dim:#6b7280;--faint:#9aa1ab;
+  --g1:#7048e8;--g2:#2f7fe6;--g3:#15aabf;
+  --grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));
+  --accent:#2f7fe6;--accent-soft:#eaf2fd;--green:#2b8a3e;--red:#c92a2a;
+  --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 56px}
+.topbar{height:4px;background:var(--grad)}
+header.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:36px;height:36px}
+h1{font-family:Outfit,Inter,sans-serif;font-size:28px;line-height:1.15;margin:0;color:var(--text);letter-spacing:-.3px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13px;margin-top:2px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:var(--body);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--grad);border:0;color:#fff;height:40px;padding:0 18px;font-size:14px}
+.btn.primary:hover{filter:brightness(1.05);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.card h2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint)}
+.kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px}
+.kpi .label{font-size:12px;font-weight:600;color:var(--dim)}
+.kpi .value{font-family:Outfit,Inter,sans-serif;font-size:34px;font-weight:700;color:var(--text);line-height:1.1}
+.kpi .note{font-size:12px;color:var(--faint)}
+.kpi.hero .value{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+.chart{position:relative;height:240px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .axis text{font-size:11px;fill:var(--faint)}
+.chart .grid-line{stroke:var(--border-soft)}
+.chart .bar{fill:url(#barGrad);rx:3}
+.chart .bar:hover,.chart .bar.on{fill:var(--g1)}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s}
+.tip b{font-weight:700}
+.list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:6px;overflow:hidden}
+.row .fill{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);border-radius:6px;z-index:0}
+.row .name,.row .num{position:relative;z-index:1}
+.row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500}
+.row .name small{color:var(--faint);font-weight:400;margin-left:6px}
+.row .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--body)}
+.empty{color:var(--faint);font-size:13px;padding:8px 2px}
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ev .tile{border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.ev .tile .t{font-size:12px;color:var(--dim);font-weight:600}
+.ev .tile .v{font-family:Outfit,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-top:2px}
+.status{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.err{background:#fff5f5;border:1px solid #ffc9c9;color:var(--red);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none}
+/* key screen */
+.gate{max-width:460px;margin:10vh auto 0}
+.gate .card{padding:28px}
+.gate h1{font-size:24px;margin-bottom:6px}
+.gate p{margin:0 0 14px;color:var(--body)}
+.gate ol{margin:0 0 18px;padding-left:20px;color:var(--body)}
+.gate ol li{margin:4px 0}
+.gate label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.gate input{width:100%;height:42px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:12px}
+.gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.gate .fine{font-size:12px;color:var(--faint);margin-top:12px}
+.hidden{display:none!important}
+.loading .card:not(.keep){opacity:.55;transition:opacity .2s}
+@media (max-width:980px){.kpi{grid-column:span 6}.span8,.span4,.span6{grid-column:span 12}}
+@media (max-width:520px){.wrap{padding:20px 14px 40px}.grid{gap:12px}.kpi{grid-column:span 6;padding:14px}.kpi .note{font-size:11px}.ev{grid-template-columns:1fr 1fr}h1{font-size:24px}.kpi .value{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div id="gate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>Portfolio <span>visitors</span></h1>
+    <p>Connect your GoatCounter account to see who's visiting your portfolio.</p>
+    <ol>
+      <li>Open <a href="https://elliothylton.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a>.</li>
+      <li>Create a key with only <b>Read statistics</b> ticked.</li>
+      <li>Paste it below.</li>
+    </ol>
+    <form id="key-form" autocomplete="off">
+      <label for="key-input">API key</label>
+      <input id="key-input" type="password" spellcheck="false" autocomplete="off">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Show my stats</button>
+    </form>
+    <p id="gate-err" class="fine" style="color:var(--red);display:none"></p>
+    <p class="fine">Your key is saved only in this browser and is sent only to GoatCounter.</p>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="head">
+    <div>
+      <div class="brand"><img src="../assets/favicon.svg" alt=""><h1>Portfolio <span>visitors</span></h1></div>
+      <div class="sub" id="range-label">&nbsp;</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Date range">
+        <button type="button" data-days="1">Today</button>
+        <button type="button" data-days="7">7 days</button>
+        <button type="button" data-days="30" aria-pressed="true">30 days</button>
+        <button type="button" data-days="90">90 days</button>
+      </div>
+      <button class="btn" type="button" id="refresh">Refresh</button>
+      <a class="btn" href="https://elliothylton.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a>
+      <button class="btn" type="button" id="signout" title="Forget the API key on this browser">Sign out</button>
+    </div>
+  </header>
+
+  <div id="err" class="err"></div>
+
+  <div class="grid" id="grid">
+    <div class="card kpi hero"><span class="label">Visitors</span><span class="value" id="k-visitors">–</span><span class="note" id="k-visitors-note">&nbsp;</span></div>
+    <div class="card kpi"><span class="label">Resume downloads</span><span class="value" id="k-resume">–</span><span class="note">Downloaded or opened the PDF</span></div>
+    <div class="card kpi"><span class="label">Projects unlocked</span><span class="value" id="k-unlock">–</span><span class="note" id="k-unlock-note">Entered the right password</span></div>
+    <div class="card kpi"><span class="label">Reached out</span><span class="value" id="k-contact">–</span><span class="note">Clicked your email or LinkedIn</span></div>
+
+    <div class="card span12"><h2>Visitors per day <small id="chart-note"></small></h2><div class="chart" id="chart"><div class="tip" id="tip"></div></div></div>
+
+    <div class="card span8"><h2>Pages they viewed <small>unique visitors</small></h2><ul class="list" id="pages"></ul></div>
+    <div class="card span4"><h2>Where they came from</h2><ul class="list" id="refs"></ul></div>
+
+    <div class="card span12"><h2>What they did</h2><div class="ev" id="events"></div></div>
+
+    <div class="card span4"><h2>Countries</h2><ul class="list" id="locations"></ul></div>
+    <div class="card span4"><h2>Devices</h2><ul class="list" id="systems"></ul></div>
+    <div class="card span4"><h2>Browsers</h2><ul class="list" id="browsers"></ul></div>
+  </div>
+
+  <p class="sub" style="margin-top:18px">Counts are unique visitors from GoatCounter. Visits from localhost and the Claude preview aren't counted. <span id="updated"></span></p>
+</div>
+
+<script>
+(function () {
+  const SITE = 'https://elliothylton.goatcounter.com';
+  const KEY = 'gcStatsKey';
+  const EVENTS = [
+    { path: 'resume-download', label: 'Downloaded resume' },
+    { path: 'resume-open', label: 'Opened resume PDF' },
+    { path: 'projects-unlocked', label: 'Unlocked projects' },
+    { path: 'password-wrong', label: 'Wrong password tries' },
+    { path: 'email-click', label: 'Clicked email' },
+    { path: 'linkedin-click', label: 'Clicked LinkedIn' },
+  ];
+  const PAGE_NAMES = { '/': 'Home', '/resume': 'Resume' };
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString());
+  let days = 30;
+  let busy = false;
+
+  function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function setKey(k) { try { k ? localStorage.setItem(KEY, k) : localStorage.removeItem(KEY); } catch (e) {} }
+
+  function showGate(msg) {
+    $('app').classList.add('hidden'); $('gate').classList.remove('hidden');
+    const ge = $('gate-err'); ge.textContent = msg || ''; ge.style.display = msg ? 'block' : 'none';
+    setTimeout(() => $('key-input').focus(), 0);
+  }
+  function showApp() { $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function api(path, params) {
+    const u = new URL(SITE + '/api/v0' + path);
+    Object.entries(params || {}).forEach(([k, v]) => u.searchParams.set(k, v));
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } });
+      if (r.status === 429) { await sleep(1100); continue; }
+      if (r.status === 401 || r.status === 403) { const e = new Error('auth'); e.auth = true; throw e; }
+      if (!r.ok) throw new Error('GoatCounter answered ' + r.status + ' for ' + path);
+      return r.json();
+    }
+    throw new Error('GoatCounter is rate limiting; try Refresh in a moment.');
+  }
+
+  function range() {
+    const end = new Date(); end.setMinutes(0, 0, 0); end.setHours(end.getHours() + 1);
+    const start = new Date(end);
+    if (days === 1) { start.setHours(0, 0, 0, 0); } else { start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0); }
+    return { start: start.toISOString(), end: end.toISOString(), s: start, e: end };
+  }
+
+  function list(el, items, opts) {
+    el.textContent = '';
+    if (!items.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No visits yet in this range.'; el.appendChild(li); return; }
+    const max = Math.max(...items.map((x) => x.count), 1);
+    items.slice(0, (opts && opts.max) || 8).forEach((x) => {
+      const li = document.createElement('li'); li.className = 'row';
+      const f = document.createElement('span'); f.className = 'fill'; f.style.width = Math.max(4, (x.count / max) * 100) + '%';
+      const n = document.createElement('span'); n.className = 'name'; n.textContent = x.name || '(unknown)'; n.title = x.name || '';
+      if (x.hint) { const s = document.createElement('small'); s.textContent = x.hint; n.appendChild(s); }
+      const c = document.createElement('span'); c.className = 'num'; c.textContent = fmt(x.count);
+      li.append(f, n, c); el.appendChild(li);
+    });
+  }
+
+  function chart(series) {
+    const box = $('chart'); const tip = $('tip');
+    box.querySelectorAll('svg').forEach((s) => s.remove());
+    const W = box.clientWidth, H = box.clientHeight, pl = 34, pr = 6, pt = 10, pb = 26;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = '<defs><linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fe6"/><stop offset="1" stop-color="#15aabf"/></linearGradient></defs>';
+    const max = Math.max(4, ...series.map((d) => d.v));
+    const step = Math.pow(10, Math.floor(Math.log10(max))) || 1;
+    const top = Math.ceil(max / step) * step;
+    const iw = W - pl - pr, ih = H - pt - pb;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'axis');
+    for (let i = 0; i <= 4; i++) {
+      const val = Math.round((top / 4) * i); const y = pt + ih - (ih * i) / 4;
+      const ln = document.createElementNS(NS, 'line'); ln.setAttribute('x1', pl); ln.setAttribute('x2', W - pr); ln.setAttribute('y1', y); ln.setAttribute('y2', y); ln.setAttribute('class', 'grid-line'); g.appendChild(ln);
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('x', pl - 8); t.setAttribute('y', y + 4); t.setAttribute('text-anchor', 'end'); t.textContent = val; g.appendChild(t);
+    }
+    svg.appendChild(g);
+    const n = series.length || 1; const bw = iw / n; const gap = Math.min(6, bw * 0.25);
+    const every = Math.ceil(n / Math.max(2, Math.floor(iw / 64)));
+    series.forEach((d, i) => {
+      const h = (d.v / top) * ih; const x = pl + i * bw + gap / 2; const y = pt + ih - h;
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', h ? y : pt + ih - 1); r.setAttribute('width', Math.max(1, bw - gap)); r.setAttribute('height', Math.max(1, h)); r.setAttribute('rx', Math.min(3, (bw - gap) / 2)); r.setAttribute('class', 'bar');
+      const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('x', pl + i * bw); hit.setAttribute('y', pt); hit.setAttribute('width', bw); hit.setAttribute('height', ih); hit.setAttribute('fill', 'transparent');
+      const on = () => { r.classList.add('on'); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = fmt(d.v); tip.append(b, document.createTextNode(' visitors · ' + d.label)); tip.style.left = Math.min(W - 60, Math.max(60, x + (bw - gap) / 2)) + 'px'; tip.style.top = (h ? y : pt + ih) + 'px'; tip.style.opacity = 1; };
+      const off = () => { r.classList.remove('on'); tip.style.opacity = 0; };
+      hit.addEventListener('mouseenter', on); hit.addEventListener('mouseleave', off); hit.addEventListener('touchstart', on, { passive: true });
+      svg.append(r, hit);
+      if (i % every === 0) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x + (bw - gap) / 2); t.setAttribute('y', H - 6); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'axis'); t.style.fontSize = '11px'; t.style.fill = '#9aa1ab'; t.textContent = d.short; svg.appendChild(t); }
+    });
+    box.insertBefore(svg, tip);
+  }
+
+  let lastSeries = [];
+  async function load() {
+    if (busy || !getKey()) return; busy = true;
+    $('err').style.display = 'none'; document.body.classList.add('loading');
+    const { start, end, s, e } = range();
+    const opts = { year: 'numeric', month: 'short', day: 'numeric' };
+    $('range-label').textContent = days === 1 ? 'Today, ' + s.toLocaleDateString(undefined, opts) : s.toLocaleDateString(undefined, opts) + ' – ' + new Date(e - 1).toLocaleDateString(undefined, opts);
+    try {
+      const total = await api('/stats/total', { start, end });
+      const hits = await api('/stats/hits', { start, end, limit: 100, group: days === 1 ? 'hour' : 'day' });
+      await sleep(400);
+      const refs = await api('/stats/toprefs', { start, end, limit: 10 });
+      const locs = await api('/stats/locations', { start, end, limit: 10 });
+      await sleep(400);
+      const syss = await api('/stats/systems', { start, end, limit: 10 });
+      const brws = await api('/stats/browsers', { start, end, limit: 10 });
+
+      const all = (hits.hits || []);
+      const pages = all.filter((h) => !h.event);
+      const evs = all.filter((h) => h.event);
+      const evCount = (p) => { const h = evs.find((x) => x.path === p || x.path === '/' + p); return h ? h.count : 0; };
+
+      const visitors = (total.total || 0) - (total.total_events || 0);
+      $('k-visitors').textContent = fmt(Math.max(0, visitors));
+      const stats = total.stats || [];
+      const avg = stats.length ? visitors / Math.max(1, days) : 0;
+      $('k-visitors-note').textContent = days === 1 ? 'So far today' : fmt(Math.round(avg * 10) / 10) + ' per day on average';
+      $('k-resume').textContent = fmt(evCount('resume-download') + evCount('resume-open'));
+      const unl = evCount('projects-unlocked'), wrong = evCount('password-wrong');
+      $('k-unlock').textContent = fmt(unl);
+      $('k-unlock-note').textContent = wrong ? fmt(wrong) + ' wrong password ' + (wrong === 1 ? 'try' : 'tries') : 'Entered the right password';
+      $('k-contact').textContent = fmt(evCount('email-click') + evCount('linkedin-click'));
+
+      // per-day (or per-hour today) visitors from page hits
+      let series;
+      if (days === 1) {
+        const hours = new Array(24).fill(0);
+        stats.forEach((d) => (d.hourly || []).forEach((v, i) => { hours[i] += v; }));
+        series = hours.map((v, i) => ({ v, label: (i % 12 || 12) + (i < 12 ? ' AM' : ' PM') + ' UTC', short: i % 6 === 0 ? String(i).padStart(2, '0') + ':00' : '' }));
+        $('chart-note').textContent = 'by hour, UTC';
+      } else {
+        const byDay = {}; stats.forEach((d) => { byDay[d.day] = (d.daily || 0); });
+        series = [];
+        const d0 = new Date(s); for (let i = 0; i < days; i++) { const d = new Date(d0); d.setDate(d0.getDate() + i); const k = d.toISOString().slice(0, 10); const kl = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          series.push({ v: byDay[kl] != null ? byDay[kl] : (byDay[k] || 0), label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), short: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) }); }
+        $('chart-note').textContent = 'includes events';
+      }
+      lastSeries = series; chart(series);
+
+      list($('pages'), pages.map((h) => ({ name: h.title && h.title !== h.path ? h.title : (PAGE_NAMES[h.path] || h.path), hint: h.path, count: h.count })), { max: 10 });
+      list($('refs'), (refs.stats || []).map((x) => ({ name: x.name || 'Direct / unknown', count: x.count })));
+      list($('locations'), (locs.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
+      list($('systems'), (syss.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
+      list($('browsers'), (brws.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
+
+      const evBox = $('events'); evBox.textContent = '';
+      EVENTS.forEach((ev) => { const t = document.createElement('div'); t.className = 'tile'; const a = document.createElement('div'); a.className = 't'; a.textContent = ev.label; const b = document.createElement('div'); b.className = 'v'; b.textContent = fmt(evCount(ev.path)); t.append(a, b); evBox.appendChild(t); });
+
+      $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.';
+    } catch (err) {
+      if (err.auth) { setKey(''); showGate('That key didn’t work. Check it has Read statistics access and paste it again.'); }
+      else { const el = $('err'); el.textContent = 'Couldn’t load your stats: ' + (err.message || err) + '. Try Refresh.'; el.style.display = 'block'; }
+    } finally { busy = false; document.body.classList.remove('loading'); }
+  }
+
+  $('key-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const k = $('key-input').value.trim();
+    if (!k) { showGate('Paste your API key first.'); return; }
+    setKey(k); $('key-input').value = ''; showApp(); load();
+  });
+  $('signout').addEventListener('click', () => { setKey(''); showGate(); });
+  $('refresh').addEventListener('click', load);
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    days = +b.dataset.days; load();
+  }));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => lastSeries.length && chart(lastSeries), 120); });
+
+  if (getKey()) { showApp(); load(); } else { showGate(); }
+})();
+</script>
+</body>
+</html>
