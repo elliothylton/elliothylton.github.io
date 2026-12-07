@@ -123,6 +123,18 @@ a:hover{color:var(--accent-hover)}
 .proj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px}
 .proj-head h2{margin:0;font-family:var(--mantine-font-family-display);font-size:26px;font-weight:700;letter-spacing:-0.4px;line-height:1.2;color:var(--text-heading)}
 .proj-head p{margin:4px 0 0;font-size:14px;color:var(--text-dimmed)}
+.lock-card{display:flex;flex-direction:column;gap:12px}
+.lock-badge{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7))}
+.lock-title{font-family:var(--mantine-font-family-display);font-size:24px;font-weight:700;line-height:1.25;margin:4px 0 0;color:var(--text-heading)}
+.lock-sub{font-size:14px;line-height:1.55;margin:0 0 4px;color:var(--text-body)}
+.lock-sub a{color:var(--mantine-color-blue-7)}
+.lock-label{font-size:13px;font-weight:600;color:var(--text-heading)}
+.lock-input{height:40px;padding:0 12px;font:inherit;font-size:15px;border:1px solid var(--border-default);border-radius:6px;background:var(--surface-card,#fff);color:var(--text-body)}
+.lock-input:focus{outline:2px solid var(--mantine-color-blue-5);outline-offset:1px;border-color:transparent}
+.lock-input[data-error="true"]{border-color:var(--mantine-color-red-6)}
+.lock-error{min-height:18px;margin:-4px 0 0;font-size:13px;color:var(--mantine-color-red-7)}
+.pc-media[data-locked="true"] .pc-nav,.pc-media[data-locked="true"] .pc-count{display:none!important}
+.pc-tag.pc-lock{display:inline-flex;align-items:center;gap:5px}
 .pc-media{position:relative;height:232px;border-radius:10px;overflow:hidden;border:1px solid var(--border-default);background:#0b1430}
 .pc-track{display:flex;height:100%;transition:transform 360ms cubic-bezier(.2,.7,.2,1)}
 .pc-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
@@ -327,10 +339,10 @@ a:hover{color:var(--accent-hover)}
 <div class="pc" style="grid-column:span 4;min-width:0;display:grid;border-radius:10px;transition:box-shadow 100ms ease" style-hover="background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7));padding:2px;margin:-2px;box-shadow:var(--mantine-shadow-md)">
 <x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="md" hint-size="100%,360px">
 <a href="{{ p.href }}" onClick="{{ p.onClick }}" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;border-radius:4px">
-<div class="pc-media" data-idx="0">
+<div class="pc-media" data-idx="0" data-locked="{{ p.lockedAttr }}">
 <div class="pc-track">
 <div class="pc-slide pc-cover" style="{{ p.coverStyle }}">
-<span class="pc-tags"><span class="pc-tag">{{ p.tagline }}</span></span>
+<span class="pc-tags"><span class="pc-tag">{{ p.tagline }}</span><sc-if value="{{ p.locked }}" hint-placeholder-val="{{ false }}"><span class="pc-tag pc-lock"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Password protected</span></sc-if></span>
 <img class="pc-back" src="{{ p.back }}" alt="" loading="lazy">
 <img class="pc-front" src="{{ p.front }}" alt="{{ p.title }}">
 </div>
@@ -501,6 +513,24 @@ a:hover{color:var(--accent-hover)}
 </div>
 </x-import>
 </div>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isLocked }}" hint-placeholder-val="{{ false }}">
+<main class="lock-page" style="padding:32px;display:flex;justify-content:center;align-items:flex-start">
+<div style="width:100%;max-width:440px;margin-top:8vh">
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="xl" hint-size="100%,300px">
+<form id="pw-form" class="lock-card" autocomplete="off">
+<span class="lock-badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+<h2 class="lock-title">{{ lockTitle }}</h2>
+<p class="lock-sub">My case studies are password protected. Enter the password to view all projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request access.</p>
+<label class="lock-label" for="pw-input">Password</label>
+<input id="pw-input" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="pw-error" data-error="{{ pwErrorAttr }}">
+<p id="pw-error" class="lock-error" role="alert">{{ pwError }}</p>
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" type="submit" variant="filled" fullWidth="{{ true }}" rightIcon="arrow-right" hint-size="100%,36px">Unlock projects</x-import>
+</form>
+</x-import>
 </div>
 </main>
 </sc-if>
@@ -921,6 +951,7 @@ const caseView = (c) => Object.assign({ hasStats: false }, c, {
   heroIsImage: !c.heroVideo,
   shots: c.shots.map((x) => Object.assign({ isVideo: !!x.video, isImage: !x.video }, x)),
 });
+const PW_HASH = '2f1d94cdb41b61fc747cf6d59c5a6cec02eba619b445227b08986196927aaca4';
 const PH = 'Placeholder \u2014 ';
 
 const TOOLS = [
@@ -1045,7 +1076,7 @@ const NAV = [
 const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6'];
 
 class Component extends DCLogic {
-  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '' };
+  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', unlocked: (() => { try { return localStorage.getItem('pfUnlocked') === '1'; } catch (e) { return false; } })(), pwError: '' };
 
   downloadResume(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -1092,7 +1123,33 @@ class Component extends DCLogic {
     if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'eh-city', name }, '*');
   }
 
+  async tryUnlock(value) {
+    const v = String(value || '').trim().toLowerCase();
+    if (!v) { this.setState({ pwError: 'Enter the password.' }); return; }
+    let hex = '';
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) { /* noop */ }
+    if (hex === PW_HASH) {
+      try { localStorage.setItem('pfUnlocked', '1'); } catch (e) { /* noop */ }
+      this.setState({ unlocked: true, pwError: '' });
+      window.scrollTo(0, 0);
+    } else {
+      this.setState({ pwError: 'That password isn\u2019t right. Try again.' });
+      const el = document.getElementById('pw-input');
+      if (el) { el.select(); }
+    }
+  }
+
   componentDidMount() {
+    this.onPwSubmit = (e) => {
+      if (!e.target || e.target.id !== 'pw-form') return;
+      e.preventDefault();
+      const el = document.getElementById('pw-input');
+      this.tryUnlock(el ? el.value : '');
+    };
+    document.addEventListener('submit', this.onPwSubmit);
     this.onMapMsg = (e) => {
       const d = e && e.data;
       if (d && d.type === 'eh-city-state') this.setState({ city: typeof d.name === 'string' ? d.name : '' });
@@ -1226,8 +1283,12 @@ class Component extends DCLogic {
       companyBlurb: this.state.company >= 0 ? COMPANIES[this.state.company].blurb : '',
       isResume: view === 'resume',
       isProject: projectNum > 0,
-      isGenericProject: projectNum > 0 && !CASES[projectNum],
-      isCase: !!CASES[projectNum],
+      isGenericProject: this.state.unlocked && projectNum > 0 && !CASES[projectNum],
+      isCase: this.state.unlocked && !!CASES[projectNum],
+      isLocked: !this.state.unlocked && projectNum > 0,
+      lockTitle: (CASES[projectNum] && CASES[projectNum].title) || 'Projects',
+      pwError: this.state.pwError,
+      pwErrorAttr: this.state.pwError ? 'true' : 'false',
       cs: caseView(CASES[projectNum] || CASES[5]),
       projectTitle: PROJECT_NAMES[(projectNum || 1) - 1],
       heroSlot: 'p' + (projectNum || 1) + '-hero',
@@ -1317,8 +1378,10 @@ class Component extends DCLogic {
         coverStyle: '--pc-grad:' + ((CARD_ART[n] || {}).grad || '#0b1430'),
         front: (CARD_ART[n] || {}).front || PROJECT_IMAGES[n - 1],
         back: (CARD_ART[n] || {}).back || PROJECT_IMAGES[n - 1],
-        shots: ((CASES[n] && CASES[n].shots) || []).map((x) => x.src),
-        count: 1 + (((CASES[n] && CASES[n].shots) || []).length),
+        shots: this.state.unlocked ? ((CASES[n] && CASES[n].shots) || []).map((x) => x.src) : [],
+        count: this.state.unlocked ? 1 + (((CASES[n] && CASES[n].shots) || []).length) : 1,
+        locked: !this.state.unlocked,
+        lockedAttr: this.state.unlocked ? 'false' : 'true',
       })),
       aboutSections: ABOUT_SECTIONS,
       topSkills: ['Wireframing', 'User experience (UX)', 'User interface design'],
