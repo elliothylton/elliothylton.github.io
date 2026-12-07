@@ -1243,7 +1243,7 @@ class Component extends DCLogic {
         label: l.label,
         href: '#' + l.key,
         onClick: this.go(l.key),
-        mask: "url('" + (((window.__ICONS || {})[l.icon]) || ('assets/icons/' + l.icon + '.svg')) + "')",
+        mask: "url('assets/icons/" + l.icon + ".svg')",
         style: linkStyle(view === l.key),
         current: view === l.key ? 'page' : undefined,
       })),
