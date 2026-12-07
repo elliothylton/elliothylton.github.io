@@ -1,0 +1,36 @@
+/* Dashboard-facing aliases. Every value resolves to a Mantine variable, so both color
+   schemes work with no extra rules. Use these in new work; use the raw --mantine-* scales
+   only when you need a specific step. */
+:root {
+  --surface-page: var(--mantine-color-body);
+  --surface-card: var(--mantine-color-body);
+  --surface-subtle: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+  --surface-shell: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8));
+  --surface-hover: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+
+  --border-default: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  --border-subtle: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-7));
+
+  --text-heading: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+  --text-body: var(--mantine-color-text);
+  --text-dimmed: var(--mantine-color-dimmed);
+  --text-nav: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
+  --text-icon: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+  --text-icon-quiet: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3));
+
+  --accent: var(--mantine-primary-color-filled);
+  --accent-hover: var(--mantine-primary-color-filled-hover);
+  --accent-contrast: var(--mantine-primary-color-contrast);
+  --accent-soft: var(--mantine-primary-color-light);
+  --accent-soft-hover: var(--mantine-primary-color-light-hover);
+  --accent-soft-text: var(--mantine-primary-color-light-color);
+
+  --positive: var(--mantine-color-teal-6);
+  --negative: var(--mantine-color-red-6);
+  --warning: var(--mantine-color-yellow-6);
+
+  --focus-ring: 2px solid var(--mantine-primary-color-filled);
+  --focus-ring-offset: 2px;
+  --transition-fast: 50ms ease; /* @kind other */
+  --transition-base: 100ms ease; /* @kind other */
+}

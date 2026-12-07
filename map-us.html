@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Locations</title>
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<style>
+  html,body{margin:0;overflow:hidden;background:transparent;font-family:var(--mantine-font-family,-apple-system,sans-serif)}
+  #map{width:100%;height:100vh}
+  svg{display:block;overflow:hidden}
+  .label{font-size:12px;font-weight:700;fill:var(--text-heading,#212529);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  @media (max-width:360px){.label{font-size:11px}}
+  .city{cursor:pointer;outline:none}
+  .city:focus-visible .pin{stroke:#ffd43b;stroke-width:3}
+  .city.on .pin{fill:#1971c2}
+  #info{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.96);border:1px solid #dee2e6;box-shadow:0 10px 24px -14px rgba(0,0,0,.45);font-size:12.5px;line-height:1.45;color:#343a40;opacity:0;transform:translateY(8px);transition:opacity 220ms ease,transform 220ms ease;pointer-events:none}
+  #info.show{opacity:1;transform:none;pointer-events:auto}
+  #info strong{display:block;font-size:14px;color:#212529;margin-bottom:2px}
+  #info button{position:absolute;top:6px;right:6px;border:0;background:#f1f3f5;color:#495057;border-radius:6px;font:inherit;font-size:11px;font-weight:600;padding:3px 8px;cursor:pointer}
+  #hint{display:none;position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:11px;color:#868e96;transition:opacity 200ms ease}
+  @media (prefers-reduced-motion:reduce){#info{transition:none}}
+</style>
+</head>
+<body>
+<div id="map" role="img" aria-label="Map of the continental United States with Seattle and Los Angeles marked"></div>
+<div id="info" role="status" aria-live="polite"><button type="button" id="back">Back to map</button><strong id="info-t"></strong><span id="info-b"></span></div>
+<div id="hint">Select a city to zoom in</div>
+<script>
+const CITIES = [
+  { name: 'Seattle', coords: [-122.3321, 47.6062], dx: 14, dy: -14, anchor: 'start', blurb: 'Home base in Seattle, near Microsoft\u2019s Redmond campus.' },
+  { name: 'Los Angeles', coords: [-118.2437, 34.0522], dx: -14, dy: -14, anchor: 'end', blurb: 'My second base, in Los Angeles.' }
+];
+
+const PIN = 'M0,0 C-6,-9 -8.5,-12.5 -8.5,-16.5 A8.5,8.5 0 1,1 8.5,-16.5 C8.5,-12.5 6,-9 0,0 Z';
+
+function lower48(feature) {
+  const polys = (feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates : [feature.geometry.coordinates])
+    .filter(poly => poly[0].every(([lon, lat]) => lon > -128 && lon < -64 && lat > 22 && lat < 51));
+  return { type: 'Feature', geometry: { type: 'MultiPolygon', coordinates: polys } };
+}
+
+async function draw() {
+  const el = document.getElementById('map');
+  const w = el.clientWidth || 520;
+  const h = el.clientHeight || 300;
+  const PAD = { l: 58, r: 58, t: 30, b: 22 };
+  const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')).json();
+  const countries = topojson.feature(topo, topo.objects.countries);
+  const usa = lower48(countries.features.find(f => f.properties.name === 'United States of America'));
+
+  const projection = d3.geoConicConformal()
+    .parallels([33, 45])
+    .rotate([96, 0])
+    .fitExtent([[PAD.l, PAD.t], [Math.max(PAD.l + 10, w - PAD.r), Math.max(PAD.t + 10, h - PAD.b)]], usa);
+  const path = d3.geoPath(projection);
+
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h);
+  const root = svg.append('g');
+
+  root.append('path')
+    .datum(usa)
+    .attr('d', path)
+    .attr('fill', 'var(--accent, #228be6)')
+    .attr('fill-opacity', 0.14)
+    .attr('stroke', 'var(--accent, #228be6)')
+    .attr('stroke-width', 1.25)
+    .attr('vector-effect', 'non-scaling-stroke')
+    .attr('stroke-linejoin', 'round');
+
+  const pts = CITIES.map(c => ({ ...c, xy: projection(c.coords) })).filter(c => c.xy);
+
+  const g = root.selectAll('g.city').data(pts).join('g')
+    .attr('class', 'city')
+    .attr('tabindex', 0)
+    .attr('role', 'button')
+    .attr('aria-label', d => 'Zoom in on ' + d.name)
+    .attr('transform', d => 'translate(' + d.xy + ')');
+
+  g.append('rect').attr('x', -16).attr('y', -34).attr('width', 32).attr('height', 38).attr('fill', 'transparent');
+  g.append('ellipse').attr('rx', 5).attr('ry', 1.8)
+    .attr('fill', 'var(--text-heading, #212529)').attr('opacity', 0.14);
+  g.append('path').attr('class', 'pin').attr('d', PIN)
+    .attr('fill', '#0b3d69')
+    .attr('stroke', 'var(--surface-card, #fff)')
+    .attr('stroke-width', 1.5);
+  g.append('circle').attr('cy', -16.5).attr('r', 3)
+    .attr('fill', '#fff');
+  const labels = g.append('text').attr('class', 'label')
+    .attr('x', d => d.dx).attr('y', d => d.dy)
+    .attr('text-anchor', d => d.anchor)
+    .attr('dominant-baseline', 'middle')
+    .text(d => d.name);
+
+  // Keep every label fully inside the viewport: flip side, then clamp.
+  labels.each(function (d) {
+    const M = 4;
+    let box = this.getBoundingClientRect();
+    const host = el.getBoundingClientRect();
+    const overRight = box.right - (host.right - M);
+    const overLeft = (host.left + M) - box.left;
+    if (overRight > 0 || overLeft > 0) {
+      const flipped = d.anchor === 'start' ? 'end' : 'start';
+      d3.select(this).attr('text-anchor', flipped).attr('x', -d.dx);
+      box = this.getBoundingClientRect();
+      const stillRight = box.right - (host.right - M);
+      const stillLeft = (host.left + M) - box.left;
+      if (stillRight > 0) d3.select(this).attr('x', +d3.select(this).attr('x') - stillRight);
+      else if (stillLeft > 0) d3.select(this).attr('x', +d3.select(this).attr('x') + stillLeft);
+    }
+    box = this.getBoundingClientRect();
+    const overTop = (host.top + M) - box.top;
+    if (overTop > 0) d3.select(this).attr('y', +d3.select(this).attr('y') + overTop + 20);
+    const overBottom = box.bottom - (host.bottom - M);
+    if (overBottom > 0) d3.select(this).attr('y', +d3.select(this).attr('y') - overBottom);
+  });
+
+  const info = document.getElementById('info');
+  const hint = document.getElementById('hint');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const K = 3.2;
+  let cur = null;
+  function zoomTo(d) {
+    cur = d;
+    const k = d ? K : 1;
+    const tx = d ? w / 2 - k * d.xy[0] : 0;
+    const ty = d ? h * 0.36 - k * d.xy[1] : 0;
+    const t = svg.transition().duration(reduce ? 0 : 650).ease(d3.easeCubicInOut);
+    t.select('g').attr('transform', 'translate(' + tx + ',' + ty + ') scale(' + k + ')');
+    g.transition(t).attr('transform', c => 'translate(' + c.xy + ') scale(' + (1 / k) + ')');
+    g.classed('on', c => d && c.name === d.name);
+    if (d) {
+      document.getElementById('info-t').textContent = d.name;
+      document.getElementById('info-b').textContent = d.blurb;
+      info.classList.add('show'); hint.style.opacity = 0;
+    } else { info.classList.remove('show'); hint.style.opacity = 1; }
+    try { parent.postMessage({ type: 'eh-city-state', name: d ? d.name : '' }, '*'); } catch (err) {}
+  }
+  g.on('click', (e, d) => { e.stopPropagation(); zoomTo(cur && cur.name === d.name ? null : d); })
+   .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoomTo(cur && cur.name === d.name ? null : d); } });
+  svg.on('click', () => { if (cur) zoomTo(null); });
+  document.getElementById('back').onclick = (e) => { e.stopPropagation(); zoomTo(null); };
+  document.onkeydown = (e) => { if (e.key === 'Escape' && cur) zoomTo(null); };
+  window.onmessage = (e) => {
+    const m = e && e.data;
+    if (!m || m.type !== 'eh-city') return;
+    const d = pts.find((c) => c.name === m.name);
+    if (d) zoomTo(cur && cur.name === d.name ? null : d);
+  };
+}
+
+let pending;
+function redraw() {
+  clearTimeout(pending);
+  pending = setTimeout(() => {
+    document.querySelectorAll('#map svg').forEach(n => n.remove());
+    draw();
+  }, 80);
+}
+draw();
+new ResizeObserver(redraw).observe(document.getElementById('map'));
+</script>
+</body>
+</html>

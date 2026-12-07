@@ -1,0 +1,1461 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/auth/**",
+              "components/banners/**",
+              "components/blog/**",
+              "components/buttons/**",
+              "components/cards/**",
+              "components/core/**",
+              "components/dnd/**",
+              "components/errors/**",
+              "components/footers/**",
+              "components/forms/**",
+              "components/marketing/**",
+              "components/navigation/**",
+              "components/patterns/**",
+              "components/stats/**",
+              "components/tables/**",
+              "components/users/**",
+              "ui_kits/dashboard/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Outfit))/i]",
+        "message": "Font not provided by the design system. Available: Outfit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|variant|size|label|key|ref|className|style|children)$/]",
+        "message": "<ActionIcon> doesn't accept that prop. Declared props: icon, variant, size, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionIcon'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|filled|light|subtle)$/]",
+        "message": "<ActionIcon> variant must be one of 'default' | 'filled' | 'light' | 'subtle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionIcon'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<ActionIcon> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionsGridItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|icon|color|key|ref|className|style|children)$/]",
+        "message": "<ActionsGridItem> doesn't accept that prop. Declared props: title, icon, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionToggle'] > JSXAttribute > JSXIdentifier[name!=/^(?:scheme|onChange|target|key|ref|className|style|children)$/]",
+        "message": "<ActionToggle> doesn't accept that prop. Declared props: scheme, onChange, target."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ActionToggle'] > JSXAttribute[name.name='scheme'] > Literal[value!=/^(?:light|dark)$/]",
+        "message": "<ActionToggle> scheme must be one of 'light' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArticleCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|badge|title|description|authorName|authorAvatar|href|key|ref|className|style|children)$/]",
+        "message": "<ArticleCard> doesn't accept that prop. Declared props: image, badge, title, description, authorName, authorAvatar, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArticleCardFooter'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|category|title|authorName|authorAvatar|postedTime|footer|key|ref|className|style|children)$/]",
+        "message": "<ArticleCardFooter> doesn't accept that prop. Declared props: image, category, title, authorName, authorAvatar, postedTime, footer."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArticleCardImage'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|category|title|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<ArticleCardImage> doesn't accept that prop. Declared props: image, category, title, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ArticleCardVertical'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|category|title|authorName|authorAvatar|date|key|ref|className|style|children)$/]",
+        "message": "<ArticleCardVertical> doesn't accept that prop. Declared props: image, category, title, authorName, authorAvatar, date."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AuthenticationTitle'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|switchPrompt|switchLabel|onSwitch|onSubmit|key|ref|className|style|children)$/]",
+        "message": "<AuthenticationTitle> doesn't accept that prop. Declared props: title, switchPrompt, switchLabel, onSwitch, onSubmit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Avatar'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|size|initials|key|ref|className|style|children)$/]",
+        "message": "<Avatar> doesn't accept that prop. Declared props: src, alt, size, initials."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|tone|size|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: variant, tone, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:filled|light|outline)$/]",
+        "message": "<Badge> variant must be one of 'filled' | 'light' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:blue|teal|red|gray)$/]",
+        "message": "<Badge> tone must be one of 'blue' | 'teal' | 'red' | 'gray'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<Badge> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BadgeCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|tag|description|featuresLabel|features|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<BadgeCard> doesn't accept that prop. Declared props: image, title, tag, description, featuresLabel, features, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|leftIcon|rightIcon|fullWidth|component|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, leftIcon, rightIcon, fullWidth, component."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:filled|light|default|outline|subtle)$/]",
+        "message": "<Button> variant must be one of 'filled' | 'light' | 'default' | 'outline' | 'subtle'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:xs|sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'xs' | 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='component'] > Literal[value!=/^(?:button|a)$/]",
+        "message": "<Button> component must be one of 'button' | 'a'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ButtonProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:idleLabel|activeLabel|doneLabel|duration|onComplete|key|ref|className|style|children)$/]",
+        "message": "<ButtonProgress> doesn't accept that prop. Declared props: idleLabel, activeLabel, doneLabel, duration, onComplete."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CardGradient'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|description|key|ref|className|style|children)$/]",
+        "message": "<CardGradient> doesn't accept that prop. Declared props: icon, title, description."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CardWithStats'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|completedLabel|percent|description|stats|key|ref|className|style|children)$/]",
+        "message": "<CardWithStats> doesn't accept that prop. Declared props: image, title, completedLabel, percent, description, stats."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Checkbox'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|key|ref|className|style|children)$/]",
+        "message": "<Checkbox> doesn't accept that prop. Declared props: label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CheckboxCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|checked|defaultChecked|onChange|key|ref|className|style|children)$/]",
+        "message": "<CheckboxCard> doesn't accept that prop. Declared props: title, description, checked, defaultChecked, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Comment'] > JSXAttribute > JSXIdentifier[name!=/^(?:author|avatar|time|html|withBorder|key|ref|className|style|children)$/]",
+        "message": "<Comment> doesn't accept that prop. Declared props: author, avatar, time, html, withBorder."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CookiesBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|onClose|onPreferences|onAccept|key|ref|className|style|children)$/]",
+        "message": "<CookiesBanner> doesn't accept that prop. Declared props: title, description, onClose, onPreferences, onAccept."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|sortable|render|key|ref|className|style|children)$/]",
+        "message": "<DataTableColumn> doesn't accept that prop. Declared props: key, label, sortable, render."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DndListItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:id|symbol|name|meta|key|ref|className|style|children)$/]",
+        "message": "<DndListItem> doesn't accept that prop. Declared props: id, symbol, name, meta."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DoubleHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|secondaryLinks|mainLinks|active|onNavigate|key|ref|className|style|children)$/]",
+        "message": "<DoubleHeader> doesn't accept that prop. Declared props: brand, secondaryLinks, mainLinks, active, onNavigate."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DoubleNavbar'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|sections|activeSection|links|activeLink|onSection|onLink|key|ref|className|style|children)$/]",
+        "message": "<DoubleNavbar> doesn't accept that prop. Declared props: brand, sections, activeSection, links, activeLink, onSection, onLink."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Dropzone'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|actionLabel|onFiles|key|ref|className|style|children)$/]",
+        "message": "<Dropzone> doesn't accept that prop. Declared props: title, description, actionLabel, onFiles."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EmailBanner'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|subtitle|description|actionLabel|image|onSubmit|key|ref|className|style|children)$/]",
+        "message": "<EmailBanner> doesn't accept that prop. Declared props: title, subtitle, description, actionLabel, image, onSubmit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ErrorPage'] > JSXAttribute > JSXIdentifier[name!=/^(?:code|title|description|actionLabel|onAction|variant|key|ref|className|style|children)$/]",
+        "message": "<ErrorPage> doesn't accept that prop. Declared props: code, title, description, actionLabel, onAction, variant."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ErrorPage'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:light|filled)$/]",
+        "message": "<ErrorPage> variant must be one of 'light' | 'filled'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FaqSimple'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|items|key|ref|className|style|children)$/]",
+        "message": "<FaqSimple> doesn't accept that prop. Declared props: title, items."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FeaturesCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|subtitle|tag|featuresLabel|features|price|priceUnit|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<FeaturesCard> doesn't accept that prop. Declared props: image, title, subtitle, tag, featuresLabel, features, price, priceUnit, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FeaturesCards'] > JSXAttribute > JSXIdentifier[name!=/^(?:badge|title|description|features|key|ref|className|style|children)$/]",
+        "message": "<FeaturesCards> doesn't accept that prop. Declared props: badge, title, description, features."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FeaturesGrid'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|features|columns|key|ref|className|style|children)$/]",
+        "message": "<FeaturesGrid> doesn't accept that prop. Declared props: title, description, features, columns."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FloatingLabelInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|required|key|ref|className|style|children)$/]",
+        "message": "<FloatingLabelInput> doesn't accept that prop. Declared props: label, required."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterCentered'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|links|social|key|ref|className|style|children)$/]",
+        "message": "<FooterCentered> doesn't accept that prop. Declared props: brand, links, social."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterLinks'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|description|groups|copyright|social|key|ref|className|style|children)$/]",
+        "message": "<FooterLinks> doesn't accept that prop. Declared props: brand, description, groups, copyright, social."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FooterSimple'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|links|key|ref|className|style|children)$/]",
+        "message": "<FooterSimple> doesn't accept that prop. Declared props: brand, links."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GetInTouch'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|onSubmit|key|ref|className|style|children)$/]",
+        "message": "<GetInTouch> doesn't accept that prop. Declared props: title, onSubmit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Header'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|links|active|onNavigate|withSearch|right|key|ref|className|style|children)$/]",
+        "message": "<Header> doesn't accept that prop. Declared props: brand, links, active, onNavigate, withSearch, right."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeaderTabs'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|user|tabs|active|onChange|key|ref|className|style|children)$/]",
+        "message": "<HeaderTabs> doesn't accept that prop. Declared props: brand, user, tabs, active, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeroBullets'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|highlight|description|bullets|primaryLabel|secondaryLabel|image|key|ref|className|style|children)$/]",
+        "message": "<HeroBullets> doesn't accept that prop. Declared props: title, highlight, description, bullets, primaryLabel, secondaryLabel, image."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeroImageBackground'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|highlight|description|primaryLabel|secondaryLabel|key|ref|className|style|children)$/]",
+        "message": "<HeroImageBackground> doesn't accept that prop. Declared props: image, title, highlight, description, primaryLabel, secondaryLabel."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeroTitle'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|gradientWord|description|primaryLabel|secondaryLabel|key|ref|className|style|children)$/]",
+        "message": "<HeroTitle> doesn't accept that prop. Declared props: title, gradientWord, description, primaryLabel, secondaryLabel."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|base|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size, base."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ImageCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|author|views|comments|key|ref|className|style|children)$/]",
+        "message": "<ImageCard> doesn't accept that prop. Declared props: image, title, author, views, comments."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ImageCheckbox'] > JSXAttribute > JSXIdentifier[name!=/^(?:image|title|description|checked|defaultChecked|onChange|key|ref|className|style|children)$/]",
+        "message": "<ImageCheckbox> doesn't accept that prop. Declared props: image, title, description, checked, defaultChecked, onChange."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputWithButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:onSubmit|key|ref|className|style|children)$/]",
+        "message": "<InputWithButton> doesn't accept that prop. Declared props: onSubmit."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Menu'] > JSXAttribute > JSXIdentifier[name!=/^(?:trigger|children|align|key|ref|className|style|children)$/]",
+        "message": "<Menu> doesn't accept that prop. Declared props: trigger, children, align."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Menu'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|right)$/]",
+        "message": "<Menu> align must be one of 'left' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavbarLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|icon|key|ref|className|style|children)$/]",
+        "message": "<NavbarLink> doesn't accept that prop. Declared props: label, icon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavbarLinksGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|icon|links|initiallyOpened|key|ref|className|style|children)$/]",
+        "message": "<NavbarLinksGroup> doesn't accept that prop. Declared props: label, icon, links, initiallyOpened."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavbarMinimal'] > JSXAttribute > JSXIdentifier[name!=/^(?:links|active|onNavigate|brand|footer|key|ref|className|style|children)$/]",
+        "message": "<NavbarMinimal> doesn't accept that prop. Declared props: links, active, onNavigate, brand, footer."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavbarSearch'] > JSXAttribute > JSXIdentifier[name!=/^(?:user|links|collectionsLabel|collections|onCreateCollection|key|ref|className|style|children)$/]",
+        "message": "<NavbarSearch> doesn't accept that prop. Declared props: user, links, collectionsLabel, collections, onCreateCollection."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Paper'] > JSXAttribute > JSXIdentifier[name!=/^(?:withBorder|shadow|padding|radius|key|ref|className|style|children)$/]",
+        "message": "<Paper> doesn't accept that prop. Declared props: withBorder, shadow, padding, radius."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Paper'] > JSXAttribute[name.name='shadow'] > Literal[value!=/^(?:xs|sm|md)$/]",
+        "message": "<Paper> shadow must be one of 'xs' | 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Paper'] > JSXAttribute[name.name='radius'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Paper> radius must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PasswordStrength'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|placeholder|key|ref|className|style|children)$/]",
+        "message": "<PasswordStrength> doesn't accept that prop. Declared props: label, placeholder."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProgressSection'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|color|label|key|ref|className|style|children)$/]",
+        "message": "<ProgressSection> doesn't accept that prop. Declared props: value, color, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProgressCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|target|percent|key|ref|className|style|children)$/]",
+        "message": "<ProgressCard> doesn't accept that prop. Declared props: label, value, target, percent."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProgressCardColored'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|percent|key|ref|className|style|children)$/]",
+        "message": "<ProgressCardColored> doesn't accept that prop. Declared props: label, value, percent."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RingProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|size|thickness|color|label|key|ref|className|style|children)$/]",
+        "message": "<RingProgress> doesn't accept that prop. Declared props: value, size, thickness, color, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SegmentedControl'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|value|defaultValue|onChange|gradient|key|ref|className|style|children)$/]",
+        "message": "<SegmentedControl> doesn't accept that prop. Declared props: data, value, defaultValue, onChange, gradient."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|data|variant|key|ref|className|style|children)$/]",
+        "message": "<Select> doesn't accept that prop. Declared props: label, data, variant."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Select'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|unstyled)$/]",
+        "message": "<Select> variant must be one of 'default' | 'unstyled'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Slider'] > JSXAttribute > JSXIdentifier[name!=/^(?:min|max|step|value|defaultValue|onChange|marks|showLabel|key|ref|className|style|children)$/]",
+        "message": "<Slider> doesn't accept that prop. Declared props: min, max, step, value, defaultValue, onChange, marks, showLabel."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SocialButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:provider|key|ref|className|style|children)$/]",
+        "message": "<SocialButton> doesn't accept that prop. Declared props: provider."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SocialButton'] > JSXAttribute[name.name='provider'] > Literal[value!=/^(?:google|twitter|facebook|github|discord)$/]",
+        "message": "<SocialButton> provider must be one of 'google' | 'twitter' | 'facebook' | 'github' | 'discord'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SplitButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|onClick|items|key|ref|className|style|children)$/]",
+        "message": "<SplitButton> doesn't accept that prop. Declared props: label, onClick, items."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|value|icon|diff|footnote|key|ref|className|style|children)$/]",
+        "message": "<StatCard> doesn't accept that prop. Declared props: title, value, icon, diff, footnote."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:icon|title|subtitle|percent|progressLabel|detail|badge|key|ref|className|style|children)$/]",
+        "message": "<StatsCard> doesn't accept that prop. Declared props: icon, title, subtitle, percent, progressLabel, detail, badge."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:data|key|ref|className|style|children)$/]",
+        "message": "<StatsGroup> doesn't accept that prop. Declared props: data."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsRingItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|stats|progress|color|direction|key|ref|className|style|children)$/]",
+        "message": "<StatsRingItem> doesn't accept that prop. Declared props: label, stats, progress, color, direction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsRingItem'] > JSXAttribute[name.name='direction'] > Literal[value!=/^(?:up|down)$/]",
+        "message": "<StatsRingItem> direction must be one of 'up' | 'down'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsRingCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|completed|total|unit|breakdown|key|ref|className|style|children)$/]",
+        "message": "<StatsRingCard> doesn't accept that prop. Declared props: title, completed, total, unit, breakdown."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StatsSegment'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|count|part|color|key|ref|className|style|children)$/]",
+        "message": "<StatsSegment> doesn't accept that prop. Declared props: label, count, part, color."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Switch'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|key|ref|className|style|children)$/]",
+        "message": "<Switch> doesn't accept that prop. Declared props: label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TableOfContentsItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|link|order|key|ref|className|style|children)$/]",
+        "message": "<TableOfContentsItem> doesn't accept that prop. Declared props: label, link, order."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TableReviews'] > JSXAttribute > JSXIdentifier[name!=/^(?:columns|rows|distributionLabel|key|ref|className|style|children)$/]",
+        "message": "<TableReviews> doesn't accept that prop. Declared props: columns, rows, distributionLabel."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TableScrollArea'] > JSXAttribute > JSXIdentifier[name!=/^(?:columns|rows|height|key|ref|className|style|children)$/]",
+        "message": "<TableScrollArea> doesn't accept that prop. Declared props: columns, rows, height."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TaskCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|description|badge|done|total|avatars|extraCount|key|ref|className|style|children)$/]",
+        "message": "<TaskCard> doesn't accept that prop. Declared props: title, description, badge, done, total, avatars, extraCount."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|required|description|error|leftIcon|key|ref|className|style|children)$/]",
+        "message": "<TextInput> doesn't accept that prop. Declared props: label, required, description, error, leftIcon."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UserButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|email|avatar|key|ref|className|style|children)$/]",
+        "message": "<UserButton> doesn't accept that prop. Declared props: name, email, avatar."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UserCardImage'] > JSXAttribute > JSXIdentifier[name!=/^(?:cover|avatar|name|role|stats|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<UserCardImage> doesn't accept that prop. Declared props: cover, avatar, name, role, stats, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UserInfoAction'] > JSXAttribute > JSXIdentifier[name!=/^(?:avatar|name|meta|actionLabel|onAction|key|ref|className|style|children)$/]",
+        "message": "<UserInfoAction> doesn't accept that prop. Declared props: avatar, name, meta, actionLabel, onAction."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UserInfoIcons'] > JSXAttribute > JSXIdentifier[name!=/^(?:avatar|role|name|email|phone|key|ref|className|style|children)$/]",
+        "message": "<UserInfoIcons> doesn't accept that prop. Declared props: avatar, role, name, email, phone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UserMenuGroup'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|items|key|ref|className|style|children)$/]",
+        "message": "<UserMenuGroup> doesn't accept that prop. Declared props: label, items."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UsersRolesUser'] > JSXAttribute > JSXIdentifier[name!=/^(?:avatar|name|email|role|lastActive|active|key|ref|className|style|children)$/]",
+        "message": "<UsersRolesUser> doesn't accept that prop. Declared props: avatar, name, email, role, lastActive, active."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UsersStackUser'] > JSXAttribute > JSXIdentifier[name!=/^(?:avatar|name|job|email|rate|key|ref|className|style|children)$/]",
+        "message": "<UsersStackUser> doesn't accept that prop. Declared props: avatar, name, job, email, rate."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='UsersTableUser'] > JSXAttribute > JSXIdentifier[name!=/^(?:avatar|name|job|email|phone|key|ref|className|style|children)$/]",
+        "message": "<UsersTableUser> doesn't accept that prop. Declared props: avatar, name, job, email, phone."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "ActionIcon": {
+        "replaces": []
+      },
+      "ActionsGridItem": {
+        "replaces": []
+      },
+      "ActionToggle": {
+        "replaces": []
+      },
+      "ArticleCard": {
+        "replaces": []
+      },
+      "ArticleCardFooter": {
+        "replaces": []
+      },
+      "ArticleCardImage": {
+        "replaces": []
+      },
+      "ArticleCardVertical": {
+        "replaces": []
+      },
+      "AuthenticationTitle": {
+        "replaces": []
+      },
+      "Avatar": {
+        "replaces": []
+      },
+      "Badge": {
+        "replaces": []
+      },
+      "BadgeCard": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "ButtonProgress": {
+        "replaces": []
+      },
+      "CardGradient": {
+        "replaces": []
+      },
+      "CardWithStats": {
+        "replaces": []
+      },
+      "Checkbox": {
+        "replaces": []
+      },
+      "CheckboxCard": {
+        "replaces": []
+      },
+      "Comment": {
+        "replaces": []
+      },
+      "CookiesBanner": {
+        "replaces": []
+      },
+      "DataTableColumn": {
+        "replaces": []
+      },
+      "DndListItem": {
+        "replaces": []
+      },
+      "DoubleHeader": {
+        "replaces": []
+      },
+      "DoubleNavbar": {
+        "replaces": []
+      },
+      "Dropzone": {
+        "replaces": []
+      },
+      "EmailBanner": {
+        "replaces": []
+      },
+      "ErrorPage": {
+        "replaces": []
+      },
+      "FaqSimple": {
+        "replaces": []
+      },
+      "FeaturesCard": {
+        "replaces": []
+      },
+      "FeaturesCards": {
+        "replaces": []
+      },
+      "FeaturesGrid": {
+        "replaces": []
+      },
+      "FloatingLabelInput": {
+        "replaces": []
+      },
+      "FooterCentered": {
+        "replaces": []
+      },
+      "FooterLinks": {
+        "replaces": []
+      },
+      "FooterSimple": {
+        "replaces": []
+      },
+      "GetInTouch": {
+        "replaces": []
+      },
+      "Header": {
+        "replaces": []
+      },
+      "HeaderTabs": {
+        "replaces": []
+      },
+      "HeroBullets": {
+        "replaces": []
+      },
+      "HeroImageBackground": {
+        "replaces": []
+      },
+      "HeroTitle": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "ImageCard": {
+        "replaces": []
+      },
+      "ImageCheckbox": {
+        "replaces": []
+      },
+      "InputWithButton": {
+        "replaces": []
+      },
+      "Menu": {
+        "replaces": []
+      },
+      "NavbarLink": {
+        "replaces": []
+      },
+      "NavbarLinksGroup": {
+        "replaces": []
+      },
+      "NavbarMinimal": {
+        "replaces": []
+      },
+      "NavbarSearch": {
+        "replaces": []
+      },
+      "Paper": {
+        "replaces": []
+      },
+      "PasswordStrength": {
+        "replaces": []
+      },
+      "ProgressSection": {
+        "replaces": []
+      },
+      "ProgressCard": {
+        "replaces": []
+      },
+      "ProgressCardColored": {
+        "replaces": []
+      },
+      "RingProgress": {
+        "replaces": []
+      },
+      "SegmentedControl": {
+        "replaces": []
+      },
+      "Select": {
+        "replaces": []
+      },
+      "Slider": {
+        "replaces": []
+      },
+      "SocialButton": {
+        "replaces": []
+      },
+      "SplitButton": {
+        "replaces": []
+      },
+      "StatCard": {
+        "replaces": []
+      },
+      "StatsCard": {
+        "replaces": []
+      },
+      "StatsGroup": {
+        "replaces": []
+      },
+      "StatsRingItem": {
+        "replaces": []
+      },
+      "StatsRingCard": {
+        "replaces": []
+      },
+      "StatsSegment": {
+        "replaces": []
+      },
+      "Switch": {
+        "replaces": []
+      },
+      "TableOfContentsItem": {
+        "replaces": []
+      },
+      "TableReviews": {
+        "replaces": []
+      },
+      "TableScrollArea": {
+        "replaces": []
+      },
+      "TaskCard": {
+        "replaces": []
+      },
+      "TextInput": {
+        "replaces": []
+      },
+      "UserButton": {
+        "replaces": []
+      },
+      "UserCardImage": {
+        "replaces": []
+      },
+      "UserInfoAction": {
+        "replaces": []
+      },
+      "UserInfoIcons": {
+        "replaces": []
+      },
+      "UserMenuGroup": {
+        "replaces": []
+      },
+      "UsersRolesUser": {
+        "replaces": []
+      },
+      "UsersStackUser": {
+        "replaces": []
+      },
+      "UsersTableUser": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-contrast",
+      "--accent-hover",
+      "--accent-soft",
+      "--accent-soft-hover",
+      "--accent-soft-text",
+      "--border-default",
+      "--border-subtle",
+      "--focus-ring",
+      "--focus-ring-offset",
+      "--mantine-breakpoint-lg",
+      "--mantine-breakpoint-md",
+      "--mantine-breakpoint-sm",
+      "--mantine-breakpoint-xl",
+      "--mantine-breakpoint-xs",
+      "--mantine-color-anchor",
+      "--mantine-color-black",
+      "--mantine-color-blue-0",
+      "--mantine-color-blue-1",
+      "--mantine-color-blue-2",
+      "--mantine-color-blue-3",
+      "--mantine-color-blue-4",
+      "--mantine-color-blue-5",
+      "--mantine-color-blue-6",
+      "--mantine-color-blue-7",
+      "--mantine-color-blue-8",
+      "--mantine-color-blue-9",
+      "--mantine-color-blue-filled",
+      "--mantine-color-blue-filled-hover",
+      "--mantine-color-blue-light",
+      "--mantine-color-blue-light-color",
+      "--mantine-color-blue-light-hover",
+      "--mantine-color-blue-outline",
+      "--mantine-color-blue-outline-hover",
+      "--mantine-color-blue-text",
+      "--mantine-color-body",
+      "--mantine-color-bright",
+      "--mantine-color-cyan-0",
+      "--mantine-color-cyan-1",
+      "--mantine-color-cyan-2",
+      "--mantine-color-cyan-3",
+      "--mantine-color-cyan-4",
+      "--mantine-color-cyan-5",
+      "--mantine-color-cyan-6",
+      "--mantine-color-cyan-7",
+      "--mantine-color-cyan-8",
+      "--mantine-color-cyan-9",
+      "--mantine-color-cyan-filled",
+      "--mantine-color-cyan-filled-hover",
+      "--mantine-color-cyan-light",
+      "--mantine-color-cyan-light-color",
+      "--mantine-color-cyan-light-hover",
+      "--mantine-color-cyan-outline",
+      "--mantine-color-cyan-outline-hover",
+      "--mantine-color-cyan-text",
+      "--mantine-color-dark-0",
+      "--mantine-color-dark-1",
+      "--mantine-color-dark-2",
+      "--mantine-color-dark-3",
+      "--mantine-color-dark-4",
+      "--mantine-color-dark-5",
+      "--mantine-color-dark-6",
+      "--mantine-color-dark-7",
+      "--mantine-color-dark-8",
+      "--mantine-color-dark-9",
+      "--mantine-color-dark-filled",
+      "--mantine-color-dark-filled-hover",
+      "--mantine-color-dark-light",
+      "--mantine-color-dark-light-color",
+      "--mantine-color-dark-light-hover",
+      "--mantine-color-dark-outline",
+      "--mantine-color-dark-outline-hover",
+      "--mantine-color-dark-text",
+      "--mantine-color-default",
+      "--mantine-color-default-border",
+      "--mantine-color-default-color",
+      "--mantine-color-default-hover",
+      "--mantine-color-dimmed",
+      "--mantine-color-disabled",
+      "--mantine-color-disabled-border",
+      "--mantine-color-disabled-color",
+      "--mantine-color-error",
+      "--mantine-color-grape-0",
+      "--mantine-color-grape-1",
+      "--mantine-color-grape-2",
+      "--mantine-color-grape-3",
+      "--mantine-color-grape-4",
+      "--mantine-color-grape-5",
+      "--mantine-color-grape-6",
+      "--mantine-color-grape-7",
+      "--mantine-color-grape-8",
+      "--mantine-color-grape-9",
+      "--mantine-color-grape-filled",
+      "--mantine-color-grape-filled-hover",
+      "--mantine-color-grape-light",
+      "--mantine-color-grape-light-color",
+      "--mantine-color-grape-light-hover",
+      "--mantine-color-grape-outline",
+      "--mantine-color-grape-outline-hover",
+      "--mantine-color-grape-text",
+      "--mantine-color-gray-0",
+      "--mantine-color-gray-1",
+      "--mantine-color-gray-2",
+      "--mantine-color-gray-3",
+      "--mantine-color-gray-4",
+      "--mantine-color-gray-5",
+      "--mantine-color-gray-6",
+      "--mantine-color-gray-7",
+      "--mantine-color-gray-8",
+      "--mantine-color-gray-9",
+      "--mantine-color-gray-filled",
+      "--mantine-color-gray-filled-hover",
+      "--mantine-color-gray-light",
+      "--mantine-color-gray-light-color",
+      "--mantine-color-gray-light-hover",
+      "--mantine-color-gray-outline",
+      "--mantine-color-gray-outline-hover",
+      "--mantine-color-gray-text",
+      "--mantine-color-green-0",
+      "--mantine-color-green-1",
+      "--mantine-color-green-2",
+      "--mantine-color-green-3",
+      "--mantine-color-green-4",
+      "--mantine-color-green-5",
+      "--mantine-color-green-6",
+      "--mantine-color-green-7",
+      "--mantine-color-green-8",
+      "--mantine-color-green-9",
+      "--mantine-color-green-filled",
+      "--mantine-color-green-filled-hover",
+      "--mantine-color-green-light",
+      "--mantine-color-green-light-color",
+      "--mantine-color-green-light-hover",
+      "--mantine-color-green-outline",
+      "--mantine-color-green-outline-hover",
+      "--mantine-color-green-text",
+      "--mantine-color-indigo-0",
+      "--mantine-color-indigo-1",
+      "--mantine-color-indigo-2",
+      "--mantine-color-indigo-3",
+      "--mantine-color-indigo-4",
+      "--mantine-color-indigo-5",
+      "--mantine-color-indigo-6",
+      "--mantine-color-indigo-7",
+      "--mantine-color-indigo-8",
+      "--mantine-color-indigo-9",
+      "--mantine-color-indigo-filled",
+      "--mantine-color-indigo-filled-hover",
+      "--mantine-color-indigo-light",
+      "--mantine-color-indigo-light-color",
+      "--mantine-color-indigo-light-hover",
+      "--mantine-color-indigo-outline",
+      "--mantine-color-indigo-outline-hover",
+      "--mantine-color-indigo-text",
+      "--mantine-color-lime-0",
+      "--mantine-color-lime-1",
+      "--mantine-color-lime-2",
+      "--mantine-color-lime-3",
+      "--mantine-color-lime-4",
+      "--mantine-color-lime-5",
+      "--mantine-color-lime-6",
+      "--mantine-color-lime-7",
+      "--mantine-color-lime-8",
+      "--mantine-color-lime-9",
+      "--mantine-color-lime-filled",
+      "--mantine-color-lime-filled-hover",
+      "--mantine-color-lime-light",
+      "--mantine-color-lime-light-color",
+      "--mantine-color-lime-light-hover",
+      "--mantine-color-lime-outline",
+      "--mantine-color-lime-outline-hover",
+      "--mantine-color-lime-text",
+      "--mantine-color-orange-0",
+      "--mantine-color-orange-1",
+      "--mantine-color-orange-2",
+      "--mantine-color-orange-3",
+      "--mantine-color-orange-4",
+      "--mantine-color-orange-5",
+      "--mantine-color-orange-6",
+      "--mantine-color-orange-7",
+      "--mantine-color-orange-8",
+      "--mantine-color-orange-9",
+      "--mantine-color-orange-filled",
+      "--mantine-color-orange-filled-hover",
+      "--mantine-color-orange-light",
+      "--mantine-color-orange-light-color",
+      "--mantine-color-orange-light-hover",
+      "--mantine-color-orange-outline",
+      "--mantine-color-orange-outline-hover",
+      "--mantine-color-orange-text",
+      "--mantine-color-pink-0",
+      "--mantine-color-pink-1",
+      "--mantine-color-pink-2",
+      "--mantine-color-pink-3",
+      "--mantine-color-pink-4",
+      "--mantine-color-pink-5",
+      "--mantine-color-pink-6",
+      "--mantine-color-pink-7",
+      "--mantine-color-pink-8",
+      "--mantine-color-pink-9",
+      "--mantine-color-pink-filled",
+      "--mantine-color-pink-filled-hover",
+      "--mantine-color-pink-light",
+      "--mantine-color-pink-light-color",
+      "--mantine-color-pink-light-hover",
+      "--mantine-color-pink-outline",
+      "--mantine-color-pink-outline-hover",
+      "--mantine-color-pink-text",
+      "--mantine-color-placeholder",
+      "--mantine-color-red-0",
+      "--mantine-color-red-1",
+      "--mantine-color-red-2",
+      "--mantine-color-red-3",
+      "--mantine-color-red-4",
+      "--mantine-color-red-5",
+      "--mantine-color-red-6",
+      "--mantine-color-red-7",
+      "--mantine-color-red-8",
+      "--mantine-color-red-9",
+      "--mantine-color-red-filled",
+      "--mantine-color-red-filled-hover",
+      "--mantine-color-red-light",
+      "--mantine-color-red-light-color",
+      "--mantine-color-red-light-hover",
+      "--mantine-color-red-outline",
+      "--mantine-color-red-outline-hover",
+      "--mantine-color-red-text",
+      "--mantine-color-scheme",
+      "--mantine-color-success",
+      "--mantine-color-teal-0",
+      "--mantine-color-teal-1",
+      "--mantine-color-teal-2",
+      "--mantine-color-teal-3",
+      "--mantine-color-teal-4",
+      "--mantine-color-teal-5",
+      "--mantine-color-teal-6",
+      "--mantine-color-teal-7",
+      "--mantine-color-teal-8",
+      "--mantine-color-teal-9",
+      "--mantine-color-teal-filled",
+      "--mantine-color-teal-filled-hover",
+      "--mantine-color-teal-light",
+      "--mantine-color-teal-light-color",
+      "--mantine-color-teal-light-hover",
+      "--mantine-color-teal-outline",
+      "--mantine-color-teal-outline-hover",
+      "--mantine-color-teal-text",
+      "--mantine-color-text",
+      "--mantine-color-violet-0",
+      "--mantine-color-violet-1",
+      "--mantine-color-violet-2",
+      "--mantine-color-violet-3",
+      "--mantine-color-violet-4",
+      "--mantine-color-violet-5",
+      "--mantine-color-violet-6",
+      "--mantine-color-violet-7",
+      "--mantine-color-violet-8",
+      "--mantine-color-violet-9",
+      "--mantine-color-violet-filled",
+      "--mantine-color-violet-filled-hover",
+      "--mantine-color-violet-light",
+      "--mantine-color-violet-light-color",
+      "--mantine-color-violet-light-hover",
+      "--mantine-color-violet-outline",
+      "--mantine-color-violet-outline-hover",
+      "--mantine-color-violet-text",
+      "--mantine-color-white",
+      "--mantine-color-yellow-0",
+      "--mantine-color-yellow-1",
+      "--mantine-color-yellow-2",
+      "--mantine-color-yellow-3",
+      "--mantine-color-yellow-4",
+      "--mantine-color-yellow-5",
+      "--mantine-color-yellow-6",
+      "--mantine-color-yellow-7",
+      "--mantine-color-yellow-8",
+      "--mantine-color-yellow-9",
+      "--mantine-color-yellow-filled",
+      "--mantine-color-yellow-filled-hover",
+      "--mantine-color-yellow-light",
+      "--mantine-color-yellow-light-color",
+      "--mantine-color-yellow-light-hover",
+      "--mantine-color-yellow-outline",
+      "--mantine-color-yellow-outline-hover",
+      "--mantine-color-yellow-text",
+      "--mantine-font-family",
+      "--mantine-font-family-display",
+      "--mantine-font-family-headings",
+      "--mantine-font-family-monospace",
+      "--mantine-font-size-lg",
+      "--mantine-font-size-md",
+      "--mantine-font-size-sm",
+      "--mantine-font-size-xl",
+      "--mantine-font-size-xs",
+      "--mantine-font-weight-bold",
+      "--mantine-font-weight-medium",
+      "--mantine-font-weight-regular",
+      "--mantine-h1-font-size",
+      "--mantine-h1-font-weight",
+      "--mantine-h1-line-height",
+      "--mantine-h2-font-size",
+      "--mantine-h2-font-weight",
+      "--mantine-h2-line-height",
+      "--mantine-h3-font-size",
+      "--mantine-h3-font-weight",
+      "--mantine-h3-line-height",
+      "--mantine-h4-font-size",
+      "--mantine-h4-font-weight",
+      "--mantine-h4-line-height",
+      "--mantine-h5-font-size",
+      "--mantine-h5-font-weight",
+      "--mantine-h5-line-height",
+      "--mantine-h6-font-size",
+      "--mantine-h6-font-weight",
+      "--mantine-h6-line-height",
+      "--mantine-heading-font-weight",
+      "--mantine-heading-text-wrap",
+      "--mantine-line-height",
+      "--mantine-line-height-lg",
+      "--mantine-line-height-md",
+      "--mantine-line-height-sm",
+      "--mantine-line-height-xl",
+      "--mantine-line-height-xs",
+      "--mantine-moz-font-smoothing",
+      "--mantine-primary-color-0",
+      "--mantine-primary-color-1",
+      "--mantine-primary-color-2",
+      "--mantine-primary-color-3",
+      "--mantine-primary-color-4",
+      "--mantine-primary-color-5",
+      "--mantine-primary-color-6",
+      "--mantine-primary-color-7",
+      "--mantine-primary-color-8",
+      "--mantine-primary-color-9",
+      "--mantine-primary-color-contrast",
+      "--mantine-primary-color-filled",
+      "--mantine-primary-color-filled-hover",
+      "--mantine-primary-color-light",
+      "--mantine-primary-color-light-color",
+      "--mantine-primary-color-light-hover",
+      "--mantine-radius-default",
+      "--mantine-radius-lg",
+      "--mantine-radius-md",
+      "--mantine-radius-sm",
+      "--mantine-radius-xl",
+      "--mantine-radius-xs",
+      "--mantine-scale",
+      "--mantine-shadow-lg",
+      "--mantine-shadow-md",
+      "--mantine-shadow-sm",
+      "--mantine-shadow-xl",
+      "--mantine-shadow-xs",
+      "--mantine-spacing-lg",
+      "--mantine-spacing-md",
+      "--mantine-spacing-sm",
+      "--mantine-spacing-xl",
+      "--mantine-spacing-xs",
+      "--mantine-webkit-font-smoothing",
+      "--mantine-z-index-app",
+      "--mantine-z-index-max",
+      "--mantine-z-index-modal",
+      "--mantine-z-index-overlay",
+      "--mantine-z-index-popover",
+      "--negative",
+      "--positive",
+      "--surface-card",
+      "--surface-hover",
+      "--surface-page",
+      "--surface-shell",
+      "--surface-subtle",
+      "--text-body",
+      "--text-dimmed",
+      "--text-heading",
+      "--text-icon",
+      "--text-icon-quiet",
+      "--text-nav",
+      "--transition-base",
+      "--transition-fast",
+      "--warning"
+    ],
+    "tokenKinds": {
+      "--mantine-color-white": "color",
+      "--mantine-color-black": "color",
+      "--mantine-color-dark-0": "color",
+      "--mantine-color-dark-1": "color",
+      "--mantine-color-dark-2": "color",
+      "--mantine-color-dark-3": "color",
+      "--mantine-color-dark-4": "color",
+      "--mantine-color-dark-5": "color",
+      "--mantine-color-dark-6": "color",
+      "--mantine-color-dark-7": "color",
+      "--mantine-color-dark-8": "color",
+      "--mantine-color-dark-9": "color",
+      "--mantine-color-gray-0": "color",
+      "--mantine-color-gray-1": "color",
+      "--mantine-color-gray-2": "color",
+      "--mantine-color-gray-3": "color",
+      "--mantine-color-gray-4": "color",
+      "--mantine-color-gray-5": "color",
+      "--mantine-color-gray-6": "color",
+      "--mantine-color-gray-7": "color",
+      "--mantine-color-gray-8": "color",
+      "--mantine-color-gray-9": "color",
+      "--mantine-color-red-0": "color",
+      "--mantine-color-red-1": "color",
+      "--mantine-color-red-2": "color",
+      "--mantine-color-red-3": "color",
+      "--mantine-color-red-4": "color",
+      "--mantine-color-red-5": "color",
+      "--mantine-color-red-6": "color",
+      "--mantine-color-red-7": "color",
+      "--mantine-color-red-8": "color",
+      "--mantine-color-red-9": "color",
+      "--mantine-color-pink-0": "color",
+      "--mantine-color-pink-1": "color",
+      "--mantine-color-pink-2": "color",
+      "--mantine-color-pink-3": "color",
+      "--mantine-color-pink-4": "color",
+      "--mantine-color-pink-5": "color",
+      "--mantine-color-pink-6": "color",
+      "--mantine-color-pink-7": "color",
+      "--mantine-color-pink-8": "color",
+      "--mantine-color-pink-9": "color",
+      "--mantine-color-grape-0": "color",
+      "--mantine-color-grape-1": "color",
+      "--mantine-color-grape-2": "color",
+      "--mantine-color-grape-3": "color",
+      "--mantine-color-grape-4": "color",
+      "--mantine-color-grape-5": "color",
+      "--mantine-color-grape-6": "color",
+      "--mantine-color-grape-7": "color",
+      "--mantine-color-grape-8": "color",
+      "--mantine-color-grape-9": "color",
+      "--mantine-color-violet-0": "color",
+      "--mantine-color-violet-1": "color",
+      "--mantine-color-violet-2": "color",
+      "--mantine-color-violet-3": "color",
+      "--mantine-color-violet-4": "color",
+      "--mantine-color-violet-5": "color",
+      "--mantine-color-violet-6": "color",
+      "--mantine-color-violet-7": "color",
+      "--mantine-color-violet-8": "color",
+      "--mantine-color-violet-9": "color",
+      "--mantine-color-indigo-0": "color",
+      "--mantine-color-indigo-1": "color",
+      "--mantine-color-indigo-2": "color",
+      "--mantine-color-indigo-3": "color",
+      "--mantine-color-indigo-4": "color",
+      "--mantine-color-indigo-5": "color",
+      "--mantine-color-indigo-6": "color",
+      "--mantine-color-indigo-7": "color",
+      "--mantine-color-indigo-8": "color",
+      "--mantine-color-indigo-9": "color",
+      "--mantine-color-blue-0": "color",
+      "--mantine-color-blue-1": "color",
+      "--mantine-color-blue-2": "color",
+      "--mantine-color-blue-3": "color",
+      "--mantine-color-blue-4": "color",
+      "--mantine-color-blue-5": "color",
+      "--mantine-color-blue-6": "color",
+      "--mantine-color-blue-7": "color",
+      "--mantine-color-blue-8": "color",
+      "--mantine-color-blue-9": "color",
+      "--mantine-color-cyan-0": "color",
+      "--mantine-color-cyan-1": "color",
+      "--mantine-color-cyan-2": "color",
+      "--mantine-color-cyan-3": "color",
+      "--mantine-color-cyan-4": "color",
+      "--mantine-color-cyan-5": "color",
+      "--mantine-color-cyan-6": "color",
+      "--mantine-color-cyan-7": "color",
+      "--mantine-color-cyan-8": "color",
+      "--mantine-color-cyan-9": "color",
+      "--mantine-color-teal-0": "color",
+      "--mantine-color-teal-1": "color",
+      "--mantine-color-teal-2": "color",
+      "--mantine-color-teal-3": "color",
+      "--mantine-color-teal-4": "color",
+      "--mantine-color-teal-5": "color",
+      "--mantine-color-teal-6": "color",
+      "--mantine-color-teal-7": "color",
+      "--mantine-color-teal-8": "color",
+      "--mantine-color-teal-9": "color",
+      "--mantine-color-green-0": "color",
+      "--mantine-color-green-1": "color",
+      "--mantine-color-green-2": "color",
+      "--mantine-color-green-3": "color",
+      "--mantine-color-green-4": "color",
+      "--mantine-color-green-5": "color",
+      "--mantine-color-green-6": "color",
+      "--mantine-color-green-7": "color",
+      "--mantine-color-green-8": "color",
+      "--mantine-color-green-9": "color",
+      "--mantine-color-lime-0": "color",
+      "--mantine-color-lime-1": "color",
+      "--mantine-color-lime-2": "color",
+      "--mantine-color-lime-3": "color",
+      "--mantine-color-lime-4": "color",
+      "--mantine-color-lime-5": "color",
+      "--mantine-color-lime-6": "color",
+      "--mantine-color-lime-7": "color",
+      "--mantine-color-lime-8": "color",
+      "--mantine-color-lime-9": "color",
+      "--mantine-color-yellow-0": "color",
+      "--mantine-color-yellow-1": "color",
+      "--mantine-color-yellow-2": "color",
+      "--mantine-color-yellow-3": "color",
+      "--mantine-color-yellow-4": "color",
+      "--mantine-color-yellow-5": "color",
+      "--mantine-color-yellow-6": "color",
+      "--mantine-color-yellow-7": "color",
+      "--mantine-color-yellow-8": "color",
+      "--mantine-color-yellow-9": "color",
+      "--mantine-color-orange-0": "color",
+      "--mantine-color-orange-1": "color",
+      "--mantine-color-orange-2": "color",
+      "--mantine-color-orange-3": "color",
+      "--mantine-color-orange-4": "color",
+      "--mantine-color-orange-5": "color",
+      "--mantine-color-orange-6": "color",
+      "--mantine-color-orange-7": "color",
+      "--mantine-color-orange-8": "color",
+      "--mantine-color-orange-9": "color",
+      "--mantine-primary-color-filled": "color",
+      "--mantine-primary-color-filled-hover": "color",
+      "--mantine-primary-color-light": "color",
+      "--mantine-primary-color-light-hover": "color",
+      "--mantine-primary-color-light-color": "color",
+      "--mantine-primary-color-0": "color",
+      "--mantine-primary-color-1": "color",
+      "--mantine-primary-color-2": "color",
+      "--mantine-primary-color-3": "color",
+      "--mantine-primary-color-4": "color",
+      "--mantine-primary-color-5": "color",
+      "--mantine-primary-color-6": "color",
+      "--mantine-primary-color-7": "color",
+      "--mantine-primary-color-8": "color",
+      "--mantine-primary-color-9": "color",
+      "--mantine-color-scheme": "color",
+      "--mantine-primary-color-contrast": "color",
+      "--mantine-color-bright": "color",
+      "--mantine-color-text": "font",
+      "--mantine-color-body": "color",
+      "--mantine-color-error": "color",
+      "--mantine-color-success": "color",
+      "--mantine-color-placeholder": "color",
+      "--mantine-color-anchor": "color",
+      "--mantine-color-default": "color",
+      "--mantine-color-default-hover": "color",
+      "--mantine-color-default-color": "color",
+      "--mantine-color-default-border": "color",
+      "--mantine-color-dimmed": "color",
+      "--mantine-color-disabled": "color",
+      "--mantine-color-disabled-color": "color",
+      "--mantine-color-disabled-border": "color",
+      "--mantine-color-dark-text": "font",
+      "--mantine-color-dark-filled": "color",
+      "--mantine-color-dark-filled-hover": "color",
+      "--mantine-color-dark-light": "color",
+      "--mantine-color-dark-light-hover": "color",
+      "--mantine-color-dark-light-color": "color",
+      "--mantine-color-dark-outline": "color",
+      "--mantine-color-dark-outline-hover": "color",
+      "--mantine-color-gray-text": "font",
+      "--mantine-color-gray-filled": "color",
+      "--mantine-color-gray-filled-hover": "color",
+      "--mantine-color-gray-light": "color",
+      "--mantine-color-gray-light-hover": "color",
+      "--mantine-color-gray-light-color": "color",
+      "--mantine-color-gray-outline": "color",
+      "--mantine-color-gray-outline-hover": "color",
+      "--mantine-color-red-text": "font",
+      "--mantine-color-red-filled": "color",
+      "--mantine-color-red-filled-hover": "color",
+      "--mantine-color-red-light": "color",
+      "--mantine-color-red-light-hover": "color",
+      "--mantine-color-red-light-color": "color",
+      "--mantine-color-red-outline": "color",
+      "--mantine-color-red-outline-hover": "color",
+      "--mantine-color-pink-text": "font",
+      "--mantine-color-pink-filled": "color",
+      "--mantine-color-pink-filled-hover": "color",
+      "--mantine-color-pink-light": "color",
+      "--mantine-color-pink-light-hover": "color",
+      "--mantine-color-pink-light-color": "color",
+      "--mantine-color-pink-outline": "color",
+      "--mantine-color-pink-outline-hover": "color",
+      "--mantine-color-grape-text": "font",
+      "--mantine-color-grape-filled": "color",
+      "--mantine-color-grape-filled-hover": "color",
+      "--mantine-color-grape-light": "color",
+      "--mantine-color-grape-light-hover": "color",
+      "--mantine-color-grape-light-color": "color",
+      "--mantine-color-grape-outline": "color",
+      "--mantine-color-grape-outline-hover": "color",
+      "--mantine-color-violet-text": "font",
+      "--mantine-color-violet-filled": "color",
+      "--mantine-color-violet-filled-hover": "color",
+      "--mantine-color-violet-light": "color",
+      "--mantine-color-violet-light-hover": "color",
+      "--mantine-color-violet-light-color": "color",
+      "--mantine-color-violet-outline": "color",
+      "--mantine-color-violet-outline-hover": "color",
+      "--mantine-color-indigo-text": "font",
+      "--mantine-color-indigo-filled": "color",
+      "--mantine-color-indigo-filled-hover": "color",
+      "--mantine-color-indigo-light": "color",
+      "--mantine-color-indigo-light-hover": "color",
+      "--mantine-color-indigo-light-color": "color",
+      "--mantine-color-indigo-outline": "color",
+      "--mantine-color-indigo-outline-hover": "color",
+      "--mantine-color-blue-text": "font",
+      "--mantine-color-blue-filled": "color",
+      "--mantine-color-blue-filled-hover": "color",
+      "--mantine-color-blue-light": "color",
+      "--mantine-color-blue-light-hover": "color",
+      "--mantine-color-blue-light-color": "color",
+      "--mantine-color-blue-outline": "color",
+      "--mantine-color-blue-outline-hover": "color",
+      "--mantine-color-cyan-text": "font",
+      "--mantine-color-cyan-filled": "color",
+      "--mantine-color-cyan-filled-hover": "color",
+      "--mantine-color-cyan-light": "color",
+      "--mantine-color-cyan-light-hover": "color",
+      "--mantine-color-cyan-light-color": "color",
+      "--mantine-color-cyan-outline": "color",
+      "--mantine-color-cyan-outline-hover": "color",
+      "--mantine-color-teal-text": "font",
+      "--mantine-color-teal-filled": "color",
+      "--mantine-color-teal-filled-hover": "color",
+      "--mantine-color-teal-light": "color",
+      "--mantine-color-teal-light-hover": "color",
+      "--mantine-color-teal-light-color": "color",
+      "--mantine-color-teal-outline": "color",
+      "--mantine-color-teal-outline-hover": "color",
+      "--mantine-color-green-text": "font",
+      "--mantine-color-green-filled": "color",
+      "--mantine-color-green-filled-hover": "color",
+      "--mantine-color-green-light": "color",
+      "--mantine-color-green-light-hover": "color",
+      "--mantine-color-green-light-color": "color",
+      "--mantine-color-green-outline": "color",
+      "--mantine-color-green-outline-hover": "color",
+      "--mantine-color-lime-text": "font",
+      "--mantine-color-lime-filled": "color",
+      "--mantine-color-lime-filled-hover": "color",
+      "--mantine-color-lime-light": "color",
+      "--mantine-color-lime-light-hover": "color",
+      "--mantine-color-lime-light-color": "color",
+      "--mantine-color-lime-outline": "color",
+      "--mantine-color-lime-outline-hover": "color",
+      "--mantine-color-yellow-text": "font",
+      "--mantine-color-yellow-filled": "color",
+      "--mantine-color-yellow-filled-hover": "color",
+      "--mantine-color-yellow-light": "color",
+      "--mantine-color-yellow-light-hover": "color",
+      "--mantine-color-yellow-light-color": "color",
+      "--mantine-color-yellow-outline": "color",
+      "--mantine-color-yellow-outline-hover": "color",
+      "--mantine-color-orange-text": "font",
+      "--mantine-color-orange-filled": "color",
+      "--mantine-color-orange-filled-hover": "color",
+      "--mantine-color-orange-light": "color",
+      "--mantine-color-orange-light-hover": "color",
+      "--mantine-color-orange-light-color": "color",
+      "--mantine-color-orange-outline": "color",
+      "--mantine-color-orange-outline-hover": "color",
+      "--mantine-font-family-display": "font",
+      "--mantine-webkit-font-smoothing": "font",
+      "--mantine-moz-font-smoothing": "font",
+      "--mantine-line-height": "font",
+      "--mantine-font-family": "font",
+      "--mantine-font-family-monospace": "font",
+      "--mantine-font-family-headings": "font",
+      "--mantine-heading-font-weight": "font",
+      "--mantine-heading-text-wrap": "font",
+      "--mantine-font-size-xs": "font",
+      "--mantine-font-size-sm": "font",
+      "--mantine-font-size-md": "font",
+      "--mantine-font-size-lg": "font",
+      "--mantine-font-size-xl": "font",
+      "--mantine-line-height-xs": "font",
+      "--mantine-line-height-sm": "font",
+      "--mantine-line-height-md": "font",
+      "--mantine-line-height-lg": "font",
+      "--mantine-line-height-xl": "font",
+      "--mantine-font-weight-regular": "font",
+      "--mantine-font-weight-medium": "font",
+      "--mantine-font-weight-bold": "font",
+      "--mantine-h1-font-size": "font",
+      "--mantine-h1-line-height": "font",
+      "--mantine-h1-font-weight": "font",
+      "--mantine-h2-font-size": "font",
+      "--mantine-h2-line-height": "font",
+      "--mantine-h2-font-weight": "font",
+      "--mantine-h3-font-size": "font",
+      "--mantine-h3-line-height": "font",
+      "--mantine-h3-font-weight": "font",
+      "--mantine-h4-font-size": "font",
+      "--mantine-h4-line-height": "font",
+      "--mantine-h4-font-weight": "font",
+      "--mantine-h5-font-size": "font",
+      "--mantine-h5-line-height": "font",
+      "--mantine-h5-font-weight": "font",
+      "--mantine-h6-font-size": "font",
+      "--mantine-h6-line-height": "font",
+      "--mantine-h6-font-weight": "font",
+      "--mantine-z-index-app": "other",
+      "--mantine-z-index-modal": "other",
+      "--mantine-z-index-popover": "other",
+      "--mantine-z-index-overlay": "other",
+      "--mantine-z-index-max": "other",
+      "--mantine-scale": "other",
+      "--mantine-radius-default": "radius",
+      "--mantine-breakpoint-xs": "spacing",
+      "--mantine-breakpoint-sm": "spacing",
+      "--mantine-breakpoint-md": "spacing",
+      "--mantine-breakpoint-lg": "spacing",
+      "--mantine-breakpoint-xl": "spacing",
+      "--mantine-spacing-xs": "spacing",
+      "--mantine-spacing-sm": "spacing",
+      "--mantine-spacing-md": "spacing",
+      "--mantine-spacing-lg": "spacing",
+      "--mantine-spacing-xl": "spacing",
+      "--mantine-radius-xs": "radius",
+      "--mantine-radius-sm": "radius",
+      "--mantine-radius-md": "radius",
+      "--mantine-radius-lg": "radius",
+      "--mantine-radius-xl": "radius",
+      "--mantine-shadow-xs": "shadow",
+      "--mantine-shadow-sm": "shadow",
+      "--mantine-shadow-md": "shadow",
+      "--mantine-shadow-lg": "shadow",
+      "--mantine-shadow-xl": "shadow",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--surface-subtle": "color",
+      "--surface-shell": "color",
+      "--surface-hover": "color",
+      "--border-default": "color",
+      "--border-subtle": "color",
+      "--text-heading": "font",
+      "--text-body": "font",
+      "--text-dimmed": "font",
+      "--text-nav": "font",
+      "--text-icon": "font",
+      "--text-icon-quiet": "font",
+      "--accent": "color",
+      "--accent-hover": "color",
+      "--accent-contrast": "color",
+      "--accent-soft": "color",
+      "--accent-soft-hover": "color",
+      "--accent-soft-text": "font",
+      "--positive": "color",
+      "--negative": "color",
+      "--warning": "color",
+      "--focus-ring": "color",
+      "--focus-ring-offset": "spacing",
+      "--transition-fast": "other",
+      "--transition-base": "other"
+    },
+    "fontFamilies": [
+      "Outfit"
+    ]
+  }
+}

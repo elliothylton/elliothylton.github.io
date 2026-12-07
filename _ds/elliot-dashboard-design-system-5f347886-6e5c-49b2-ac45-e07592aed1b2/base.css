@@ -1,0 +1,31 @@
+/* Baseline reset + interaction utilities, ported from @mantine/core baseline.css and global.css
+   (PostCSS mixins expanded to plain CSS). */
+:root { color-scheme: var(--mantine-color-scheme); }
+*, *::before, *::after { box-sizing: border-box; }
+input, button, textarea, select { font: inherit }
+button, select { text-transform: none }
+body {
+  margin: 0;
+  font-family: var(--mantine-font-family);
+  font-size: var(--mantine-font-size-md);
+  line-height: var(--mantine-line-height);
+  background-color: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  -webkit-font-smoothing: var(--mantine-webkit-font-smoothing);
+  -moz-osx-font-smoothing: var(--mantine-moz-font-smoothing);
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--mantine-font-family-headings); font-weight: var(--mantine-heading-font-weight); text-wrap: var(--mantine-heading-text-wrap); margin: 0 }
+h1 { font-size: var(--mantine-h1-font-size); line-height: var(--mantine-h1-line-height) }
+h2 { font-size: var(--mantine-h2-font-size); line-height: var(--mantine-h2-line-height) }
+h3 { font-size: var(--mantine-h3-font-size); line-height: var(--mantine-h3-line-height) }
+h4 { font-size: var(--mantine-h4-font-size); line-height: var(--mantine-h4-line-height) }
+h5 { font-size: var(--mantine-h5-font-size); line-height: var(--mantine-h5-line-height) }
+h6 { font-size: var(--mantine-h6-font-size); line-height: var(--mantine-h6-line-height) }
+a { color: var(--mantine-color-anchor); text-decoration: none }
+a:hover { text-decoration: underline }
+code, pre, kbd { font-family: var(--mantine-font-family-monospace) }
+.mantine-focus-auto:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset) }
+.mantine-focus-always:focus { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset) }
+.mantine-focus-never:focus { outline: none }
+.mantine-active:active { transform: translateY(1px) }
+@media (prefers-reduced-motion: reduce) { [data-reduce-motion] { transition: none; animation: none } }
