@@ -951,7 +951,7 @@ const caseView = (c) => Object.assign({ hasStats: false }, c, {
   heroIsImage: !c.heroVideo,
   shots: c.shots.map((x) => Object.assign({ isVideo: !!x.video, isImage: !x.video }, x)),
 });
-const PW_HASH = '2f1d94cdb41b61fc747cf6d59c5a6cec02eba619b445227b08986196927aaca4';
+const PW_HASH = '9f59d149377879c35b8f387c78d254e02f21be2babe8a2d631a2f91c14d4f9fc';
 const PH = 'Placeholder \u2014 ';
 
 const TOOLS = [
@@ -1076,7 +1076,7 @@ const NAV = [
 const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6'];
 
 class Component extends DCLogic {
-  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', unlocked: (() => { try { return localStorage.getItem('pfUnlocked') === '1'; } catch (e) { return false; } })(), pwError: '' };
+  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '' };
 
   downloadResume(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -1132,7 +1132,7 @@ class Component extends DCLogic {
       hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
     } catch (e) { /* noop */ }
     if (hex === PW_HASH) {
-      try { localStorage.setItem('pfUnlocked', '1'); } catch (e) { /* noop */ }
+      try { localStorage.setItem('pfAccess', '1'); } catch (e) { /* noop */ }
       this.setState({ unlocked: true, pwError: '' });
       window.scrollTo(0, 0);
     } else {
