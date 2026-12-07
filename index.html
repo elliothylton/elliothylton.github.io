@@ -21,6 +21,7 @@
 <template id="__bundler_thumbnail" data-bg-color="#f8f9fa">
 <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="26" height="60" rx="4" fill="#228be6"/><rect x="42" y="10" width="68" height="26" rx="4" fill="#dee2e6"/><rect x="42" y="42" width="32" height="28" rx="4" fill="#dee2e6"/><rect x="78" y="42" width="32" height="28" rx="4" fill="#adb5bd"/></svg>
 </template>
+<script data-goatcounter="https://elliothylton.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <x-dc>
@@ -951,6 +952,23 @@ const caseView = (c) => Object.assign({ hasStats: false }, c, {
   heroIsImage: !c.heroVideo,
   shots: c.shots.map((x) => Object.assign({ isVideo: !!x.video, isImage: !x.video }, x)),
 });
+function gcCount(o) {
+  if (typeof location === 'undefined' || location.hostname !== 'elliothylton.github.io') return;
+  let tries = 0;
+  const send = () => {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') { window.goatcounter.count(o); }
+    else if (tries++ < 40) { setTimeout(send, 250); }
+  };
+  send();
+}
+function gcView(v) {
+  if (gcView.last === v) return;
+  gcView.last = v;
+  const n = v.indexOf('project') === 0 ? parseInt(v.slice(7), 10) : 0;
+  const title = v === 'home' ? 'Home' : v === 'resume' ? 'Resume' : ((CASES[n] && CASES[n].title) || ('Project ' + n));
+  gcCount({ path: v === 'home' ? '/' : '/' + v, title: title });
+}
+function gcEvent(path, title) { gcCount({ path: path, title: title, event: true }); }
 const PW_HASH = '9f59d149377879c35b8f387c78d254e02f21be2babe8a2d631a2f91c14d4f9fc';
 const PH = 'Placeholder \u2014 ';
 
@@ -1080,6 +1098,7 @@ class Component extends DCLogic {
 
   downloadResume(e) {
     if (e && e.preventDefault) e.preventDefault();
+    gcEvent('resume-download', 'Downloaded resume PDF');
     const url = 'assets/Elliot-Hylton-resume.pdf';
     const name = 'Elliot-Hylton-resume.pdf';
     const direct = () => { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
@@ -1134,9 +1153,11 @@ class Component extends DCLogic {
     if (hex === PW_HASH) {
       try { localStorage.setItem('pfAccess', '1'); } catch (e) { /* noop */ }
       this.setState({ unlocked: true, pwError: '' });
+      gcEvent('projects-unlocked', 'Unlocked projects with password');
       window.scrollTo(0, 0);
     } else {
       this.setState({ pwError: 'That password isn\u2019t right. Try again.' });
+      gcEvent('password-wrong', 'Entered a wrong project password');
       const el = document.getElementById('pw-input');
       if (el) { el.select(); }
     }
@@ -1150,6 +1171,15 @@ class Component extends DCLogic {
       this.tryUnlock(el ? el.value : '');
     };
     document.addEventListener('submit', this.onPwSubmit);
+    this.onOutbound = (e) => {
+      const a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (h.indexOf('mailto:') === 0) gcEvent('email-click', 'Clicked email link');
+      else if (h.indexOf('linkedin.com') !== -1) gcEvent('linkedin-click', 'Clicked LinkedIn link');
+      else if (/Elliot-Hylton-resume\.pdf$/.test(h) && !a.closest('.res-dl')) gcEvent('resume-open', 'Opened resume PDF');
+    };
+    document.addEventListener('click', this.onOutbound, true);
     this.onMapMsg = (e) => {
       const d = e && e.data;
       if (d && d.type === 'eh-city-state') this.setState({ city: typeof d.name === 'string' ? d.name : '' });
@@ -1158,6 +1188,7 @@ class Component extends DCLogic {
     this.onHash = () => {
       const v = (location.hash || '').replace('#', '');
       if (VIEWS.indexOf(v) !== -1) this.setState({ view: v });
+      gcView(VIEWS.indexOf(v) !== -1 ? v : this.state.view);
     };
     window.addEventListener('hashchange', this.onHash);
     this.onHash();
@@ -1217,6 +1248,7 @@ class Component extends DCLogic {
     return (e) => {
       if (e) e.preventDefault();
       this.setState({ view, menuOpen: false });
+      gcView(view);
       if (typeof window !== 'undefined') {
         try { history.replaceState(null, '', '#' + view); } catch (err) { /* noop */ }
       }
