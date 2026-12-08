@@ -14,62 +14,110 @@
   --text:#14171c;--body:#3b414a;--dim:#6b7280;--faint:#9aa1ab;
   --g1:#7048e8;--g2:#2f7fe6;--g3:#15aabf;
   --grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));
-  --accent:#2f7fe6;--accent-soft:#eaf2fd;--green:#2b8a3e;--red:#c92a2a;
+  --accent:#2f7fe6;--accent-soft:#eaf2fd;--green:#2b8a3e;--green-soft:#ebfbee;--red:#c92a2a;--red-soft:#fff5f5;--amber:#e67700;--amber-soft:#fff4e6;--violet-soft:#f3f0ff;
   --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--body);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 56px}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
 .topbar{height:4px;background:var(--grad)}
 header.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:36px;height:36px}
 h1{font-family:Outfit,Inter,sans-serif;font-size:28px;line-height:1.15;margin:0;color:var(--text);letter-spacing:-.3px}
-h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--dim);font-size:13px;margin-top:2px}
 .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
-.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;font:inherit;font-size:13px;font-weight:600;color:var(--body);cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;font-size:13px;font-weight:600;color:var(--body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:default}
 .btn.primary{background:var(--grad);border:0;color:#fff;height:40px;padding:0 18px;font-size:14px}
 .btn.primary:hover{filter:brightness(1.05);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
-.card h2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .card h2 small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint)}
+.section-title{grid-column:span 12;font-family:Outfit,Inter,sans-serif;font-size:18px;font-weight:700;color:var(--text);margin:14px 0 -4px}
 .kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px}
 .kpi .label{font-size:12px;font-weight:600;color:var(--dim)}
-.kpi .value{font-family:Outfit,Inter,sans-serif;font-size:34px;font-weight:700;color:var(--text);line-height:1.1}
+.kpi .value{font-family:Outfit,Inter,sans-serif;font-size:34px;font-weight:700;color:var(--text);line-height:1.1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .kpi .note{font-size:12px;color:var(--faint)}
-.kpi.hero .value{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+.kpi.hero .value .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.delta{font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;line-height:1.4}
+.delta.up{color:var(--green);background:var(--green-soft)}.delta.down{color:var(--red);background:var(--red-soft)}.delta.flat{color:var(--dim);background:var(--bg)}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
 .chart{position:relative;height:240px}
 .chart svg{display:block;width:100%;height:100%;overflow:visible}
 .chart .axis text{font-size:11px;fill:var(--faint)}
 .chart .grid-line{stroke:var(--border-soft)}
-.chart .bar{fill:url(#barGrad);rx:3}
-.chart .bar:hover,.chart .bar.on{fill:var(--g1)}
-.tip{position:absolute;pointer-events:none;background:var(--text);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s}
+.chart .bar{fill:url(#barGrad)}
+.chart .bar.on{fill:var(--g1)}
+.chart .prev{fill:none;stroke:#c3c9d2;stroke-width:1.5;stroke-dasharray:4 3}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s;z-index:5}
 .tip b{font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--grad)}
+.legend i.prev{background:none;border-top:2px dashed #c3c9d2;height:0;border-radius:0;vertical-align:3px}
+/* lists */
 .list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
-.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:6px;overflow:hidden}
+.list .list{margin:6px 0 4px 14px;gap:4px}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:6px;overflow:hidden;width:100%;border:0;background:none;text-align:left;color:inherit}
+button.row{cursor:pointer}
+button.row:hover .name{color:var(--accent)}
 .row .fill{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);border-radius:6px;z-index:0}
-.row .name,.row .num{position:relative;z-index:1}
-.row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500}
-.row .name small{color:var(--faint);font-weight:400;margin-left:6px}
-.row .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--body)}
-.empty{color:var(--faint);font-size:13px;padding:8px 2px}
-.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.list .list .row .fill{background:#f1f3f5}
+.row .name,.row .num,.row .spark{position:relative;z-index:1}
+.row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500;display:flex;align-items:center;gap:6px}
+.row .name .chev{flex:none;width:12px;height:12px;color:var(--faint);transition:transform .15s}
+.row[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.row .name small{color:var(--faint);font-weight:400}
+.row .right{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.row .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--body);min-width:28px;text-align:right}
+.row .pct{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.spark{width:72px;height:22px;display:block}
+.spark path{fill:none;stroke:var(--g2);stroke-width:1.5}
+.empty{color:var(--faint);font-size:13px;padding:8px 2px;list-style:none}
+.loadingrow{color:var(--faint);font-size:12px;padding:4px 10px;list-style:none}
+/* events */
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .ev .tile{border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
 .ev .tile .t{font-size:12px;color:var(--dim);font-weight:600}
 .ev .tile .v{font-family:Outfit,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-top:2px}
+/* heatmap */
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:3px;align-items:center}
+.heat .hl{font-size:11px;color:var(--faint);text-align:right;padding-right:6px}
+.heat .hh{font-size:10px;color:var(--faint);text-align:left;white-space:nowrap;overflow:visible;min-width:0}
+.heat .c{aspect-ratio:1/1;border-radius:3px;background:#eef0f3;min-height:8px}
+.heat-note{font-size:12px;color:var(--faint);margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scale{display:inline-flex;align-items:center;gap:3px}
+.scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* visit log */
+.vl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vl-info{font-size:13px;color:var(--dim)}
+.visits{display:flex;flex-direction:column;gap:8px}
+.visit{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.visit .when{font-weight:600;color:var(--text);font-size:13px}
+.visit .when small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.visit .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.visit .meta b{color:var(--body);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.ev-unlock{background:var(--green-soft);color:var(--green)}
+.chip.ev-resume{background:var(--violet-soft);color:var(--g1)}
+.chip.ev-contact{background:var(--amber-soft);color:var(--amber)}
+.chip.ev-wrong{background:var(--red-soft);color:var(--red)}
+.chip.new{background:#f1f3f5;color:var(--dim)}
+.notice{border:1px dashed var(--border);border-radius:10px;padding:16px;color:var(--body);background:#fbfcfd;font-size:13px}
+.notice ol{margin:8px 0 0;padding-left:20px}
+.notice li{margin:3px 0}
 .status{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
-.err{background:#fff5f5;border:1px solid #ffc9c9;color:var(--red);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none}
-/* key screen */
+.err{background:var(--red-soft);border:1px solid #ffc9c9;color:var(--red);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none}
+/* gates */
 .gate{max-width:460px;margin:10vh auto 0}
 .gate .card{padding:28px}
 .gate h1{font-size:24px;margin-bottom:6px}
@@ -82,8 +130,9 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .gate .fine{font-size:12px;color:var(--faint);margin-top:12px}
 .hidden{display:none!important}
 .loading .card:not(.keep){opacity:.55;transition:opacity .2s}
-@media (max-width:980px){.kpi{grid-column:span 6}.span8,.span4,.span6{grid-column:span 12}}
-@media (max-width:520px){.wrap{padding:20px 14px 40px}.grid{gap:12px}.kpi{grid-column:span 6;padding:14px}.kpi .note{font-size:11px}.ev{grid-template-columns:1fr 1fr}h1{font-size:24px}.kpi .value{font-size:30px}}
+@media (max-width:980px){.kpi{grid-column:span 6}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}}
+@media (max-width:640px){.visit{grid-template-columns:1fr;gap:6px}.heat{grid-template-columns:28px repeat(24,minmax(0,1fr));gap:2px}.heat .hh{font-size:9px}}
+@media (max-width:520px){.wrap{padding:20px 14px 40px}.grid{gap:12px}.kpi{grid-column:span 6;padding:14px}.kpi .note{font-size:11px}h1{font-size:24px}.kpi .value{font-size:28px}.spark{display:none}.card{padding:16px}}
 </style>
 </head>
 <body>
@@ -110,7 +159,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     <p>Connect your GoatCounter account to see who's visiting your portfolio.</p>
     <ol>
       <li>Open <a href="https://elliothylton.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a>.</li>
-      <li>Create a key with only <b>Read statistics</b> ticked.</li>
+      <li>Create a key with <b>Read statistics</b> ticked. Tick <b>Export</b> too if you want the visit log.</li>
       <li>Paste it below.</li>
     </ol>
     <form id="key-form" autocomplete="off">
@@ -135,6 +184,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
         <button type="button" data-days="7">7 days</button>
         <button type="button" data-days="30" aria-pressed="true">30 days</button>
         <button type="button" data-days="90">90 days</button>
+        <button type="button" data-days="365">Year</button>
       </div>
       <button class="btn" type="button" id="refresh">Refresh</button>
       <a class="btn" href="https://elliothylton.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a>
@@ -145,21 +195,56 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   <div id="err" class="err"></div>
 
   <div class="grid" id="grid">
-    <div class="card kpi hero"><span class="label">Visitors</span><span class="value" id="k-visitors">–</span><span class="note" id="k-visitors-note">&nbsp;</span></div>
-    <div class="card kpi"><span class="label">Resume downloads</span><span class="value" id="k-resume">–</span><span class="note">Downloaded or opened the PDF</span></div>
-    <div class="card kpi"><span class="label">Projects unlocked</span><span class="value" id="k-unlock">–</span><span class="note" id="k-unlock-note">Entered the right password</span></div>
-    <div class="card kpi"><span class="label">Reached out</span><span class="value" id="k-contact">–</span><span class="note">Clicked your email or LinkedIn</span></div>
+    <div class="card kpi hero"><span class="label">Visitors</span><span class="value"><span class="n" id="k-visitors">–</span><span class="delta hidden" id="k-visitors-delta"></span></span><span class="note" id="k-visitors-note">&nbsp;</span></div>
+    <div class="card kpi"><span class="label">Resume downloads</span><span class="value"><span id="k-resume">–</span></span><span class="note">Downloaded or opened the PDF</span></div>
+    <div class="card kpi"><span class="label">Projects unlocked</span><span class="value"><span id="k-unlock">–</span></span><span class="note" id="k-unlock-note">Entered the right password</span></div>
+    <div class="card kpi"><span class="label">Reached out</span><span class="value"><span id="k-contact">–</span></span><span class="note">Clicked your email or LinkedIn</span></div>
 
-    <div class="card span12"><h2>Visitors per day <small id="chart-note"></small></h2><div class="chart" id="chart"><div class="tip" id="tip"></div></div></div>
+    <div class="card span12">
+      <h2><span>Visitors over time <small id="chart-note"></small></span><span class="legend"><span><i></i>This period</span><span><i class="prev"></i>Previous period</span></span></h2>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    </div>
 
-    <div class="card span8"><h2>Pages they viewed <small>unique visitors</small></h2><ul class="list" id="pages"></ul></div>
-    <div class="card span4"><h2>Where they came from</h2><ul class="list" id="refs"></ul></div>
+    <div class="section-title">Pages and actions</div>
+    <div class="card span7"><h2>Pages they viewed <small>click a page for where its visitors came from</small></h2><ul class="list" id="pages"></ul></div>
+    <div class="card span5"><h2>What they did</h2><div class="ev" id="events"></div></div>
 
-    <div class="card span12"><h2>What they did</h2><div class="ev" id="events"></div></div>
+    <div class="section-title">Where visitors come from</div>
+    <div class="card span6"><h2>Referrers <small>click for exact links</small></h2><ul class="list" id="refs"></ul></div>
+    <div class="card span6"><h2>Countries <small>click for regions</small></h2><ul class="list" id="locations"></ul></div>
+    <div class="card span6"><h2>Campaigns <small>links with ?utm_campaign= or ?ref=</small></h2><ul class="list" id="campaigns"></ul></div>
+    <div class="card span6"><h2>Languages</h2><ul class="list" id="languages"></ul></div>
 
-    <div class="card span4"><h2>Countries</h2><ul class="list" id="locations"></ul></div>
-    <div class="card span4"><h2>Devices</h2><ul class="list" id="systems"></ul></div>
-    <div class="card span4"><h2>Browsers</h2><ul class="list" id="browsers"></ul></div>
+    <div class="section-title">Devices</div>
+    <div class="card span4"><h2>Operating systems <small>click for versions</small></h2><ul class="list" id="systems"></ul></div>
+    <div class="card span4"><h2>Browsers <small>click for versions</small></h2><ul class="list" id="browsers"></ul></div>
+    <div class="card span4"><h2>Screen sizes <small>click for details</small></h2><ul class="list" id="sizes"></ul></div>
+
+    <div class="section-title">When they visit</div>
+    <div class="card span12">
+      <h2><span>Visitors by day and hour</span><small id="heat-range"></small></h2>
+      <div class="heat" id="heat"></div>
+      <div class="heat-note"><span>Hours are in your GoatCounter time zone (set in GoatCounter → Settings).</span><span class="scale" id="heat-scale"></span></div>
+    </div>
+
+    <div class="section-title">Visit log</div>
+    <div class="card span12 keep">
+      <div class="vl-bar">
+        <div class="seg" role="group" aria-label="Filter visits" id="vl-filter">
+          <button type="button" data-f="all" aria-pressed="true">All visits</button>
+          <button type="button" data-f="unlock">Unlocked projects</button>
+          <button type="button" data-f="resume">Got resume</button>
+          <button type="button" data-f="contact">Reached out</button>
+        </div>
+        <div class="controls">
+          <span class="vl-info" id="vl-info"></span>
+          <button class="btn" type="button" id="vl-load">Load visit log</button>
+          <button class="btn hidden" type="button" id="vl-csv">Download CSV</button>
+        </div>
+      </div>
+      <div id="vl-body"><div class="notice">The visit log lists each visit with where the person came from, their location and device, the pages they opened and what they did. Press <b>Load visit log</b> to fetch it. GoatCounter allows a fresh copy once an hour.</div></div>
+      <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="vl-more">Show more</button></div>
+    </div>
   </div>
 
   <p class="sub" style="margin-top:18px">Counts are unique visitors from GoatCounter. Visits from localhost and the Claude preview aren't counted. <span id="updated"></span></p>
@@ -169,19 +254,25 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 (function () {
   const SITE = 'https://elliothylton.goatcounter.com';
   const KEY = 'gcStatsKey';
+  const EXPORT_KEY = 'gcExportCache';
   const EVENTS = [
-    { path: 'resume-download', label: 'Downloaded resume' },
-    { path: 'resume-open', label: 'Opened resume PDF' },
-    { path: 'projects-unlocked', label: 'Unlocked projects' },
-    { path: 'password-wrong', label: 'Wrong password tries' },
-    { path: 'email-click', label: 'Clicked email' },
-    { path: 'linkedin-click', label: 'Clicked LinkedIn' },
+    { path: 'resume-download', label: 'Downloaded resume', chip: 'ev-resume', short: 'Downloaded resume' },
+    { path: 'resume-open', label: 'Opened resume PDF', chip: 'ev-resume', short: 'Opened resume' },
+    { path: 'projects-unlocked', label: 'Unlocked projects', chip: 'ev-unlock', short: 'Unlocked projects' },
+    { path: 'password-wrong', label: 'Wrong password tries', chip: 'ev-wrong', short: 'Wrong password' },
+    { path: 'email-click', label: 'Clicked email', chip: 'ev-contact', short: 'Clicked email' },
+    { path: 'linkedin-click', label: 'Clicked LinkedIn', chip: 'ev-contact', short: 'Clicked LinkedIn' },
   ];
-  const PAGE_NAMES = { '/': 'Home', '/resume': 'Resume' };
+  const EV_BY = Object.fromEntries(EVENTS.map((e) => [e.path, e]));
+  const PAGE_NAMES = { '/': 'Home', '/resume': 'Resume', '/project1': 'Microsoft Trainers Portal', '/project5': 'Mission: WinPossible', '/project6': 'Azure Partner Resources Explorer' };
   const $ = (id) => document.getElementById(id);
-  const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString());
+  const fmt = (n) => (n == null || isNaN(n) ? '–' : Number(n).toLocaleString());
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  let regionNames = null; try { regionNames = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }); } catch (e) {}
+  const countryName = (code) => { if (!code) return 'Unknown'; const c = code.split('-')[0]; try { return (regionNames && regionNames.of(c)) || code; } catch (e) { return code; } };
   let days = 30;
   let busy = false;
+  let gen = 0;
 
   function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function setKey(k) { try { k ? localStorage.setItem(KEY, k) : localStorage.removeItem(KEY); } catch (e) {} }
@@ -193,49 +284,90 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   }
   function showApp() { $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
 
+  // ---- API with a gentle rate limit (GoatCounter allows ~4 requests/second)
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function api(path, params) {
-    const u = new URL(SITE + '/api/v0' + path);
-    Object.entries(params || {}).forEach(([k, v]) => u.searchParams.set(k, v));
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const r = await fetch(u, { headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } });
-      if (r.status === 429) { await sleep(1100); continue; }
-      if (r.status === 401 || r.status === 403) { const e = new Error('auth'); e.auth = true; throw e; }
-      if (!r.ok) throw new Error('GoatCounter answered ' + r.status + ' for ' + path);
-      return r.json();
-    }
-    throw new Error('GoatCounter is rate limiting; try Refresh in a moment.');
+  let lastCall = 0; let chain = Promise.resolve();
+  function api(path, params, init) {
+    const run = async () => {
+      const wait = Math.max(0, lastCall + 300 - Date.now()); if (wait) await sleep(wait);
+      lastCall = Date.now();
+      const u = new URL(SITE + '/api/v0' + path);
+      Object.entries(params || {}).forEach(([k, v]) => { if (v != null) u.searchParams.set(k, v); });
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const r = await fetch(u, Object.assign({ headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } }, init || {}));
+        if (r.status === 429) { await sleep(1200); lastCall = Date.now(); continue; }
+        if (r.status === 401) { const e = new Error('auth'); e.auth = true; throw e; }
+        if (r.status === 403) { const e = new Error('forbidden'); e.forbidden = true; try { e.detail = (await r.json()).error; } catch (x) {} throw e; }
+        if (init && init.raw) return r;
+        if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.error || (j.errors && JSON.stringify(j.errors)) || ''; } catch (x) {} const e = new Error(m || ('GoatCounter answered ' + r.status)); e.status = r.status; throw e; }
+        return r.json();
+      }
+      throw new Error('GoatCounter is busy; try Refresh in a moment.');
+    };
+    const p = chain.then(run, run); chain = p.catch(() => {}); return p;
   }
 
-  function range() {
+  function range(offsetDays) {
     const end = new Date(); end.setMinutes(0, 0, 0); end.setHours(end.getHours() + 1);
     const start = new Date(end);
-    if (days === 1) { start.setHours(0, 0, 0, 0); } else { start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0); }
+    if (days === 1) start.setHours(0, 0, 0, 0); else { start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0); }
+    if (offsetDays) { const span = days === 1 ? 1 : days; const ps = new Date(start); ps.setDate(ps.getDate() - span); return { start: ps.toISOString(), end: start.toISOString(), s: ps, e: start }; }
     return { start: start.toISOString(), end: end.toISOString(), s: start, e: end };
   }
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
-  function list(el, items, opts) {
-    el.textContent = '';
-    if (!items.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No visits yet in this range.'; el.appendChild(li); return; }
+  // ---- drawing helpers
+  const NS = 'http://www.w3.org/2000/svg';
+  function chevron() { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'chev'); s.innerHTML = '<path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'; return s; }
+  function spark(values) {
+    const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'spark'); s.setAttribute('viewBox', '0 0 72 22'); s.setAttribute('preserveAspectRatio', 'none');
+    if (!values || values.length < 2) return s;
+    const max = Math.max(1, ...values); const step = 72 / (values.length - 1);
+    const d = values.map((v, i) => (i ? 'L' : 'M') + (i * step).toFixed(1) + ' ' + (20 - (v / max) * 18).toFixed(1)).join(' ');
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); s.appendChild(p); return s;
+  }
+
+  // list with optional drill-down
+  function list(ul, items, opts) {
+    opts = opts || {}; ul.textContent = '';
+    if (!items.length) { ul.appendChild(el('li', 'empty', opts.empty || 'Nothing in this range yet.')); return; }
+    const total = opts.total || items.reduce((a, x) => a + x.count, 0) || 1;
     const max = Math.max(...items.map((x) => x.count), 1);
-    items.slice(0, (opts && opts.max) || 8).forEach((x) => {
-      const li = document.createElement('li'); li.className = 'row';
-      const f = document.createElement('span'); f.className = 'fill'; f.style.width = Math.max(4, (x.count / max) * 100) + '%';
-      const n = document.createElement('span'); n.className = 'name'; n.textContent = x.name || '(unknown)'; n.title = x.name || '';
-      if (x.hint) { const s = document.createElement('small'); s.textContent = x.hint; n.appendChild(s); }
-      const c = document.createElement('span'); c.className = 'num'; c.textContent = fmt(x.count);
-      li.append(f, n, c); el.appendChild(li);
+    items.slice(0, opts.max || 10).forEach((x) => {
+      const li = el('li');
+      const row = el(x.drill ? 'button' : 'div', 'row'); if (x.drill) { row.type = 'button'; row.setAttribute('aria-expanded', 'false'); }
+      const f = el('span', 'fill'); f.style.width = Math.max(3, (x.count / max) * 100) + '%';
+      const n = el('span', 'name'); if (x.drill) n.appendChild(chevron());
+      const label = el('span', null, x.name || '(unknown)'); label.title = x.name || ''; n.appendChild(label);
+      if (x.hint) n.appendChild(el('small', null, x.hint));
+      const right = el('span', 'right');
+      if (x.spark) right.appendChild(spark(x.spark));
+      if (!opts.noPct) right.appendChild(el('span', 'pct', Math.round((x.count / total) * 100) + '%'));
+      right.appendChild(el('span', 'num', fmt(x.count)));
+      row.append(f, n, right); li.appendChild(row);
+      if (x.drill) {
+        let sub = null;
+        row.addEventListener('click', async () => {
+          const open = row.getAttribute('aria-expanded') === 'true';
+          row.setAttribute('aria-expanded', String(!open));
+          if (open) { if (sub) sub.classList.add('hidden'); return; }
+          if (sub) { sub.classList.remove('hidden'); return; }
+          sub = el('ul', 'list'); sub.appendChild(el('li', 'loadingrow', 'Loading…')); li.appendChild(sub);
+          try { const kids = await x.drill(); list(sub, kids, { max: 15, empty: 'No more detail for this one.' }); }
+          catch (err) { sub.textContent = ''; sub.appendChild(el('li', 'loadingrow', 'Couldn’t load detail: ' + (err.message || err))); }
+        });
+      }
+      ul.appendChild(li);
     });
   }
 
-  function chart(series) {
+  function chart(series, prev) {
     const box = $('chart'); const tip = $('tip');
     box.querySelectorAll('svg').forEach((s) => s.remove());
     const W = box.clientWidth, H = box.clientHeight, pl = 34, pr = 6, pt = 10, pb = 26;
-    const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = '<defs><linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f7fe6"/><stop offset="1" stop-color="#15aabf"/></linearGradient></defs>';
-    const max = Math.max(4, ...series.map((d) => d.v));
+    const max = Math.max(4, ...series.map((d) => d.v), ...(prev || []).map((d) => d.v));
     const step = Math.pow(10, Math.floor(Math.log10(max))) || 1;
     const top = Math.ceil(max / step) * step;
     const iw = W - pl - pr, ih = H - pt - pb;
@@ -248,99 +380,346 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     svg.appendChild(g);
     const n = series.length || 1; const bw = iw / n; const gap = Math.min(6, bw * 0.25);
     const every = Math.ceil(n / Math.max(2, Math.floor(iw / 64)));
+    if (prev && prev.length === n) {
+      const d = prev.map((p, i) => (i ? 'L' : 'M') + (pl + i * bw + bw / 2).toFixed(1) + ' ' + (pt + ih - (p.v / top) * ih).toFixed(1)).join(' ');
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', d); path.setAttribute('class', 'prev'); svg.appendChild(path);
+    }
     series.forEach((d, i) => {
       const h = (d.v / top) * ih; const x = pl + i * bw + gap / 2; const y = pt + ih - h;
       const r = document.createElementNS(NS, 'rect');
       r.setAttribute('x', x); r.setAttribute('y', h ? y : pt + ih - 1); r.setAttribute('width', Math.max(1, bw - gap)); r.setAttribute('height', Math.max(1, h)); r.setAttribute('rx', Math.min(3, (bw - gap) / 2)); r.setAttribute('class', 'bar');
       const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('x', pl + i * bw); hit.setAttribute('y', pt); hit.setAttribute('width', bw); hit.setAttribute('height', ih); hit.setAttribute('fill', 'transparent');
-      const on = () => { r.classList.add('on'); tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = fmt(d.v); tip.append(b, document.createTextNode(' visitors · ' + d.label)); tip.style.left = Math.min(W - 60, Math.max(60, x + (bw - gap) / 2)) + 'px'; tip.style.top = (h ? y : pt + ih) + 'px'; tip.style.opacity = 1; };
+      const on = () => {
+        r.classList.add('on'); tip.textContent = '';
+        tip.append(el('b', null, fmt(d.v)), document.createTextNode(' visitors · ' + d.label));
+        if (prev && prev[i]) tip.append(document.createElement('br'), document.createTextNode(fmt(prev[i].v) + ' in the previous period'));
+        tip.style.left = Math.min(W - 80, Math.max(80, x + (bw - gap) / 2)) + 'px'; tip.style.top = (h ? y : pt + ih) + 'px'; tip.style.opacity = 1;
+      };
       const off = () => { r.classList.remove('on'); tip.style.opacity = 0; };
       hit.addEventListener('mouseenter', on); hit.addEventListener('mouseleave', off); hit.addEventListener('touchstart', on, { passive: true });
       svg.append(r, hit);
-      if (i % every === 0) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x + (bw - gap) / 2); t.setAttribute('y', H - 6); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'axis'); t.style.fontSize = '11px'; t.style.fill = '#9aa1ab'; t.textContent = d.short; svg.appendChild(t); }
+      if (d.short && i % every === 0) { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x + (bw - gap) / 2); t.setAttribute('y', H - 6); t.setAttribute('text-anchor', 'middle'); t.style.fontSize = '11px'; t.style.fill = '#9aa1ab'; t.textContent = d.short; svg.appendChild(t); }
     });
     box.insertBefore(svg, tip);
   }
 
-  let lastSeries = [];
+  function heatColor(v, max) {
+    if (!v) return '#eef0f3';
+    const t = Math.min(1, v / max);
+    const a = [234, 242, 253], b = [47, 127, 230], c = [112, 72, 232];
+    const mix = (p, q, k) => p.map((x, i) => Math.round(x + (q[i] - x) * k));
+    const rgb = t < 0.6 ? mix(a, b, t / 0.6) : mix(b, c, (t - 0.6) / 0.4);
+    return 'rgb(' + rgb.join(',') + ')';
+  }
+  function heatmap(stats) {
+    const grid = Array.from({ length: 7 }, () => new Array(24).fill(0));
+    (stats || []).forEach((d) => {
+      if (!d.day || !d.hourly) return;
+      const [y, m, dd] = d.day.split('-').map(Number); const wd = (new Date(y, m - 1, dd).getDay() + 6) % 7;
+      d.hourly.forEach((v, h) => { grid[wd][h] += v || 0; });
+    });
+    const max = Math.max(1, ...grid.flat());
+    const box = $('heat'); box.textContent = '';
+    box.appendChild(el('span'));
+    for (let h = 0; h < 24; h++) box.appendChild(el('span', 'hh', h % 3 === 0 ? (h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p') : ''));
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((name, wd) => {
+      box.appendChild(el('span', 'hl', name));
+      for (let h = 0; h < 24; h++) {
+        const c = el('span', 'c'); const v = grid[wd][h]; c.style.background = heatColor(v, max);
+        c.title = name + ' ' + (h % 12 || 12) + (h < 12 ? ' AM' : ' PM') + ': ' + v + ' visitor' + (v === 1 ? '' : 's');
+        box.appendChild(c);
+      }
+    });
+    const sc = $('heat-scale'); sc.textContent = ''; sc.append(document.createTextNode('Fewer '));
+    [0, 0.25, 0.5, 0.75, 1].forEach((k) => { const i = el('i'); i.style.background = heatColor(k ? k * max : 0, max); sc.appendChild(i); });
+    sc.append(document.createTextNode(' More'));
+  }
+
+  // ---- main load
+  let lastSeries = [], lastPrev = [];
   async function load() {
-    if (busy || !getKey()) return; busy = true;
+    if (busy || !getKey()) return; busy = true; const my = ++gen;
     $('err').style.display = 'none'; document.body.classList.add('loading');
-    const { start, end, s, e } = range();
+    const { start, end, s, e } = range(); const pr = range(true);
     const opts = { year: 'numeric', month: 'short', day: 'numeric' };
     $('range-label').textContent = days === 1 ? 'Today, ' + s.toLocaleDateString(undefined, opts) : s.toLocaleDateString(undefined, opts) + ' – ' + new Date(e - 1).toLocaleDateString(undefined, opts);
+    $('heat-range').textContent = $('range-label').textContent;
+    const P = { start, end };
     try {
-      const total = await api('/stats/total', { start, end });
-      const hits = await api('/stats/hits', { start, end, limit: 100, group: days === 1 ? 'hour' : 'day' });
-      await sleep(400);
-      const refs = await api('/stats/toprefs', { start, end, limit: 10 });
-      const locs = await api('/stats/locations', { start, end, limit: 10 });
-      await sleep(400);
-      const syss = await api('/stats/systems', { start, end, limit: 10 });
-      const brws = await api('/stats/browsers', { start, end, limit: 10 });
+      const total = await api('/stats/total', P);
+      const prevTotal = await api('/stats/total', { start: pr.start, end: pr.end });
+      const hits = await api('/stats/hits', Object.assign({ limit: 100, group: 'day' }, P));
+      if (my !== gen) return;
 
-      const all = (hits.hits || []);
+      const all = hits.hits || [];
       const pages = all.filter((h) => !h.event);
       const evs = all.filter((h) => h.event);
-      const evCount = (p) => { const h = evs.find((x) => x.path === p || x.path === '/' + p); return h ? h.count : 0; };
+      const evCount = (p) => evs.filter((x) => x.path === p || x.path === '/' + p).reduce((a, x) => a + x.count, 0);
 
-      const visitors = (total.total || 0) - (total.total_events || 0);
-      $('k-visitors').textContent = fmt(Math.max(0, visitors));
-      const stats = total.stats || [];
-      const avg = stats.length ? visitors / Math.max(1, days) : 0;
-      $('k-visitors-note').textContent = days === 1 ? 'So far today' : fmt(Math.round(avg * 10) / 10) + ' per day on average';
+      const visitors = Math.max(0, (total.total || 0) - (total.total_events || 0));
+      const prevVisitors = Math.max(0, (prevTotal.total || 0) - (prevTotal.total_events || 0));
+      $('k-visitors').textContent = fmt(visitors);
+      const dEl = $('k-visitors-delta');
+      if (prevVisitors || visitors) {
+        dEl.classList.remove('hidden', 'up', 'down', 'flat');
+        if (!prevVisitors) { dEl.textContent = 'New'; dEl.classList.add('up'); }
+        else { const pct = Math.round(((visitors - prevVisitors) / prevVisitors) * 100); dEl.textContent = (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '') + Math.abs(pct) + '%'; dEl.classList.add(pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat'); }
+        dEl.title = fmt(prevVisitors) + ' visitors in the previous ' + (days === 1 ? 'day' : days + ' days');
+      } else dEl.classList.add('hidden');
+      $('k-visitors-note').textContent = days === 1 ? 'So far today · ' + fmt(prevVisitors) + ' yesterday' : fmt(Math.round((visitors / days) * 10) / 10) + ' a day · ' + fmt(prevVisitors) + ' the period before';
       $('k-resume').textContent = fmt(evCount('resume-download') + evCount('resume-open'));
       const unl = evCount('projects-unlocked'), wrong = evCount('password-wrong');
       $('k-unlock').textContent = fmt(unl);
       $('k-unlock-note').textContent = wrong ? fmt(wrong) + ' wrong password ' + (wrong === 1 ? 'try' : 'tries') : 'Entered the right password';
       $('k-contact').textContent = fmt(evCount('email-click') + evCount('linkedin-click'));
 
-      // per-day (or per-hour today) visitors from page hits
-      let series;
+      // chart
+      const stats = total.stats || []; const pstats = prevTotal.stats || [];
+      let series, prev;
       if (days === 1) {
-        const hours = new Array(24).fill(0);
-        stats.forEach((d) => (d.hourly || []).forEach((v, i) => { hours[i] += v; }));
-        series = hours.map((v, i) => ({ v, label: (i % 12 || 12) + (i < 12 ? ' AM' : ' PM') + ' UTC', short: i % 6 === 0 ? String(i).padStart(2, '0') + ':00' : '' }));
-        $('chart-note').textContent = 'by hour, UTC';
+        const hours = new Array(24).fill(0); stats.forEach((d) => (d.hourly || []).forEach((v, i) => { hours[i] += v; }));
+        const ph = new Array(24).fill(0); pstats.forEach((d) => (d.hourly || []).forEach((v, i) => { ph[i] += v; }));
+        series = hours.map((v, i) => ({ v, label: (i % 12 || 12) + (i < 12 ? ' AM' : ' PM'), short: i % 6 === 0 ? (i % 12 || 12) + (i < 12 ? 'am' : 'pm') : '' }));
+        prev = ph.map((v) => ({ v }));
+        $('chart-note').textContent = 'by hour';
       } else {
-        const byDay = {}; stats.forEach((d) => { byDay[d.day] = (d.daily || 0); });
-        series = [];
-        const d0 = new Date(s); for (let i = 0; i < days; i++) { const d = new Date(d0); d.setDate(d0.getDate() + i); const k = d.toISOString().slice(0, 10); const kl = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-          series.push({ v: byDay[kl] != null ? byDay[kl] : (byDay[k] || 0), label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), short: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) }); }
-        $('chart-note').textContent = 'includes events';
+        const byDay = {}; stats.forEach((d) => { byDay[d.day] = (byDay[d.day] || 0) + (d.daily || 0); });
+        const pByDay = {}; pstats.forEach((d) => { pByDay[d.day] = (pByDay[d.day] || 0) + (d.daily || 0); });
+        const weekly = days > 90;
+        series = []; prev = [];
+        const d0 = new Date(s); const pd0 = new Date(pr.s);
+        if (!weekly) {
+          for (let i = 0; i < days; i++) {
+            const d = new Date(d0); d.setDate(d0.getDate() + i); const pdd = new Date(pd0); pdd.setDate(pd0.getDate() + i);
+            series.push({ v: byDay[ymd(d)] || 0, label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), short: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
+            prev.push({ v: pByDay[ymd(pdd)] || 0 });
+          }
+          $('chart-note').textContent = 'per day, including actions';
+        } else {
+          for (let w = 0; w < Math.ceil(days / 7); w++) {
+            let v = 0, pv = 0; const ws = new Date(d0); ws.setDate(d0.getDate() + w * 7);
+            for (let k = 0; k < 7; k++) { const d = new Date(ws); d.setDate(ws.getDate() + k); v += byDay[ymd(d)] || 0; const pdd = new Date(pd0); pdd.setDate(pd0.getDate() + w * 7 + k); pv += pByDay[ymd(pdd)] || 0; }
+            series.push({ v, label: 'Week of ' + ws.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), short: ws.toLocaleDateString(undefined, { month: 'short' }) + (ws.getDate() <= 7 ? '' : '') });
+            prev.push({ v: pv });
+          }
+          series.forEach((x, i) => { if (i && series[i - 1].short === x.short) x.short = ''; });
+          $('chart-note').textContent = 'per week, including actions';
+        }
       }
-      lastSeries = series; chart(series);
+      lastSeries = series; lastPrev = prev; chart(series, prev);
+      heatmap(stats);
 
-      list($('pages'), pages.map((h) => ({ name: h.title && h.title !== h.path ? h.title : (PAGE_NAMES[h.path] || h.path), hint: h.path, count: h.count })), { max: 10 });
-      list($('refs'), (refs.stats || []).map((x) => ({ name: x.name || 'Direct / unknown', count: x.count })));
-      list($('locations'), (locs.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
-      list($('systems'), (syss.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
-      list($('browsers'), (brws.stats || []).map((x) => ({ name: x.name || x.id, count: x.count })));
+      // pages with sparkline + drill to referrers
+      list($('pages'), pages.map((h) => ({
+        name: PAGE_NAMES[h.path] || (h.title && h.title !== h.path ? h.title : h.path), hint: h.path, count: h.count,
+        spark: days > 1 ? (h.stats || []).map((x) => x.daily || 0) : null,
+        drill: () => api('/stats/hits/' + h.path_id, Object.assign({ limit: 15 }, P)).then((r) => (r.refs || []).map((x) => ({ name: x.name || 'Direct / unknown', count: x.count }))),
+      })), { max: 12, empty: 'No page views in this range yet.' });
 
+      // events (known first, then any others)
       const evBox = $('events'); evBox.textContent = '';
-      EVENTS.forEach((ev) => { const t = document.createElement('div'); t.className = 'tile'; const a = document.createElement('div'); a.className = 't'; a.textContent = ev.label; const b = document.createElement('div'); b.className = 'v'; b.textContent = fmt(evCount(ev.path)); t.append(a, b); evBox.appendChild(t); });
+      const shown = new Set();
+      EVENTS.forEach((ev) => { shown.add(ev.path); const t = el('div', 'tile'); t.append(el('div', 't', ev.label), el('div', 'v', fmt(evCount(ev.path)))); evBox.appendChild(t); });
+      evs.filter((x) => !shown.has(x.path.replace(/^\//, ''))).forEach((x) => { const t = el('div', 'tile'); t.append(el('div', 't', x.title || x.path), el('div', 'v', fmt(x.count))); evBox.appendChild(t); });
+
+      // breakdowns, each with drill-down
+      const detail = (page) => (x) => () => api('/stats/' + page + '/' + encodeURIComponent(x.id), Object.assign({ limit: 15 }, P)).then((r) => (r.stats || []).map((k) => ({ name: page === 'locations' ? (k.name || k.id) : (k.name || 'Unknown version'), count: k.count })));
+      const breakdown = async (page, ulId, mapName, opts) => {
+        const r = await api('/stats/' + page, Object.assign({ limit: 10 }, P));
+        if (my !== gen) return;
+        list($(ulId), (r.stats || []).map((x) => ({ name: mapName ? mapName(x) : (x.name || x.id || 'Unknown'), count: x.count, drill: x.id && (!opts || !opts.noDrill) ? detail(page)(x) : null })), opts);
+      };
+      await breakdown('toprefs', 'refs', (x) => x.name || 'Direct / unknown', { empty: 'No referrers yet.' });
+      await breakdown('locations', 'locations', (x) => x.name || countryName(x.id));
+      await breakdown('campaigns', 'campaigns', null, { empty: 'No campaign links used yet. Add ?ref=linkedin to links you share to see them here.' });
+      await breakdown('languages', 'languages', null, { noDrill: true, empty: 'No language data. Turn on language collection in GoatCounter → Settings → Data collection.' });
+      await breakdown('systems', 'systems');
+      await breakdown('browsers', 'browsers');
+      await breakdown('sizes', 'sizes');
 
       $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.';
+      renderVisits();
     } catch (err) {
       if (err.auth) { setKey(''); showGate('That key didn’t work. Check it has Read statistics access and paste it again.'); }
-      else { const el = $('err'); el.textContent = 'Couldn’t load your stats: ' + (err.message || err) + '. Try Refresh.'; el.style.display = 'block'; }
+      else { const b = $('err'); b.textContent = 'Couldn’t load everything: ' + (err.detail || err.message || err) + '. Try Refresh.'; b.style.display = 'block'; }
     } finally { busy = false; document.body.classList.remove('loading'); }
   }
 
+  // ---- visit log (CSV export of individual pageviews)
+  let vlRows = null, vlFilter = 'all', vlShown = 25, vlCsv = '';
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0]) rows.push(row); row = []; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  function toRecords(text) {
+    const rows = parseCSV(text); if (!rows.length) return [];
+    const head = rows[0]; const version = String(head[0]).split(',')[0].trim();
+    const names = head.slice(head.length === 15 ? 1 : 0).map((h) => h.replace(/^\d+,/, '').trim().toLowerCase());
+    const idx = (n) => names.indexOf(n);
+    const I = { path: idx('path'), title: idx('title'), event: idx('event'), browser: idx('browser'), system: idx('system'), session: idx('session'), bot: idx('bot'), ref: idx('referrer'), scheme: idx('referrer scheme'), size: idx('screen size'), loc: idx('location'), first: idx('firstvisit'), date: idx('date') };
+    if (I.path < 0) I.path = 0;
+    return rows.slice(1).map((r) => {
+      const g = (k) => (I[k] >= 0 ? (r[I[k]] || '') : '');
+      return { version, path: g('path'), title: g('title'), event: g('event') === 'true', browser: g('browser'), system: g('system'), session: g('session'), bot: g('bot'), ref: g('ref'), scheme: g('scheme'), size: g('size'), loc: g('loc'), first: g('first') === 'true', date: new Date(g('date')) };
+    }).filter((x) => x.path && !isNaN(x.date) && (!x.bot || x.bot === '0'));
+  }
+  function deviceKind(size) {
+    const w = parseInt(String(size).split(',')[0], 10); if (!w) return '';
+    return w < 600 ? 'Phone' : w < 1100 ? 'Tablet' : 'Computer';
+  }
+  function refLabel(r) {
+    if (!r.ref) return 'Direct / unknown';
+    if (r.scheme === 'h') { try { const u = new URL(r.ref.indexOf('//') === -1 ? 'https://' + r.ref : r.ref); return u.hostname.replace(/^www\./, '') + (u.pathname && u.pathname !== '/' ? u.pathname : ''); } catch (e) { return r.ref; } }
+    return r.ref;
+  }
+  function sessionsFrom(records) {
+    const { s, e } = range();
+    const by = new Map();
+    records.filter((r) => r.date >= s && r.date < e).forEach((r) => {
+      const k = r.session || ('x' + r.date.getTime());
+      if (!by.has(k)) by.set(k, []); by.get(k).push(r);
+    });
+    const out = [];
+    by.forEach((rs) => {
+      rs.sort((a, b) => a.date - b.date);
+      const pages = []; const events = [];
+      rs.forEach((r) => {
+        if (r.event) { const k = r.path.replace(/^\//, ''); if (!events.includes(k)) events.push(k); }
+        else { const nm = PAGE_NAMES[r.path] || r.title || r.path; if (pages[pages.length - 1] !== nm) pages.push(nm); }
+      });
+      const firstWithRef = rs.find((r) => r.ref) || rs[0];
+      const withLoc = rs.find((r) => r.loc) || rs[0];
+      const withDev = rs.find((r) => r.system || r.browser) || rs[0];
+      out.push({ start: rs[0].date, end: rs[rs.length - 1].date, pages, events, ref: refLabel(firstWithRef), loc: withLoc.loc, system: withDev.system, browser: withDev.browser, device: deviceKind(withDev.size), isNew: rs.some((r) => r.first) });
+    });
+    return out.sort((a, b) => b.start - a.start);
+  }
+  function renderVisits() {
+    const body = $('vl-body'); if (!vlRows) return;
+    const sessions = sessionsFrom(vlRows);
+    const has = (x, list) => x.events.some((e) => list.includes(e));
+    const filtered = sessions.filter((x) => vlFilter === 'all' || (vlFilter === 'unlock' && has(x, ['projects-unlocked'])) || (vlFilter === 'resume' && has(x, ['resume-download', 'resume-open'])) || (vlFilter === 'contact' && has(x, ['email-click', 'linkedin-click'])));
+    body.textContent = '';
+    if (!sessions.length) { body.appendChild(el('div', 'notice', 'No individual visits in this date range yet.')); $('vl-more').classList.add('hidden'); return; }
+    if (!filtered.length) { body.appendChild(el('div', 'notice', 'No visits match this filter in the selected range.')); $('vl-more').classList.add('hidden'); return; }
+    const box = el('div', 'visits');
+    filtered.slice(0, vlShown).forEach((x) => {
+      const v = el('div', 'visit');
+      const when = el('div', 'when', x.start.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }));
+      const mins = Math.round((x.end - x.start) / 60000);
+      when.appendChild(el('small', null, x.start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (mins >= 1 ? ' · ' + mins + ' min' : '')));
+      const main = el('div');
+      const meta = el('div', 'meta');
+      const add = (k, val) => { if (!val) return; const s = el('span'); s.append(el('b', null, k + ' '), document.createTextNode(val)); meta.appendChild(s); };
+      const locParts = (x.loc || '').split('-');
+      add('From', x.loc ? countryName(locParts[0]) + (locParts[1] ? ' (' + locParts[1] + ')' : '') : 'Unknown location');
+      add('Via', x.ref);
+      add('On', [x.device, x.system, x.browser].filter(Boolean).join(' · '));
+      main.appendChild(meta);
+      const chips = el('div', 'chips');
+      x.pages.forEach((p) => chips.appendChild(el('span', 'chip', p)));
+      x.events.forEach((k) => { const ev = EV_BY[k]; chips.appendChild(el('span', 'chip ' + (ev ? ev.chip : ''), ev ? ev.short : k)); });
+      if (x.isNew) chips.appendChild(el('span', 'chip new', 'First visit'));
+      main.appendChild(chips);
+      v.append(when, main); box.appendChild(v);
+    });
+    body.appendChild(box);
+    $('vl-info').textContent = fmt(filtered.length) + ' visit' + (filtered.length === 1 ? '' : 's');
+    $('vl-more').classList.toggle('hidden', filtered.length <= vlShown);
+  }
+  function exportCache() { try { return JSON.parse(localStorage.getItem(EXPORT_KEY) || 'null'); } catch (e) { return null; } }
+  function useCsv(text, at) {
+    vlCsv = text; vlRows = toRecords(text); vlShown = 25;
+    $('vl-csv').classList.remove('hidden');
+    $('vl-load').textContent = 'Refresh visit log';
+    $('vl-load').title = 'Fetched ' + new Date(at).toLocaleString();
+    renderVisits();
+  }
+  function setupNotice(title, steps) {
+    const n = el('div', 'notice'); n.appendChild(el('b', null, title));
+    const ol = el('ol'); steps.forEach((s) => { const li = el('li'); li.innerHTML = s; ol.appendChild(li); }); n.appendChild(ol);
+    const body = $('vl-body'); body.textContent = ''; body.appendChild(n);
+  }
+  async function loadVisits() {
+    const btn = $('vl-load'); const info = $('vl-info');
+    const cached = exportCache();
+    if (cached && Date.now() - cached.at < 60 * 60 * 1000 && vlRows) { info.textContent = 'GoatCounter allows a new visit log once an hour. Showing the copy from ' + new Date(cached.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.'; return; }
+    btn.disabled = true; info.textContent = 'Asking GoatCounter for your visit log…';
+    try {
+      let job;
+      try { job = await api('/export', null, { method: 'POST', body: JSON.stringify({ format: 'csv' }) }); }
+      catch (err) {
+        if (err.forbidden) { setupNotice('Your API key can’t export visits yet.', ['Open <a href="https://elliothylton.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a> and edit your key (or make a new one).', 'Tick <b>Export</b> as well as <b>Read statistics</b>, then save.', 'If you made a new key, press Sign out here and paste it in.']); info.textContent = ''; return; }
+        if (err.status === 400 || err.status === 429) { if (cached) { useCsv(cached.csv, cached.at); info.textContent = 'GoatCounter allows a new export once an hour. Showing the copy from ' + new Date(cached.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.'; return; } info.textContent = 'GoatCounter says: ' + err.message + '. It allows one visit log an hour; try again later.'; return; }
+        throw err;
+      }
+      let st = job;
+      for (let i = 0; i < 40 && !(st.finished_at); i++) { await sleep(2500); info.textContent = 'Preparing your visit log…'; st = await api('/export/' + job.id); }
+      if (st.error) throw new Error(st.error);
+      if (!st.finished_at) throw new Error('GoatCounter is still preparing it. Try again in a minute');
+      const r = await api('/export/' + job.id + '/download', null, { raw: true });
+      if (!r.ok) throw new Error('download answered ' + r.status);
+      const buf = new Uint8Array(await r.arrayBuffer());
+      let text;
+      if (buf[0] === 0x1f && buf[1] === 0x8b && 'DecompressionStream' in window) { text = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
+      else text = new TextDecoder().decode(buf);
+      const at = Date.now();
+      try { localStorage.setItem(EXPORT_KEY, JSON.stringify({ at, csv: text })); } catch (e) { /* too big to cache; fine */ }
+      if (!st.num_rows && toRecords(text).length === 0) {
+        vlRows = []; setupNotice('GoatCounter isn’t keeping individual visits yet.', ['Open <a href="https://elliothylton.goatcounter.com/settings/main" target="_blank" rel="noopener">GoatCounter → Settings</a>.', 'Under <b>Data collection</b>, turn on <b>Individual pageviews</b> and save.', 'Visits from then on will show up here. Earlier ones can’t be recovered.']);
+        info.textContent = ''; return;
+      }
+      useCsv(text, at);
+    } catch (err) {
+      if (err.auth) { setKey(''); showGate('That key didn’t work. Paste it again.'); return; }
+      info.textContent = 'Couldn’t load the visit log: ' + (err.message || err) + '.';
+    } finally { btn.disabled = false; }
+  }
+  $('vl-load').addEventListener('click', loadVisits);
+  $('vl-more').addEventListener('click', () => { vlShown += 25; renderVisits(); });
+  $('vl-csv').addEventListener('click', () => {
+    if (!vlCsv) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([vlCsv], { type: 'text/csv' }));
+    a.download = 'portfolio-visits-' + ymd(new Date()) + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  document.querySelectorAll('#vl-filter button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('#vl-filter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    vlFilter = b.dataset.f; vlShown = 25; renderVisits();
+  }));
+
+  // ---- wiring
   $('key-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const k = $('key-input').value.trim();
     if (!k) { showGate('Paste your API key first.'); return; }
     setKey(k); $('key-input').value = ''; showApp(); load();
   });
-  $('signout').addEventListener('click', () => { setKey(''); showGate(); });
+  $('signout').addEventListener('click', () => { setKey(''); try { localStorage.removeItem(EXPORT_KEY); } catch (e) {} vlRows = null; showGate(); });
   $('refresh').addEventListener('click', load);
-  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.seg[aria-label="Date range"] button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg[aria-label="Date range"] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     days = +b.dataset.days; load();
   }));
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => lastSeries.length && chart(lastSeries), 120); });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => lastSeries.length && chart(lastSeries, lastPrev), 120); });
 
+  function start() {
+    $('pwgate').classList.add('hidden');
+    if (getKey()) {
+      showApp(); load();
+      const c = exportCache(); if (c && c.csv) useCsv(c.csv, c.at);
+    } else showGate();
+  }
+
+  // ---- password gate
   const PW_SALT = 'a13b397e6f291021fc7ab909713a8d15';
   const PW_HASH = '33360e62d5c5cf4d750673a015daa6072fdf5ddeea5cf41e0cffa14d5e300ae6';
   const PW_OK = 'statsPwOk';
@@ -352,10 +731,6 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
   }
   function pwPassed() { try { return localStorage.getItem(PW_OK) === PW_HASH.slice(0, 16); } catch (e) { return false; } }
-  function start() {
-    $('pwgate').classList.add('hidden');
-    if (getKey()) { showApp(); load(); } else { showGate(); }
-  }
   $('pw-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('pw-input').value;
@@ -367,7 +742,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     start();
   });
   $('signout').addEventListener('click', () => { try { localStorage.removeItem(PW_OK); } catch (e) {} $('gate').classList.add('hidden'); $('pw-err').style.display = 'none'; $('pwgate').classList.remove('hidden'); });
-  if (pwPassed()) { start(); } else { $('pwgate').classList.remove('hidden'); setTimeout(() => $('pw-input').focus(), 0); }
+  if (pwPassed()) start(); else { $('pwgate').classList.remove('hidden'); setTimeout(() => $('pw-input').focus(), 0); }
 })();
 </script>
 </body>
