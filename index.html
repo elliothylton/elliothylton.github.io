@@ -963,12 +963,62 @@ function gcCount(o) {
 }
 function gcView(v) {
   if (gcView.last === v) return;
+  gcEngage.flush();
   gcView.last = v;
+  gcEngage.start(v);
   const n = v.indexOf('project') === 0 ? parseInt(v.slice(7), 10) : 0;
   const title = v === 'home' ? 'Home' : v === 'resume' ? 'Resume' : ((CASES[n] && CASES[n].title) || ('Project ' + n));
   gcCount({ path: v === 'home' ? '/' : '/' + v, title: title });
 }
 function gcEvent(path, title) { gcCount({ path: path, title: title, event: true }); }
+// Time on page and scroll depth: one event per page visit, sent when the visitor leaves it.
+const gcEngage = (() => {
+  const BUCKETS = [[10, 'under-10s'], [30, '10-30s'], [60, '30s-1m'], [120, '1-2m'], [300, '2-5m'], [600, '5-10m'], [Infinity, '10m-plus']];
+  let view = null, ms = 0, since = 0, depth = 0;
+  const visible = () => typeof document === 'undefined' || document.visibilityState !== 'hidden';
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h <= 40 ? 100 : Math.round((window.scrollY / h) * 100);
+    if (pct > depth) depth = pct;
+  };
+  const pause = () => { if (since) { ms += Date.now() - since; since = 0; } };
+  const flush = () => {
+    if (!view) return;
+    pause(); onScroll();
+    const sec = ms / 1000;
+    if (sec >= 1) {
+      const b = BUCKETS.find((x) => sec < x[0])[1];
+      const d = depth >= 90 ? 100 : depth >= 75 ? 75 : depth >= 50 ? 50 : depth >= 25 ? 25 : 0;
+      gcEvent('time/' + view + '/' + b, 'Time on page');
+      gcEvent('scroll/' + view + '/' + d, 'Scroll depth');
+    }
+    ms = 0; depth = 0; since = visible() ? Date.now() : 0;
+  };
+  const start = (v) => { view = v; ms = 0; depth = 0; since = visible() ? Date.now() : 0; setTimeout(onScroll, 500); };
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    // Leaving the tab sends what we have; coming back starts a fresh stretch on the same page.
+    document.addEventListener('visibilitychange', () => { if (visible()) { since = Date.now(); } else { flush(); } });
+    window.addEventListener('pagehide', flush);
+  }
+  return { start, flush };
+})();
+// City and network (company or ISP), looked up once per browser session.
+function gcGeo() {
+  if (typeof location === 'undefined' || location.hostname !== 'elliothylton.github.io') return;
+  try { if (sessionStorage.getItem('gcGeo')) return; sessionStorage.setItem('gcGeo', '1'); } catch (e) { return; }
+  const clean = (x) => String(x || '').replace(/[\/\\?#]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const send = (city, region, country, org) => {
+    if (city || country) gcEvent('geo/' + clean([city, region, country].filter(Boolean).join(', ')), 'Visitor city');
+    if (org) gcEvent('net/' + clean(org), 'Visitor network');
+  };
+  fetch('https://ipinfo.io/json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => send(d.city, d.region, d.country, String(d.org || '').replace(/^AS\d+\s+/, '')))
+    .catch(() => fetch('https://ipwho.is/').then((r) => r.json()).then((d) => {
+      if (d && d.success !== false) send(d.city, d.region, d.country_code, (d.connection && (d.connection.org || d.connection.isp)) || '');
+    }))
+    .catch(() => {});
+}
 const PW_HASH = '9f59d149377879c35b8f387c78d254e02f21be2babe8a2d631a2f91c14d4f9fc';
 const PH = 'Placeholder \u2014 ';
 
@@ -1192,6 +1242,7 @@ class Component extends DCLogic {
     };
     window.addEventListener('hashchange', this.onHash);
     this.onHash();
+    gcGeo();
     this.onKey = (e) => {
       if (e.key === 'Escape' && this.state.lightbox) this.setState({ lightbox: '' });
     };
