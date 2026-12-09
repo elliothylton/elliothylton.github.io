@@ -1363,6 +1363,8 @@ class Component extends DCLogic {
       if (!a) return;
       const h = a.getAttribute('href') || '';
       if (h.indexOf('mailto:') === 0) gcEvent('email-click', 'Clicked email link');
+      else if (h.indexOf('tel:') === 0) gcEvent('phone-click', 'Clicked phone number');
+      else if (h.indexOf('linkedin.com/posts/') !== -1) gcEvent('linkedin-post-click', 'Opened a LinkedIn post about Mission: WinPossible');
       else if (h.indexOf('linkedin.com') !== -1) gcEvent('linkedin-click', 'Clicked LinkedIn link');
       else if (/Elliot-Hylton-resume\.pdf$/.test(h) && !a.closest('.res-dl')) gcEvent('resume-open', 'Opened resume PDF');
     };
