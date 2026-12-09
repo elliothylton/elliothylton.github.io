@@ -343,7 +343,7 @@ a:hover{color:var(--accent-hover)}
 <a href="{{ link.href }}" onClick="{{ link.onClick }}" aria-current="{{ link.current }}" style="{{ link.style }}" style-hover="background:var(--surface-hover)">
 <span aria-hidden="true" style="display:inline-block;width:25px;height:25px;flex:0 0 25px;background-color:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center;mask-image:{{ link.mask }}"></span>{{ link.label }}</a>
 </sc-for>
-<div style="display:flex;align-items:center;gap:12px;padding:14px 12px 6px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dimmed)">Projects</div>
+<div style="display:flex;align-items:center;gap:12px;padding:14px 12px 6px;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dimmed)">Work projects</div>
 <sc-for list="{{ navProjects }}" as="p" hint-placeholder-count="4">
 <a href="{{ p.href }}" onClick="{{ p.onClick }}" aria-current="{{ p.current }}" style="{{ p.style }}" style-hover="background:var(--surface-hover)">
 <span aria-hidden="true" style="display:inline-block;width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;opacity:0.5"></span>{{ p.label }}</a>
