@@ -260,7 +260,21 @@ a:hover{color:var(--accent-hover)}
 .nav-soon-dot{display:inline-block;width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;opacity:0.35}
 .nav-soon-label{flex:1;min-width:0;opacity:0.75}
 .nav-soon-tag{flex:0 0 auto;padding:2px 7px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-subtle);font-size:10px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text-dimmed)}
-.cs-head{display:flex;flex-direction:column;gap:6px}
+.cs-head{display:flex;flex-direction:column;gap:6px;position:relative}
+.cs-dl-top{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border-default,#dee2e6);border-radius:6px;background:var(--surface,#fff);font:inherit;font-size:13px;font-weight:600;color:var(--text-heading);cursor:pointer;box-shadow:var(--mantine-shadow-xs)}
+.cs-dl-top:hover{border-color:var(--mantine-color-blue-5,#339af0);color:var(--mantine-color-blue-7,#1c7ed6)}
+@media (max-width:700px){.cs-dl-top{position:static;align-self:flex-start;order:5;margin-top:6px}}
+.dlm-wrap{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(33,37,41,.55)}
+.dlm{position:relative;width:min(480px,100%);max-height:calc(100vh - 40px);overflow:auto;display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:12px;background:var(--surface,#fff);box-shadow:var(--mantine-shadow-xl,0 20px 50px rgba(0,0,0,.25))}
+.dlm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding-right:32px;font-family:var(--mantine-font-family-display);font-size:20px;font-weight:700;color:var(--text-heading)}
+.dlm-h .dl-tag{margin:0}
+.dlm-x{position:absolute;top:14px;right:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;border-radius:6px;background:transparent;color:var(--text-dimmed);cursor:pointer}
+.dlm-x:hover{background:var(--surface-muted,#f1f3f5);color:var(--text-heading)}
+.dlm-steps{padding:12px 14px;border-radius:8px;background:var(--surface-muted,#f4f6f9);font-size:14px;line-height:1.5;color:var(--text-body)}
+.dlm-steps ol{margin:6px 0 0;padding-left:20px}
+.dlm-form{display:flex;flex-direction:column;gap:10px}
+.dlm-form .lock-sub{margin:0}
+.dlm-go{align-self:flex-start;border:none;font-family:inherit;cursor:pointer}
 .cs-wip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--mantine-color-yellow-0,#fff9db);border:1px solid var(--mantine-color-yellow-4,#ffd43b);font-size:13px;color:var(--mantine-color-dark-6,#2e2e2e)}
 .cs-wip b{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--mantine-color-yellow-5,#fcc419);color:#3b2f00;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 .cs-wip b::before{content:"";width:6px;height:6px;border-radius:50%;background:#3b2f00;animation:wipPulse 1.6s ease-in-out infinite}
@@ -638,6 +652,7 @@ a:hover{color:var(--accent-hover)}
 <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
 <main class="cs-page" style="padding:32px;display:flex;flex-direction:column;gap:20px">
 <header class="cs-head">
+<sc-if value="{{ cs.hasDownload }}" hint-placeholder-val="{{ false }}"><button type="button" class="cs-dl-top" onClick="{{ openDlModal }}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>{{ cs.dlLabel }}</button></sc-if>
 <span class="cs-kicker">{{ cs.kicker }}</span>
 <h2 class="cs-title">{{ cs.title }}</h2>
 <p class="cs-sub">{{ cs.sub }}</p>
@@ -867,6 +882,38 @@ a:hover{color:var(--accent-hover)}
 </div>
 </x-import>
 </main>
+</sc-if>
+
+<sc-if value="{{ dlModalOpen }}" hint-placeholder-val="{{ false }}">
+<div class="dlm-wrap" onClick="{{ closeDlModal }}">
+<div class="dlm" role="dialog" aria-modal="true" aria-labelledby="dlm-title" onClick="{{ lbStop }}">
+<button type="button" class="dlm-x" aria-label="Close" onClick="{{ closeDlModal }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<sc-if value="{{ cs.hasApp }}" hint-placeholder-val="{{ false }}">
+<h3 id="dlm-title" class="dlm-h"><span>Download {{ cs.app.name }}</span><span class="dl-tag wip">Beta {{ cs.app.version }}</span></h3>
+<ul class="dl-list">
+<li><span class="dl-tag">Mac</span><span><b>Apple silicon Macs only</b> (M1 or later), running macOS 14 Sonoma or newer. It won&rsquo;t run on Intel Macs.</span></li>
+<li><span class="dl-tag wip">Beta</span><span>This is a work in progress, so expect rough edges.</span></li>
+</ul>
+<div class="dlm-steps"><b>Opening it the first time</b><ol><li>Open the DMG and drag Canvas Notes into Applications.</li><li>Open Canvas Notes. macOS blocks it because it isn&rsquo;t notarized by Apple yet.</li><li>Go to System Settings &rsaquo; Privacy &amp; Security and click <b>Open Anyway</b>.</li></ol></div>
+<a class="app-dl-btn dlm-go" href="{{ cs.app.url }}" download="{{ cs.app.file }}" onClick="{{ downloadApp }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Mac<span>{{ cs.app.size }} DMG</span></a>
+</sc-if>
+<sc-if value="{{ cs.hasGames }}" hint-placeholder-val="{{ false }}">
+<h3 id="dlm-title" class="dlm-h">Download the games</h3>
+<form id="dl-form-m" class="dlm-form" autocomplete="off">
+<p class="lock-sub">One ZIP file (1.9 MB) with both versions of the game:</p>
+<ul class="dl-list">
+<li><span class="dl-tag">Final</span><span><b>Mission: WinPossible</b>, the version played at Microsoft Ignite 2026.</span></li>
+<li><span class="dl-tag wip">Early WIP</span><span><b>Pixel Art Edition</b>, an early work-in-progress version in a retro style.</span></li>
+</ul>
+<p class="lock-sub">Open the files in Microsoft Edge or Google Chrome on a computer. The download is password protected: use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
+<label class="lock-label" for="dl-input-m">Password</label>
+<input id="dl-input-m" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status-m" data-error="{{ dlErrorAttr }}">
+<p id="dl-status-m" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
+<button type="submit" class="app-dl-btn dlm-go"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download games</button>
+</form>
+</sc-if>
+</div>
+</div>
 </sc-if>
 
 <sc-if value="{{ hasLightbox }}" hint-placeholder-val="{{ false }}">
@@ -1201,7 +1248,7 @@ const CARD_ART = {
   8: { grad: 'linear-gradient(135deg,#8b6cf0 0%,#6a4fe0 50%,#3b2c8f 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/canvasnotes/01-canvas-light.jpg', back: 'assets/projects/canvasnotes/02-canvas-dark.jpg' },
 };
 const FACT_ICONS = { 'Project type': 'heart', 'Platform': 'device-desktop-analytics', 'Built with': 'color-swatch', 'Works with': 'home-2', 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user' };
-const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasStats: false, hasGames: false, wip: false, kicker: 'Case study' }, c, {
+const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDownload: !!(c.app || c.hasGames), dlLabel: c.app ? 'Download app' : 'Download games', hasStats: false, hasGames: false, wip: false, kicker: 'Case study' }, c, {
   hasPosts: !!(c.posts && c.posts.length),
   posts: c.posts || [],
   hasBuilt: !!c.builtOn,
@@ -1415,7 +1462,7 @@ const NAV = [
 const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6', 'project7', 'project8'];
 
 class Component extends DCLogic {
-  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '', dlStatus: '', dlError: false };
+  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', dlModal: false, unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '', dlStatus: '', dlError: false };
 
   downloadApp(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -1517,7 +1564,7 @@ class Component extends DCLogic {
     if (hex !== PW_HASH) {
       this.setState({ dlStatus: 'That password isn\u2019t right. Try again.', dlError: true });
       gcEvent('password-wrong', 'Entered a wrong project password');
-      const el = document.getElementById('dl-input'); if (el) el.select();
+      const el = document.getElementById(this.state.dlModal ? 'dl-input-m' : 'dl-input'); if (el) el.select();
       return;
     }
     this.dlBusy = true;
@@ -1568,9 +1615,9 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.onPwSubmit = (e) => {
-      if (e.target && e.target.id === 'dl-form') {
+      if (e.target && (e.target.id === 'dl-form' || e.target.id === 'dl-form-m')) {
         e.preventDefault();
-        const d = document.getElementById('dl-input');
+        const d = e.target.querySelector('input[type=password]');
         this.tryDownloadGames(d ? d.value : '');
         return;
       }
@@ -1598,7 +1645,7 @@ class Component extends DCLogic {
     window.addEventListener('message', this.onMapMsg);
     this.onHash = () => {
       const v = (location.hash || '').replace('#', '');
-      if (VIEWS.indexOf(v) !== -1) this.setState({ view: v });
+      if (VIEWS.indexOf(v) !== -1) this.setState({ view: v, dlModal: false });
       gcView(VIEWS.indexOf(v) !== -1 ? v : this.state.view);
       pageEnter();
     };
@@ -1606,6 +1653,7 @@ class Component extends DCLogic {
     this.onHash();
     gcGeo();
     this.onKey = (e) => {
+      if (this.state.dlModal && e.key === 'Escape') { this.setState({ dlModal: false }); return; }
       if (!this.state.lightbox) return;
       if (e.key === 'Escape') this.setState({ lightbox: '' });
       else if (e.key === 'ArrowRight') { e.preventDefault(); this.stepLightbox(1); }
@@ -1783,6 +1831,9 @@ class Component extends DCLogic {
       openImage: (e) => this.openImage(e),
       closeLightbox: () => { if (this.lbSwiped && Date.now() - this.lbSwiped < 400) return; this.setState({ lightbox: '' }); },
       lbStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      dlModalOpen: !!this.state.dlModal,
+      openDlModal: () => { this.setState({ dlModal: true }); gcEvent('download-open', 'Opened a download window'); setTimeout(() => { const el = document.querySelector('.dlm input, .dlm .dlm-go'); if (el) el.focus(); }, 60); },
+      closeDlModal: () => this.setState({ dlModal: false }),
       lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.stepLightbox(-1); },
       lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.stepLightbox(1); },
       lbMulti: !!this.state.lightbox && (this.lbItems || []).length > 1,
