@@ -1300,9 +1300,16 @@ class Component extends DCLogic {
     this.dlBusy = true;
     this.setState({ dlStatus: 'Preparing your download\u2026', dlError: false });
     try {
-      const res = await fetch('assets/projects/winpossible/games.bin');
-      if (!res.ok) throw new Error('fetch');
-      const all = new Uint8Array(await res.arrayBuffer());
+      let all;
+      const res = await fetch('assets/projects/winpossible/games.bin').catch(() => null);
+      if (res && res.ok) all = new Uint8Array(await res.arrayBuffer());
+      else {
+        // Fallback copy as base64 text, for hosts that can't serve .bin files.
+        const t = await fetch('assets/projects/winpossible/games.b64.txt');
+        if (!t.ok) throw new Error('fetch');
+        const bin = atob((await t.text()).trim()); all = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) all[i] = bin.charCodeAt(i);
+      }
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(v), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: all.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(16, 28) }, key, all.slice(28));
