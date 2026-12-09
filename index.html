@@ -125,6 +125,18 @@ a:hover{color:var(--accent-hover)}
 .proj-head h2{margin:0;font-family:var(--mantine-font-family-display);font-size:26px;font-weight:700;letter-spacing:-0.4px;line-height:1.2;color:var(--text-heading)}
 .proj-head p{margin:4px 0 0;font-size:14px;color:var(--text-dimmed)}
 .lock-card{display:flex;flex-direction:column;gap:12px}
+/* Page entrance: each view's content rises in, top to bottom. Two identical keyframes so the animation restarts on every page change. */
+@keyframes pgEnterA{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pgEnterB{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shell main[data-enter]>*{animation:pgEnterA .55s cubic-bezier(.2,.7,.2,1) backwards}
+.shell main[data-enter="b"]>*{animation-name:pgEnterB}
+.shell main[data-enter]>:nth-child(2){animation-delay:.06s}
+.shell main[data-enter]>:nth-child(3){animation-delay:.12s}
+.shell main[data-enter]>:nth-child(4){animation-delay:.18s}
+.shell main[data-enter]>:nth-child(5){animation-delay:.24s}
+.shell main[data-enter]>:nth-child(6){animation-delay:.3s}
+.shell main[data-enter]>:nth-child(n+7){animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){.shell main[data-enter]>*{animation:none}}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#1f2328;cursor:pointer;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);transition:background-color 120ms ease,transform 120ms ease}
 .lb-nav:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
 .lb-nav:focus-visible{outline:3px solid var(--mantine-color-blue-4);outline-offset:2px}
@@ -1055,6 +1067,13 @@ function gcCount(o) {
   };
   send();
 }
+function pageEnter() {
+  if (typeof window === 'undefined') return;
+  setTimeout(() => requestAnimationFrame(() => {
+    const m = document.querySelector('.shell main');
+    if (m) m.setAttribute('data-enter', m.getAttribute('data-enter') === 'a' ? 'b' : 'a');
+  }), 0);
+}
 function gcView(v) {
   if (gcView.last === v) return;
   gcEngage.flush();
@@ -1415,6 +1434,7 @@ class Component extends DCLogic {
       const v = (location.hash || '').replace('#', '');
       if (VIEWS.indexOf(v) !== -1) this.setState({ view: v });
       gcView(VIEWS.indexOf(v) !== -1 ? v : this.state.view);
+      pageEnter();
     };
     window.addEventListener('hashchange', this.onHash);
     this.onHash();
@@ -1492,6 +1512,7 @@ class Component extends DCLogic {
       if (e) e.preventDefault();
       this.setState({ view, menuOpen: false });
       gcView(view);
+      pageEnter();
       if (typeof window !== 'undefined') {
         try { history.replaceState(null, '', '#' + view); } catch (err) { /* noop */ }
       }
