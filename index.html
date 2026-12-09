@@ -414,39 +414,6 @@ a:hover{color:var(--accent-hover)}
 </x-import>
 </div>
 </sc-for>
-<div class="wide proj-head" style="grid-column:1 / -1">
-<div><h2>Personal projects</h2><p>Apps I designed and built on my own, to solve problems in my own home and workflow.</p></div>
-</div>
-<sc-for list="{{ personalProjects }}" as="p" hint-placeholder-count="2">
-<div class="pc" style="grid-column:span 4;min-width:0;display:grid;border-radius:10px;transition:box-shadow 100ms ease" style-hover="background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7));padding:2px;margin:-2px;box-shadow:var(--mantine-shadow-md)">
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="md" hint-size="100%,360px">
-<a href="{{ p.href }}" onClick="{{ p.onClick }}" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;border-radius:4px">
-<div class="pc-media" data-idx="0" data-locked="{{ p.lockedAttr }}">
-<div class="pc-track">
-<div class="pc-slide pc-cover" style="{{ p.coverStyle }}">
-<span class="pc-tags"><span class="pc-tag">{{ p.tagline }}</span><sc-if value="{{ p.locked }}" hint-placeholder-val="{{ false }}"><span class="pc-tag pc-lock"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Password protected</span></sc-if></span>
-<img class="pc-back" src="{{ p.back }}" alt="" loading="lazy">
-<img class="pc-front" src="{{ p.front }}" alt="{{ p.title }}">
-</div>
-<sc-for list="{{ p.shots }}" as="s" hint-placeholder-count="3">
-<div class="pc-slide"><img src="{{ s }}" alt="" loading="lazy"></div>
-</sc-for>
-</div>
-<button type="button" class="pc-nav pc-prev" aria-label="Previous image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<button type="button" class="pc-nav pc-next" aria-label="Next image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<span class="pc-count"><span class="pc-cur">1</span> / {{ p.count }}</span>
-</div>
-<div>
-<div class="pc-title">{{ p.title }}</div>
-<div class="pc-sub">{{ p.sub }}</div>
-</div>
-<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)">View project
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="arrow-right" size="{{ 16 }}" hint-size="16px,16px"></x-import>
-</span>
-</a>
-</x-import>
-</div>
-</sc-for>
 
 <div class="home-third home-co" style="grid-column:span 4;min-width:0;display:grid">
 <x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="md" hint-size="100%,260px">
@@ -498,6 +465,40 @@ a:hover{color:var(--accent-hover)}
 </div>
 </x-import>
 </div>
+
+<div class="wide proj-head" style="grid-column:1 / -1">
+<div><h2>Personal projects</h2><p>Apps I designed and built on my own, to solve problems in my own home and workflow.</p></div>
+</div>
+<sc-for list="{{ personalProjects }}" as="p" hint-placeholder-count="2">
+<div class="pc" style="grid-column:span 4;min-width:0;display:grid;border-radius:10px;transition:box-shadow 100ms ease" style-hover="background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7));padding:2px;margin:-2px;box-shadow:var(--mantine-shadow-md)">
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="md" hint-size="100%,360px">
+<a href="{{ p.href }}" onClick="{{ p.onClick }}" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;border-radius:4px">
+<div class="pc-media" data-idx="0" data-locked="{{ p.lockedAttr }}">
+<div class="pc-track">
+<div class="pc-slide pc-cover" style="{{ p.coverStyle }}">
+<span class="pc-tags"><span class="pc-tag">{{ p.tagline }}</span><sc-if value="{{ p.locked }}" hint-placeholder-val="{{ false }}"><span class="pc-tag pc-lock"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Password protected</span></sc-if></span>
+<img class="pc-back" src="{{ p.back }}" alt="" loading="lazy">
+<img class="pc-front" src="{{ p.front }}" alt="{{ p.title }}">
+</div>
+<sc-for list="{{ p.shots }}" as="s" hint-placeholder-count="3">
+<div class="pc-slide"><img src="{{ s }}" alt="" loading="lazy"></div>
+</sc-for>
+</div>
+<button type="button" class="pc-nav pc-prev" aria-label="Previous image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
+<button type="button" class="pc-nav pc-next" aria-label="Next image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
+<span class="pc-count"><span class="pc-cur">1</span> / {{ p.count }}</span>
+</div>
+<div>
+<div class="pc-title">{{ p.title }}</div>
+<div class="pc-sub">{{ p.sub }}</div>
+</div>
+<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)">View project
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="arrow-right" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+</span>
+</a>
+</x-import>
+</div>
+</sc-for>
 
 </main>
 </sc-if>
@@ -882,7 +883,7 @@ const PROJECT_NAMES = ['Microsoft Trainers Portal', 'Elevate Admin Portal', 'Ass
 // Order of live projects on the home page and in the nav.
 const PROJECT_ORDER = [5, 1, 6];
 // Personal projects get their own section on the home page and in the nav.
-const PERSONAL_ORDER = [7, 8];
+const PERSONAL_ORDER = [8, 7];
 // Projects anyone can open without the password.
 const OPEN_PROJECTS = [5, 1, 7, 8];
 
