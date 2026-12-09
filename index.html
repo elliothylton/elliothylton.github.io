@@ -616,30 +616,6 @@ a:hover{color:var(--accent-hover)}
 </div>
 </section>
 
-<sc-if value="{{ cs.hasGames }}" hint-placeholder-val="{{ false }}">
-<section class="cs-section">
-<div class="cs-sec-head"><span class="cs-kicker">Play it yourself</span><h3 class="cs-h">Download the games</h3></div>
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,260px">
-<form id="dl-form" class="dl-card" autocomplete="off">
-<div class="dl-info">
-<p class="lock-sub">One download with both versions of the game:</p>
-<ul class="dl-list">
-<li><span class="dl-tag">Final</span><span><b>Mission: WinPossible</b>, the version played at Microsoft Ignite 2026.</span></li>
-<li><span class="dl-tag wip">Early WIP</span><span><b>Pixel Art Edition</b>, an early work-in-progress version in a retro style. Some parts are unfinished.</span></li>
-</ul>
-<p class="dl-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Open the files in a desktop browser, ideally <b>Microsoft Edge</b> or <b>Google Chrome</b>. They aren&rsquo;t built for phones or tablets.</span></p>
-</div>
-<div class="dl-action">
-<p class="lock-sub">The download is password protected. Use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
-<label class="lock-label" for="dl-input">Password</label>
-<input id="dl-input" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status" data-error="{{ dlErrorAttr }}">
-<p id="dl-status" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" type="submit" variant="filled" fullWidth="{{ true }}" rightIcon="download" hint-size="100%,36px">Download both games (ZIP, 1.9 MB)</x-import>
-</div>
-</form>
-</x-import>
-</section>
-</sc-if>
 
 <sc-if value="{{ cs.hasStats }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
@@ -662,6 +638,45 @@ a:hover{color:var(--accent-hover)}
 </sc-for>
 </div>
 <p class="cs-bars-foot">{{ cs.barsFoot }}</p>
+</x-import>
+</section>
+</sc-if>
+<sc-if value="{{ cs.hasPosts }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">In the news feed</span><h3 class="cs-h">{{ cs.postsTitle }}</h3></div>
+<div class="cs-social">
+<sc-for list="{{ cs.posts }}" as="po" hint-placeholder-count="3">
+<a class="cs-post" href="{{ po.url }}" target="_blank" rel="noopener">
+<span class="cs-post-src"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{{ po.source }}</span>
+<span class="cs-post-text">{{ po.text }}</span>
+<span class="cs-post-cta">View post on LinkedIn &#8599;</span>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ cs.hasGames }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">Play it yourself</span><h3 class="cs-h">Download the games</h3></div>
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,260px">
+<form id="dl-form" class="dl-card" autocomplete="off">
+<div class="dl-info">
+<p class="lock-sub">One download with both versions of the game:</p>
+<ul class="dl-list">
+<li><span class="dl-tag">Final</span><span><b>Mission: WinPossible</b>, the version played at Microsoft Ignite 2026.</span></li>
+<li><span class="dl-tag wip">Early WIP</span><span><b>Pixel Art Edition</b>, an early work-in-progress version in a retro style. Some parts are unfinished.</span></li>
+</ul>
+<p class="dl-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Open the files in a desktop browser, ideally <b>Microsoft Edge</b> or <b>Google Chrome</b>. They aren&rsquo;t built for phones or tablets.</span></p>
+</div>
+<div class="dl-action">
+<p class="lock-sub">The download is password protected. Use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
+<label class="lock-label" for="dl-input">Password</label>
+<input id="dl-input" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status" data-error="{{ dlErrorAttr }}">
+<p id="dl-status" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" type="submit" variant="filled" fullWidth="{{ true }}" rightIcon="download" hint-size="100%,36px">Download games</x-import>
+<p class="dl-status" style="margin:0">One ZIP file, 1.9 MB</p>
+</div>
+</form>
 </x-import>
 </section>
 </sc-if>
@@ -703,20 +718,6 @@ a:hover{color:var(--accent-hover)}
 </section>
 
 
-<sc-if value="{{ cs.hasPosts }}" hint-placeholder-val="{{ false }}">
-<section class="cs-section">
-<div class="cs-sec-head"><span class="cs-kicker">In the news feed</span><h3 class="cs-h">{{ cs.postsTitle }}</h3></div>
-<div class="cs-social">
-<sc-for list="{{ cs.posts }}" as="po" hint-placeholder-count="3">
-<a class="cs-post" href="{{ po.url }}" target="_blank" rel="noopener">
-<span class="cs-post-src"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{{ po.source }}</span>
-<span class="cs-post-text">{{ po.text }}</span>
-<span class="cs-post-cta">View post on LinkedIn &#8599;</span>
-</a>
-</sc-for>
-</div>
-</section>
-</sc-if>
 <sc-if value="{{ cs.hasPhotos }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">On the show floor</span><h3 class="cs-h">{{ cs.photosTitle }}</h3></div>
