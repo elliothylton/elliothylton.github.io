@@ -755,6 +755,8 @@ const SOON = [2, 3, 4];
 const PROJECT_NAMES = ['Microsoft Trainers Portal', 'Elevate Admin Portal', 'Assist 365', 'RAVE Support', 'Mission: WinPossible', 'Azure Partner Resources Explorer'];
 // Order of live projects on the home page and in the nav.
 const PROJECT_ORDER = [5, 1, 6];
+// Projects anyone can open without the password.
+const OPEN_PROJECTS = [5];
 
 const __R = (typeof window !== 'undefined' && window.__resources) || {};
 const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg'];
@@ -1302,6 +1304,8 @@ class Component extends DCLogic {
     document.removeEventListener('click', this.onCardNav, true);
   }
 
+  canView(n) { return this.state.unlocked || OPEN_PROJECTS.indexOf(n) !== -1; }
+
   go(view) {
     return (e) => {
       if (e) e.preventDefault();
@@ -1323,6 +1327,7 @@ class Component extends DCLogic {
     const chip = 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:32px;font-size:14px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;transition:border-color 100ms ease;';
     const iconTile = 'display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border-radius:4px;';
     const projectNum = view.indexOf('project') === 0 ? parseInt(view.slice(7), 10) : 0;
+    const canView = this.canView(projectNum);
     const sel = this.state.skill;
     const mark = (url, size) => 'display:inline-block;width:' + size + 'px;height:' + size + 'px;flex:0 0 '
       + size + 'px;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url(\''
@@ -1373,9 +1378,9 @@ class Component extends DCLogic {
       companyBlurb: this.state.company >= 0 ? COMPANIES[this.state.company].blurb : '',
       isResume: view === 'resume',
       isProject: projectNum > 0,
-      isGenericProject: this.state.unlocked && projectNum > 0 && !CASES[projectNum],
-      isCase: this.state.unlocked && !!CASES[projectNum],
-      isLocked: !this.state.unlocked && projectNum > 0,
+      isGenericProject: canView && projectNum > 0 && !CASES[projectNum],
+      isCase: canView && !!CASES[projectNum],
+      isLocked: !canView && projectNum > 0,
       lockTitle: (CASES[projectNum] && CASES[projectNum].title) || 'Projects',
       pwError: this.state.pwError,
       pwErrorAttr: this.state.pwError ? 'true' : 'false',
@@ -1468,10 +1473,10 @@ class Component extends DCLogic {
         coverStyle: '--pc-grad:' + ((CARD_ART[n] || {}).grad || '#0b1430'),
         front: (CARD_ART[n] || {}).front || PROJECT_IMAGES[n - 1],
         back: (CARD_ART[n] || {}).back || PROJECT_IMAGES[n - 1],
-        shots: this.state.unlocked ? ((CASES[n] && CASES[n].shots) || []).map((x) => x.src) : [],
-        count: this.state.unlocked ? 1 + (((CASES[n] && CASES[n].shots) || []).length) : 1,
-        locked: !this.state.unlocked,
-        lockedAttr: this.state.unlocked ? 'false' : 'true',
+        shots: this.canView(n) ? ((CASES[n] && CASES[n].shots) || []).map((x) => x.src) : [],
+        count: this.canView(n) ? 1 + (((CASES[n] && CASES[n].shots) || []).length) : 1,
+        locked: !this.canView(n),
+        lockedAttr: this.canView(n) ? 'false' : 'true',
       })),
       aboutSections: ABOUT_SECTIONS,
       topSkills: ['Wireframing', 'User experience (UX)', 'User interface design'],
