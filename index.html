@@ -664,19 +664,6 @@ a:hover{color:var(--accent-hover)}
 </section>
 
 
-<sc-if value="{{ cs.hasPhotos }}" hint-placeholder-val="{{ false }}">
-<section class="cs-section">
-<div class="cs-sec-head"><span class="cs-kicker">On the show floor</span><h3 class="cs-h">{{ cs.photosTitle }}</h3></div>
-<div class="gallery4" onClick="{{ openImage }}" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-<sc-for list="{{ cs.photos }}" as="s" hint-placeholder-count="4">
-<figure class="cs-fig">
-<img data-zoom="1" src="{{ s.src }}" width="540" height="960" loading="lazy" alt="{{ s.caption }}">
-<figcaption>{{ s.caption }}</figcaption>
-</figure>
-</sc-for>
-</div>
-</section>
-</sc-if>
 <sc-if value="{{ cs.hasPosts }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">In the news feed</span><h3 class="cs-h">{{ cs.postsTitle }}</h3></div>
@@ -687,6 +674,19 @@ a:hover{color:var(--accent-hover)}
 <span class="cs-post-text">{{ po.text }}</span>
 <span class="cs-post-cta">View post on LinkedIn &#8599;</span>
 </a>
+</sc-for>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ cs.hasPhotos }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">On the show floor</span><h3 class="cs-h">{{ cs.photosTitle }}</h3></div>
+<div class="gallery4" onClick="{{ openImage }}" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+<sc-for list="{{ cs.photos }}" as="s" hint-placeholder-count="4">
+<figure class="cs-fig">
+<img data-zoom="1" src="{{ s.src }}" width="540" height="960" loading="lazy" alt="{{ s.caption }}">
+<figcaption>{{ s.caption }}</figcaption>
+</figure>
 </sc-for>
 </div>
 </section>
