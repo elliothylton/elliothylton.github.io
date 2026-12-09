@@ -450,7 +450,7 @@ a:hover{color:var(--accent-hover)}
 <sc-for list="{{ r.positions }}" as="p" hint-placeholder-count="1">
 <div style="margin-top:10px">
 <div style="font-size:14px;font-weight:500;color:var(--text-body)">{{ p.role }}</div>
-<div style="font-size:13px;color:var(--text-dimmed);margin-top:2px">{{ p.dates }} &middot; {{ p.location }}</div>
+<div style="font-size:13px;color:var(--text-dimmed);margin-top:2px">{{ p.meta }}</div>
 </div>
 </sc-for>
 <sc-if value="{{ r.hasEngagement }}" hint-placeholder-val="{{ false }}">
@@ -1088,7 +1088,7 @@ const ROLES = [
     since: [2017, 10],
     positions: [
       { role: 'Lead Product Designer', dates: 'September 2022 – December 2026', location: 'Greater Seattle Area' },
-      { role: 'Senior User Experience Designer', dates: 'October 2017 – September 2022', location: 'Seattle, Washington' },
+      { role: 'Senior User Experience Designer', dates: 'October 2017 – September 2022', location: '' },
     ],
     engagement: {
       title: 'Embedded UX Designer & Design Lead',
@@ -1479,6 +1479,7 @@ class Component extends DCLogic {
         ...r,
         initial: r.company.slice(0, 1),
         tenure: r.since ? tenureSince(r.since[0], r.since[1]) : r.tenure,
+        positions: r.positions.map((p) => ({ ...p, meta: p.location ? p.dates + ' \u00b7 ' + p.location : p.dates })),
         hasEngagement: !!r.engagement,
         engagement: r.engagement || { title: '', sub: '', bullets: [] },
         headline: r.positions[0].role,
