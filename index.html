@@ -253,6 +253,10 @@ a:hover{color:var(--accent-hover)}
 .nav-soon-label{flex:1;min-width:0;opacity:0.75}
 .nav-soon-tag{flex:0 0 auto;padding:2px 7px;border-radius:999px;border:1px solid var(--border-default);background:var(--surface-subtle);font-size:10px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text-dimmed)}
 .cs-head{display:flex;flex-direction:column;gap:6px}
+.cs-wip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--mantine-color-yellow-0,#fff9db);border:1px solid var(--mantine-color-yellow-4,#ffd43b);font-size:13px;color:var(--mantine-color-dark-6,#2e2e2e)}
+.cs-wip b{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--mantine-color-yellow-5,#fcc419);color:#3b2f00;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.cs-wip b::before{content:"";width:6px;height:6px;border-radius:50%;background:#3b2f00;animation:wipPulse 1.6s ease-in-out infinite}
+@keyframes wipPulse{50%{opacity:.25}}
 .cs-kicker{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;background:linear-gradient(-60deg,var(--mantine-color-cyan-5),var(--mantine-color-blue-6),var(--mantine-color-violet-6));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cs-title{margin:0;font-family:var(--mantine-font-family-display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-0.8px;line-height:1.1;color:var(--text-heading)}
 .cs-sub{margin:0;font-size:18px;line-height:1.5;color:var(--text-dimmed);max-width:60ch;text-wrap:pretty}
@@ -629,6 +633,7 @@ a:hover{color:var(--accent-hover)}
 <span class="cs-kicker">{{ cs.kicker }}</span>
 <h2 class="cs-title">{{ cs.title }}</h2>
 <p class="cs-sub">{{ cs.sub }}</p>
+<sc-if value="{{ cs.wip }}" hint-placeholder-val="{{ false }}"><div class="cs-wip" role="note"><b>Work in progress</b>I&rsquo;m still building this app, so its features and screens may change.</div></sc-if>
 </header>
 <div class="cs-hero" onClick="{{ openImage }}">
 <sc-if value="{{ cs.heroIsVideo }}" hint-placeholder-val="{{ false }}">
@@ -1038,6 +1043,7 @@ CASES[1] = {
 const LR = 'assets/projects/lennox/';
 CASES[7] = {
   kicker: 'Personal project',
+  wip: true,
   title: 'Lennox Remote',
   sub: 'A smart remote I built for the ductless mini splits in my home',
   hero: LR + '01-room-light.jpg',
@@ -1080,6 +1086,7 @@ CASES[7] = {
 const CN = 'assets/projects/canvasnotes/';
 CASES[8] = {
   kicker: 'Personal project',
+  wip: true,
   title: 'Canvas Notes',
   sub: 'A simpler notes app with a zoomable canvas and real text spacing controls',
   hero: CN + 'zoom.jpg',
@@ -1171,7 +1178,7 @@ const CARD_ART = {
   8: { grad: 'linear-gradient(135deg,#8b6cf0 0%,#6a4fe0 50%,#3b2c8f 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/canvasnotes/01-canvas-light.jpg', back: 'assets/projects/canvasnotes/02-canvas-dark.jpg' },
 };
 const FACT_ICONS = { 'Project type': 'heart', 'Platform': 'device-desktop-analytics', 'Built with': 'color-swatch', 'Works with': 'home-2', 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user' };
-const caseView = (c) => Object.assign({ hasStats: false, hasGames: false, kicker: 'Case study' }, c, {
+const caseView = (c) => Object.assign({ hasStats: false, hasGames: false, wip: false, kicker: 'Case study' }, c, {
   hasPosts: !!(c.posts && c.posts.length),
   posts: c.posts || [],
   hasBuilt: !!c.builtOn,
