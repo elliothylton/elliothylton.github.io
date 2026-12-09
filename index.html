@@ -748,6 +748,8 @@ const SKILLS = [
 
 const SOON = [2, 3, 4];
 const PROJECT_NAMES = ['Microsoft Trainers Portal', 'Elevate Admin Portal', 'Assist 365', 'RAVE Support', 'Mission: WinPossible', 'Azure Partner Resources Explorer'];
+// Order of live projects on the home page and in the nav.
+const PROJECT_ORDER = [5, 1, 6];
 
 const __R = (typeof window !== 'undefined' && window.__resources) || {};
 const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg'];
@@ -1399,7 +1401,7 @@ class Component extends DCLogic {
         current: view === l.key ? 'page' : undefined,
       })),
       navSoon: SOON.filter((n) => n !== 2).map((n) => ({ label: PROJECT_NAMES[n - 1] })),
-      navProjects: PROJECT_NAMES.map((_, i) => i + 1).filter((n) => SOON.indexOf(n) === -1).map((n) => ({
+      navProjects: PROJECT_ORDER.map((n) => ({
         label: PROJECT_NAMES[n - 1],
         href: '#project' + n,
         onClick: this.go('project' + n),
@@ -1450,7 +1452,7 @@ class Component extends DCLogic {
           onClick: this.go('project' + s.project),
         };
       })(),
-      projects: PROJECT_NAMES.map((_, i) => i + 1).filter((n) => SOON.indexOf(n) === -1).map((n) => ({
+      projects: PROJECT_ORDER.map((n) => ({
         title: PROJECT_NAMES[n - 1],
         src: PROJECT_IMAGES[n - 1],
         href: '#project' + n,
