@@ -255,6 +255,14 @@ a:hover{color:var(--accent-hover)}
 .cs-bar-fill{height:100%;border-radius:999px;min-width:4px}
 .cs-bars-foot{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:13px;color:var(--text-dimmed)}
 .cs-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cs-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cs-post{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--border-default);border-radius:10px;background:var(--surface-card);text-decoration:none;color:inherit;transition:transform 160ms ease,box-shadow 160ms ease,border-color 160ms ease}
+.cs-post:hover{transform:translateY(-2px);border-color:var(--mantine-color-blue-4);box-shadow:0 14px 30px -18px rgba(20,40,90,.5)}
+.cs-post-src{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text-dimmed)}
+.cs-post-src svg{flex:0 0 16px;color:#0a66c2}
+.cs-post-text{font-size:15px;font-weight:500;line-height:1.5;color:var(--text-heading);text-wrap:pretty;flex:1}
+.cs-post-cta{font-size:14px;font-weight:600;color:var(--mantine-color-blue-6)}
+@media (max-width:820px){.cs-social{grid-template-columns:1fr}}
 .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border-default);border-radius:10px;cursor:zoom-in;transition:transform 160ms ease,box-shadow 160ms ease}
 .cs-fig img:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(20,40,90,.5)}
 .cs-hero video{background:#07142b}
@@ -669,6 +677,20 @@ a:hover{color:var(--accent-hover)}
 </div>
 </section>
 </sc-if>
+<sc-if value="{{ cs.hasPosts }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">In the news feed</span><h3 class="cs-h">{{ cs.postsTitle }}</h3></div>
+<div class="cs-social">
+<sc-for list="{{ cs.posts }}" as="po" hint-placeholder-count="3">
+<a class="cs-post" href="{{ po.url }}" target="_blank" rel="noopener">
+<span class="cs-post-src"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>{{ po.source }}</span>
+<span class="cs-post-text">{{ po.text }}</span>
+<span class="cs-post-cta">View post on LinkedIn &#8599;</span>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{ cs.hasRetro }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="px-zone" id="retro-gallery">
@@ -812,6 +834,12 @@ const CASES = {
     hasPhotos: true,
     photosTitle: 'At Microsoft Ignite 2026',
     photos: WP_IGNITE,
+    postsTitle: 'Shared on LinkedIn',
+    posts: [
+      { source: 'Windows At Work', text: 'The competition is on at #MSIgnite \u{1F3C6}', url: 'https://www.linkedin.com/posts/video-1-skill-questmp4-ugcPost-7529242089998426112-CDhZ/' },
+      { source: 'Windows At Work', text: 'Skills Quest is officially on at #MSIgnite!', url: 'https://www.linkedin.com/posts/msignite-share-7528605421117288449-HBxE/' },
+      { source: 'Alyssa Haywood', text: 'Can you build, secure and deploy an AI agent before the clock runs out?', url: 'https://www.linkedin.com/posts/alyssahaywood_msignite-msignite-windows-share-7528920958796152832-4Ehe/' },
+    ],
   },
   6: {
     title: 'Azure Partner Resources Explorer',
@@ -949,6 +977,8 @@ const CARD_ART = {
 };
 const FACT_ICONS = { 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user' };
 const caseView = (c) => Object.assign({ hasStats: false }, c, {
+  hasPosts: !!(c.posts && c.posts.length),
+  posts: c.posts || [],
   hasBuilt: !!c.builtOn,
   builtKicker: 'Built on',
   hasBrief: !!c.brief,
