@@ -455,6 +455,21 @@ a:hover{color:var(--accent-hover)}
 </sc-for>
 <sc-if value="{{ r.hasEngagement }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle)">
+<span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dimmed)">Across Valorem Reply</span>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+<sc-for list="{{ r.bullets }}" as="b" hint-placeholder-count="2">
+<div style="display:flex;gap:10px;font-size:14px;line-height:1.55;color:var(--text-body)">
+<span style="color:var(--text-icon-quiet);display:flex;padding-top:3px">
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+</span>
+<span style="text-wrap:pretty">{{ b }}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ r.hasEngagement }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle)">
 <span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dimmed)">Microsoft</span>
 <div style="margin-top:10px">
 <div style="font-size:14px;font-weight:500;color:var(--text-body)">{{ r.engagement.title }}</div>
@@ -471,20 +486,7 @@ a:hover{color:var(--accent-hover)}
 </sc-for>
 </div>
 </div>
-<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle)">
-<span style="font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text-dimmed)">Across Valorem Reply</span>
-</div>
 </sc-if>
-<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-<sc-for list="{{ r.bullets }}" as="b" hint-placeholder-count="2">
-<div style="display:flex;gap:10px;font-size:14px;line-height:1.55;color:var(--text-body)">
-<span style="color:var(--text-icon-quiet);display:flex;padding-top:3px">
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 16 }}" hint-size="16px,16px"></x-import>
-</span>
-<span style="text-wrap:pretty">{{ b }}</span>
-</div>
-</sc-for>
-</div>
 </div>
 </div>
 </sc-for>
