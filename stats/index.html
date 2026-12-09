@@ -376,6 +376,15 @@ button.row:hover .name{color:var(--accent)}
   }
   function showApp() { $('gate').classList.add('hidden'); $('app').classList.remove('hidden'); }
 
+  // Tells apart "goatcounter.com is blocked in this browser" from "one request dropped".
+  async function reachError(path) {
+    let reachable = false;
+    try { await fetch(SITE + '/api/v0/me', { cache: 'no-store' }); reachable = true; } catch (x) {}
+    const e = new Error(reachable
+      ? 'GoatCounter didn’t answer one request (' + path.replace(/^\/stats\//, '') + ') after several tries'
+      : 'This browser can’t reach goatcounter.com. An ad blocker, privacy setting (like strict tracking prevention) or network filter is probably blocking it. Allow goatcounter.com for this page');
+    e.net = true; e.blocked = !reachable; return e;
+  }
   // ---- API with a gentle rate limit (GoatCounter allows ~4 requests/second)
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let lastCall = 0; let chain = Promise.resolve();
@@ -386,8 +395,14 @@ button.row:hover .name{color:var(--accent)}
       const u = new URL(SITE + '/api/v0' + path);
       Object.entries(params || {}).forEach(([k, v]) => { if (v != null) u.searchParams.set(k, v); });
       for (let attempt = 0; attempt < 5; attempt++) {
-        const r = await fetch(u, Object.assign({ headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } }, init || {}));
-        if (r.status === 429) { await sleep(1200); lastCall = Date.now(); continue; }
+        let r;
+        try { r = await fetch(u, Object.assign({ headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } }, init || {})); }
+        catch (netErr) {
+          // The request never got an answer (dropped connection, timeout, or something in the browser blocking it). Wait and try again.
+          if (attempt < 4) { await sleep(800 * (attempt + 1)); lastCall = Date.now(); continue; }
+          throw await reachError(path);
+        }
+        if (r.status === 429 || r.status === 502 || r.status === 503 || r.status === 504) { await sleep(1200 * (attempt + 1)); lastCall = Date.now(); continue; }
         if (r.status === 401) { const e = new Error('auth'); e.auth = true; throw e; }
         if (r.status === 403) { const e = new Error('forbidden'); e.forbidden = true; try { e.detail = (await r.json()).error; } catch (x) {} throw e; }
         if (init && init.raw) return r;
@@ -619,8 +634,11 @@ button.row:hover .name{color:var(--accent)}
 
       // breakdowns, each with drill-down
       const detail = (page) => (x) => () => api('/stats/' + page + '/' + encodeURIComponent(x.id), Object.assign({ limit: 15 }, P)).then((r) => (r.stats || []).map((k) => ({ name: page === 'locations' ? (k.name || k.id) : (k.name || 'Unknown version'), count: k.count })));
+      let partial = '';
       const breakdown = async (page, ulId, mapName, opts) => {
-        const r = await api('/stats/' + page, Object.assign({ limit: 10 }, P));
+        let r;
+        try { r = await api('/stats/' + page, Object.assign({ limit: 10 }, P)); }
+        catch (err) { if (err.auth || err.blocked) throw err; partial = partial || (err.message || String(err)); if (my === gen) list($(ulId), [], { empty: 'Couldn’t load this list. Try Refresh.' }); return; }
         if (my !== gen) return;
         list($(ulId), (r.stats || []).map((x) => ({ name: mapName ? mapName(x) : (x.name || x.id || 'Unknown'), count: x.count, drill: x.id && (!opts || !opts.noDrill) ? detail(page)(x) : null })), opts);
       };
@@ -633,10 +651,11 @@ button.row:hover .name{color:var(--accent)}
       await breakdown('sizes', 'sizes');
 
       $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.';
+      if (partial) { const b = $('err'); b.textContent = 'Most stats loaded, but a list didn’t: ' + partial + '. Try Refresh.'; b.style.display = 'block'; }
       renderVisits();
     } catch (err) {
       if (err.auth) { setKey(''); showGate('That key didn’t work. Check it has Read statistics access and paste it again.'); }
-      else { const b = $('err'); b.textContent = 'Couldn’t load everything: ' + (err.detail || err.message || err) + '. Try Refresh.'; b.style.display = 'block'; }
+      else { const b = $('err'); b.textContent = 'Couldn’t load everything: ' + (err.detail || err.message || err) + (err.blocked ? '.' : '. Try Refresh.'); b.style.display = 'block'; }
     } finally { busy = false; document.body.classList.remove('loading'); }
   }
 
