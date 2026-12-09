@@ -377,7 +377,7 @@ a:hover{color:var(--accent-hover)}
 </div>
 
 <div class="wide proj-head" style="grid-column:1 / -1">
-<div><h2>My latest work and more</h2><p>I created all the work below with stakeholder guidance. Hover over an image to browse the project’s screens, or click into the card for more details.</p></div>
+<div><h2>My latest work and more</h2><p>I created all the work below. Client projects were shaped with stakeholder guidance. Hover over an image to browse the project’s screens, or click into the card for more details.</p></div>
 </div>
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
 <div class="pc" style="grid-column:span 4;min-width:0;display:grid;border-radius:10px;transition:box-shadow 100ms ease" style-hover="background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7));padding:2px;margin:-2px;box-shadow:var(--mantine-shadow-md)">
@@ -587,7 +587,7 @@ a:hover{color:var(--accent-hover)}
 <sc-if value="{{ isCase }}" hint-placeholder-val="{{ false }}">
 <main class="cs-page" style="padding:32px;display:flex;flex-direction:column;gap:20px">
 <header class="cs-head">
-<span class="cs-kicker">Case study</span>
+<span class="cs-kicker">{{ cs.kicker }}</span>
 <h2 class="cs-title">{{ cs.title }}</h2>
 <p class="cs-sub">{{ cs.sub }}</p>
 </header>
@@ -840,14 +840,14 @@ const SKILLS = [
 ];
 
 const SOON = [2, 3, 4];
-const PROJECT_NAMES = ['Microsoft Trainers Portal', 'Elevate Admin Portal', 'Assist 365', 'RAVE Support', 'Mission: WinPossible', 'Azure Partner Resources Explorer'];
+const PROJECT_NAMES = ['Microsoft Trainers Portal', 'Elevate Admin Portal', 'Assist 365', 'RAVE Support', 'Mission: WinPossible', 'Azure Partner Resources Explorer', 'Lennox Remote', 'Canvas Notes'];
 // Order of live projects on the home page and in the nav.
-const PROJECT_ORDER = [5, 1, 6];
+const PROJECT_ORDER = [5, 1, 6, 7, 8];
 // Projects anyone can open without the password.
-const OPEN_PROJECTS = [5, 1];
+const OPEN_PROJECTS = [5, 1, 7, 8];
 
 const __R = (typeof window !== 'undefined' && window.__resources) || {};
-const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg'];
+const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg', 'assets/projects/lennox/01-room-light.jpg', 'assets/projects/canvasnotes/01-canvas.jpg'];
 const WP = 'assets/projects/winpossible/';
 const WP_SHOTS = [
   { video: WP + 'wp-02-assistant.mp4', src: WP + 'wp-02-assistant.jpg', caption: 'Choosing Chip as the mission assistant' },
@@ -994,6 +994,88 @@ CASES[1] = {
   photos: [],
 };
 
+const LR = 'assets/projects/lennox/';
+CASES[7] = {
+  kicker: 'Personal project',
+  title: 'Lennox Remote',
+  sub: 'A smart remote I built for the ductless mini splits in my home',
+  hero: LR + '01-room-light.jpg',
+  heroAlt: 'Lennox Remote room screen with the temperature dial',
+  facts: [
+    { label: 'Project type', value: 'Personal project' },
+    { label: 'Platform', value: 'macOS app and a Home Assistant add-on' },
+    { label: 'Works with', value: 'BroadLink IR blaster and Home Assistant' },
+    { label: 'My role', value: 'Designed and built' },
+  ],
+  overview: 'The Lennox ductless mini splits in my home can only be controlled with an infrared remote. I wanted a smart remote I could use from anywhere, so I created an intelligent IR blaster setup. A BroadLink IR blaster sends the same signals as the original remote, a native Mac app gives each room a full set of controls, and Home Assistant lets me control and automate every room from anywhere. It runs locally, with no cloud service during normal use.',
+  listATitle: 'How it works',
+  listA: [
+    'A BroadLink IR blaster on my home network sends the same infrared signals as the original remote',
+    'The app learns each button from the real remote, then decodes and checks the signal against the unit\u2019s protocol',
+    'Each room gets a full remote: power, temperature, mode, fan, airflow and special functions',
+    'Home Assistant reads room temperature sensors and shows each room as a device I can control from anywhere',
+    'Room automation turns a unit off and back on to keep the room near its target temperature',
+  ],
+  listBTitle: 'Key features',
+  listB: [
+    'A circular dial that shows the target and the actual room temperature',
+    'Controls that haven\u2019t been learned yet are labeled \u201cNot learned\u201d instead of pretending to work',
+    'Every setting shows whether it was sent, estimated or verified',
+    'Quick controls for every room in the Mac menu bar, plus keyboard shortcuts',
+    'Light and dark mode, with layouts for small, medium and large windows',
+  ],
+  shots: [
+    { src: LR + '02-room-dark.jpg', caption: 'Room controls in dark mode' },
+    { src: LR + '03-room-medium.jpg', caption: 'Medium window layout' },
+    { src: LR + '07-room-off.jpg', caption: 'A room that is turned off' },
+    { src: LR + '04-learn.jpg', caption: 'Teaching the app the remote\u2019s buttons' },
+    { src: LR + '05-automation.jpg', caption: 'Setting up room automation' },
+    { src: LR + '06-menubar.jpg', caption: 'Quick controls in the menu bar' },
+  ],
+  hasPhotos: false,
+  photosTitle: '',
+  photos: [],
+};
+const CN = 'assets/projects/canvasnotes/';
+CASES[8] = {
+  kicker: 'Personal project',
+  title: 'Canvas Notes',
+  sub: 'A simpler notes app with a zoomable canvas and real text spacing controls',
+  hero: CN + '01-canvas.jpg',
+  heroAlt: 'Canvas Notes with notes arranged on the canvas',
+  facts: [
+    { label: 'Project type', value: 'Personal project' },
+    { label: 'Platform', value: 'Native macOS app' },
+    { label: 'Built with', value: 'Swift, AppKit and SQLite' },
+    { label: 'My role', value: 'Designed and built' },
+  ],
+  overview: 'I wanted a better version of OneNote. OneNote for Mac doesn\u2019t let you set line spacing or paragraph spacing, and I wanted a simpler interface with only the features I actually use. So I designed and built my own notes app. Its two main features are a zoomable canvas and full control over text spacing.',
+  listATitle: 'How it works',
+  listA: [
+    'Click anywhere on the canvas to start a new note block',
+    'Drag and resize blocks to lay out your thinking',
+    'Pinch to zoom from 10% to 500%, and pan with two fingers',
+    'Set line height, paragraph spacing, list spacing and indentation, then save them as your defaults',
+    'Drop in images, then move and resize them on the canvas',
+  ],
+  listBTitle: 'Key features',
+  listB: [
+    'A zoomable canvas that grows as you write',
+    'Text spacing controls that OneNote for Mac doesn\u2019t offer',
+    'A simple interface, with a Focus mode that hides the controls',
+    'A Quick Notes scratchpad in the Mac menu bar',
+    'Search across all notes, folders, and light and dark mode',
+  ],
+  shots: [
+    { src: CN + '03-sidebar.jpg', caption: 'Notes and folders beside the canvas' },
+    { src: CN + '02-focus.jpg', caption: 'More room for the canvas with the sidebar hidden' },
+    { src: CN + '04-quick-notes.jpg', caption: 'Quick Notes from the menu bar' },
+  ],
+  hasPhotos: false,
+  photosTitle: '',
+  photos: [],
+};
+
 const WP_STATS = {
   hasStats: true,
   statsKicker: 'Results',
@@ -1041,9 +1123,11 @@ const CARD_ART = {
   1: { grad: 'linear-gradient(135deg,#0f6cbd 0%,#3a5bd9 55%,#6b4fd8 100%)', tagline: 'Fluent React \u00b7 Microsoft Learn', front: 'assets/projects/trainers/03-trainer-dashboard.jpg', back: 'assets/projects/trainers/07-trainee.jpg' },
   5: { grad: 'radial-gradient(120% 120% at 85% 10%,#7b3ff2 0%,#2b2f9e 40%,#0a1240 100%)', tagline: 'Microsoft Ignite 2026', front: 'assets/projects/winpossible/wp-01-title.jpg', back: 'assets/projects/winpossible/wp-07-results.jpg' },
   6: { grad: 'linear-gradient(135deg,#0078d4 0%,#0a8fd8 50%,#00b7c3 100%)', tagline: 'REIMAGINE \u00b7 Microsoft Azure', front: 'assets/projects/apre/01-home.jpg', back: 'assets/projects/apre/04-journey.jpg' },
+  7: { grad: 'linear-gradient(135deg,#1b2b4a 0%,#2f6fe0 55%,#f08a3c 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/lennox/01-room-light.jpg', back: 'assets/projects/lennox/02-room-dark.jpg' },
+  8: { grad: 'linear-gradient(135deg,#8b6cf0 0%,#6a4fe0 50%,#3b2c8f 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/canvasnotes/01-canvas.jpg', back: 'assets/projects/canvasnotes/03-sidebar.jpg' },
 };
-const FACT_ICONS = { 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user' };
-const caseView = (c) => Object.assign({ hasStats: false, hasGames: false }, c, {
+const FACT_ICONS = { 'Project type': 'heart', 'Platform': 'device-desktop-analytics', 'Built with': 'color-swatch', 'Works with': 'home-2', 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user' };
+const caseView = (c) => Object.assign({ hasStats: false, hasGames: false, kicker: 'Case study' }, c, {
   hasPosts: !!(c.posts && c.posts.length),
   posts: c.posts || [],
   hasBuilt: !!c.builtOn,
@@ -1254,7 +1338,7 @@ const NAV = [
   { key: 'resume', label: 'Resume', icon: 'file-analytics' },
 ];
 
-const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6'];
+const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6', 'project7', 'project8'];
 
 class Component extends DCLogic {
   state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '', dlStatus: '', dlError: false };
