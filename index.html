@@ -125,6 +125,15 @@ a:hover{color:var(--accent-hover)}
 .proj-head h2{margin:0;font-family:var(--mantine-font-family-display);font-size:26px;font-weight:700;letter-spacing:-0.4px;line-height:1.2;color:var(--text-heading)}
 .proj-head p{margin:4px 0 0;font-size:14px;color:var(--text-dimmed)}
 .lock-card{display:flex;flex-direction:column;gap:12px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#1f2328;cursor:pointer;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);transition:background-color 120ms ease,transform 120ms ease}
+.lb-nav:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.lb-nav:focus-visible{outline:3px solid var(--mantine-color-blue-4);outline-offset:2px}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-foot{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100% - 140px);display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:999px;background:rgba(20,22,26,.72);color:#fff;font-size:13px;line-height:1.3;cursor:auto;white-space:nowrap}
+.lb-foot span:last-child{overflow:hidden;text-overflow:ellipsis}
+.lb-count{font-variant-numeric:tabular-nums;font-weight:600;opacity:.85}
+.lb-media{max-width:calc(100% - 140px);max-height:calc(100% - 70px);border-radius:8px;background:var(--surface-card);box-shadow:var(--mantine-shadow-lg);cursor:auto}
+@media (max-width:700px){.lb-nav{width:40px;height:40px;top:auto;bottom:64px;transform:none}.lb-nav:hover{transform:none}.lb-prev{left:16px}.lb-next{right:16px}.lb-media{max-width:100%;max-height:calc(100% - 140px)}.lb-foot{max-width:calc(100% - 32px)}}
 .lock-badge{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7))}
 .lock-title{font-family:var(--mantine-font-family-display);font-size:24px;font-weight:700;line-height:1.25;margin:4px 0 0;color:var(--text-heading)}
 .lock-sub{font-size:14px;line-height:1.55;margin:0 0 4px;color:var(--text-body)}
@@ -785,12 +794,17 @@ a:hover{color:var(--accent-hover)}
 </sc-if>
 
 <sc-if value="{{ hasLightbox }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="Project image, enlarged" onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(33,37,41,0.72);cursor:zoom-out">
+<div id="lb" role="dialog" aria-modal="true" aria-label="{{ lightboxLabel }}" onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:32px;background:rgba(33,37,41,0.82);cursor:zoom-out">
 <sc-if value="{{ lightboxIsVideo }}" hint-placeholder-val="{{ false }}">
-<video data-autoplay="1" src="{{ lightboxUrl }}" aria-label="Project video, enlarged" muted loop playsinline autoplay style="max-width:100%;max-height:100%;border-radius:8px;background:var(--surface-card);box-shadow:var(--mantine-shadow-lg)"></video>
+<video class="lb-media" data-autoplay="1" src="{{ lightboxUrl }}" aria-label="{{ lightboxLabel }}" muted loop playsinline autoplay onClick="{{ lbStop }}"></video>
 </sc-if>
 <sc-if value="{{ lightboxIsImage }}" hint-placeholder-val="{{ true }}">
-<img src="{{ lightboxUrl }}" alt="Project image, enlarged" style="max-width:100%;max-height:100%;border-radius:8px;background:var(--surface-card);box-shadow:var(--mantine-shadow-lg)">
+<img class="lb-media" src="{{ lightboxUrl }}" alt="{{ lightboxLabel }}" onClick="{{ lbStop }}">
+</sc-if>
+<sc-if value="{{ lbMulti }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="lb-nav lb-prev" aria-label="Previous image" onClick="{{ lbPrev }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="lb-nav lb-next" aria-label="Next image" onClick="{{ lbNext }}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<div class="lb-foot" onClick="{{ lbStop }}"><span class="lb-count">{{ lbCount }}</span><span>{{ lightboxLabel }}</span></div>
 </sc-if>
 <div style="position:absolute;top:16px;right:16px;cursor:auto">
 <x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" variant="default" onClick="{{ closeLightbox }}" hint-size="80px,36px">Close</x-import>
@@ -1243,6 +1257,28 @@ class Component extends DCLogic {
       })
       .catch(direct);
   }
+  // Lightbox: every zoomable image or video on the current project page, in page order.
+  openGallery(clicked) {
+    const items = [];
+    const seen = new Set();
+    let idx = 0;
+    document.querySelectorAll('main [data-zoom]').forEach((el) => {
+      const url = el.currentSrc || el.src || el.getAttribute('src');
+      if (!url || seen.has(url)) { if (el === clicked) idx = items.findIndex((x) => x.url === url); return; }
+      seen.add(url);
+      if (el === clicked) idx = items.length;
+      items.push({ url, label: el.getAttribute('alt') || el.getAttribute('aria-label') || '' });
+    });
+    if (!items.length) return;
+    this.lbItems = items;
+    this.setState({ lightbox: items[Math.max(0, idx)].url, lbIdx: Math.max(0, idx) });
+  }
+  stepLightbox(d) {
+    const items = this.lbItems || [];
+    if (items.length < 2 || !this.state.lightbox) return;
+    const i = ((this.state.lbIdx || 0) + d + items.length) % items.length;
+    this.setState({ lightbox: items[i].url, lbIdx: i });
+  }
   openImage(e) {
     const ne = (e && e.nativeEvent) || e;
     const path = (ne && ne.composedPath && ne.composedPath()) || [];
@@ -1250,7 +1286,7 @@ class Component extends DCLogic {
       if (el && el.getAttribute && el.getAttribute('data-act')) return;
     }
     for (const el of path) {
-      if (el && (el.tagName === 'IMG' || el.tagName === 'VIDEO') && el.getAttribute('data-zoom')) { this.setState({ lightbox: el.currentSrc || el.src }); return; }
+      if (el && (el.tagName === 'IMG' || el.tagName === 'VIDEO') && el.getAttribute('data-zoom')) { this.openGallery(el); return; }
     }
     let slot = null;
     for (const el of path) {
@@ -1264,7 +1300,8 @@ class Component extends DCLogic {
       if (img && img.src && img.style.display !== 'none') url = img.src;
     }
     if (!url) return;
-    this.setState({ lightbox: url });
+    this.lbItems = [{ url, label: '' }];
+    this.setState({ lightbox: url, lbIdx: 0 });
   }
 
   pickCity(name) {
@@ -1383,9 +1420,21 @@ class Component extends DCLogic {
     this.onHash();
     gcGeo();
     this.onKey = (e) => {
-      if (e.key === 'Escape' && this.state.lightbox) this.setState({ lightbox: '' });
+      if (!this.state.lightbox) return;
+      if (e.key === 'Escape') this.setState({ lightbox: '' });
+      else if (e.key === 'ArrowRight') { e.preventDefault(); this.stepLightbox(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); this.stepLightbox(-1); }
     };
     window.addEventListener('keydown', this.onKey);
+    this.onLbTouchStart = (e) => { if (this.state.lightbox && e.touches.length === 1) this.lbTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
+    this.onLbTouchEnd = (e) => {
+      const t = this.lbTouch; this.lbTouch = null;
+      if (!t || !this.state.lightbox || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - t.x, dy = e.changedTouches[0].clientY - t.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { this.lbSwiped = Date.now(); this.stepLightbox(dx < 0 ? 1 : -1); }
+    };
+    document.addEventListener('touchstart', this.onLbTouchStart, { passive: true });
+    document.addEventListener('touchend', this.onLbTouchEnd, { passive: true });
     this.onVidOver = (e) => {
       const v = e.target && e.target.closest && e.target.closest('.cs-vid');
       if (!v || v.contains(e.relatedTarget)) return;
@@ -1428,6 +1477,8 @@ class Component extends DCLogic {
     window.removeEventListener('message', this.onMapMsg);
     window.removeEventListener('hashchange', this.onHash);
     window.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('touchstart', this.onLbTouchStart);
+    document.removeEventListener('touchend', this.onLbTouchEnd);
     document.removeEventListener('mouseover', this.onVidOver);
     document.removeEventListener('mouseout', this.onVidOut);
     if (this.vidObs) this.vidObs.disconnect();
@@ -1525,7 +1576,13 @@ class Component extends DCLogic {
       shotBSlot: 'p' + (projectNum || 1) + '-shot-b',
       goHome: this.go('home'),
       openImage: (e) => this.openImage(e),
-      closeLightbox: () => this.setState({ lightbox: '' }),
+      closeLightbox: () => { if (this.lbSwiped && Date.now() - this.lbSwiped < 400) return; this.setState({ lightbox: '' }); },
+      lbStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.stepLightbox(-1); },
+      lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.stepLightbox(1); },
+      lbMulti: !!this.state.lightbox && (this.lbItems || []).length > 1,
+      lbCount: ((this.state.lbIdx || 0) + 1) + ' / ' + ((this.lbItems || []).length || 1),
+      lightboxLabel: (((this.lbItems || [])[this.state.lbIdx || 0] || {}).label) || 'Project image, enlarged',
       hasLightbox: !!this.state.lightbox,
       lightboxUrl: this.state.lightbox,
       lightboxIsVideo: /\.mp4$/i.test(this.state.lightbox || ''),
