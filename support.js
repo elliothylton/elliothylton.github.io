@@ -21,8 +21,15 @@
   ));
 
   // src/parse.ts
+  function findDc(doc) {
+    const live = doc.querySelector("x-dc");
+    if (live) return { dc: live, anchor: live };
+    const tpl = doc.querySelector("template[data-dc-src]");
+    const inner = tpl && tpl.content ? tpl.content.querySelector("x-dc") : null;
+    return inner ? { dc: inner, anchor: tpl } : { dc: null, anchor: null };
+  }
   function parseDcDocument(doc) {
-    const dc = doc.querySelector("x-dc");
+    const dc = findDc(doc).dc;
     if (!dc) return null;
     const scriptEl = doc.querySelector("script[data-dc-script]");
     const { props, preview } = parseDataProps(
@@ -162,7 +169,7 @@
       }).catch(() => {
       });
     }
-    const dc = doc.querySelector("x-dc");
+    const dc = findDc(doc).anchor;
     const hostEl = doc.createElement("div");
     hostEl.id = "dc-root";
     dc.replaceWith(hostEl);

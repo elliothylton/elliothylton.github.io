@@ -24,7 +24,7 @@
 <script data-goatcounter="https://elliothylton.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<x-dc>
+<template data-dc-src><x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/elliot-dashboard-design-system-5f347886-6e5c-49b2-ac45-e07592aed1b2/tokens/fonts.css">
 <link rel="stylesheet" href="_ds/elliot-dashboard-design-system-5f347886-6e5c-49b2-ac45-e07592aed1b2/tokens/palette.css">
@@ -277,8 +277,8 @@ a:hover{color:var(--accent-hover)}
 .dlm-form .lock-sub{margin:0}
 .dlm-go{align-self:flex-start;border:none;font-family:inherit;cursor:pointer}
 .cs-wip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--mantine-color-yellow-0,#fff9db);border:1px solid var(--mantine-color-yellow-4,#ffd43b);font-size:13px;color:var(--mantine-color-dark-6,#2e2e2e)}
-.cs-wip b{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--mantine-color-yellow-5,#fcc419);color:#3b2f00;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.cs-wip b::before{content:"";width:6px;height:6px;border-radius:50%;background:#3b2f00;animation:wipPulse 1.6s ease-in-out infinite}
+.cs-wip b{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:var(--mantine-color-yellow-5,#fcc419);color:#3b2f00;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.cs-wip b::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#3b2f00;animation:wipPulse 1.6s ease-in-out infinite}
 @keyframes wipPulse{50%{opacity:.25}}
 .cs-kicker{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;background:linear-gradient(-60deg,var(--mantine-color-cyan-5),var(--mantine-color-blue-6),var(--mantine-color-violet-6));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cs-title{margin:0;font-family:var(--mantine-font-family-display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-0.8px;line-height:1.1;color:var(--text-heading)}
@@ -938,7 +938,7 @@ a:hover{color:var(--accent-hover)}
 
 </div>
 </div>
-</x-dc>
+</x-dc></template>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
 const LEVELS = ['Good', 'Great', 'Excellent', 'Expert'];
 
