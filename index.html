@@ -294,8 +294,8 @@ a:hover{color:var(--accent-hover)}
 .cs-sec-head{display:flex;flex-direction:column;gap:4px}
 .cs-h{margin:0;font-family:var(--mantine-font-family-display);font-size:28px;font-weight:700;letter-spacing:-0.5px;line-height:1.2;color:var(--text-heading)}
 .cs-lead{margin:0;max-width:70ch;padding-left:18px;border-left:3px solid var(--mantine-color-blue-6);font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--text-heading);text-wrap:pretty}
-.cs-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px;background:#fff;border:1px solid var(--border-default,#dee2e6);border-radius:24px;box-shadow:0 12px 32px -20px rgba(0,0,0,.25)}
-.cs-ps-panel{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cs-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px;background:var(--surface-card);border:1px solid var(--border-default);border-radius:var(--mantine-radius-md)}
+.cs-ps-panel{border-radius:var(--mantine-radius-md);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cs-ps-problem{background:#fff5f5;border:1px solid #ffe3e3}
 .cs-ps-solution{background:#eef6ff;border:1px solid #d0ebff}
 .cs-ps-tag{align-self:flex-start;color:#fff;font-size:14px;font-weight:600;padding:5px 14px;border-radius:99px}
@@ -303,7 +303,7 @@ a:hover{color:var(--accent-hover)}
 .cs-ps-solution .cs-ps-tag{background:linear-gradient(-60deg,var(--mantine-color-cyan-5),var(--mantine-color-blue-6),var(--mantine-color-violet-6))}
 .cs-ps-h{margin:0;font-family:var(--mantine-font-family-display);font-weight:700;font-size:clamp(22px,2.4cqi,30px);line-height:1.1;color:var(--text-heading)}
 .cs-ps-img{display:block;width:100%;height:auto;margin-top:auto}
-@media (max-width:760px){.cs-ps{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}}
+@media (max-width:760px){.cs-ps{grid-template-columns:minmax(0,1fr);gap:12px}}
 .cs-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cs-card-h{margin:0 0 14px;font-family:var(--mantine-font-family-display);font-size:18px;font-weight:700;line-height:1.3;color:var(--text-heading)}
 .cs-steps,.cs-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
