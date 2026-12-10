@@ -294,6 +294,16 @@ a:hover{color:var(--accent-hover)}
 .cs-sec-head{display:flex;flex-direction:column;gap:4px}
 .cs-h{margin:0;font-family:var(--mantine-font-family-display);font-size:28px;font-weight:700;letter-spacing:-0.5px;line-height:1.2;color:var(--text-heading)}
 .cs-lead{margin:0;max-width:70ch;padding-left:18px;border-left:3px solid var(--mantine-color-blue-6);font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--text-heading);text-wrap:pretty}
+.cs-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cs-ps-panel{border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cs-ps-problem{background:#fff5f5;border:1px solid #ffe3e3}
+.cs-ps-solution{background:#eef6ff;border:1px solid #d0ebff}
+.cs-ps-tag{align-self:flex-start;color:#fff;font-size:14px;font-weight:600;padding:5px 14px;border-radius:99px}
+.cs-ps-problem .cs-ps-tag{background:#e03131}
+.cs-ps-solution .cs-ps-tag{background:linear-gradient(-60deg,var(--mantine-color-cyan-5),var(--mantine-color-blue-6),var(--mantine-color-violet-6))}
+.cs-ps-h{margin:0;font-family:var(--mantine-font-family-display);font-weight:700;font-size:clamp(22px,2.4cqi,30px);line-height:1.1;color:var(--text-heading)}
+.cs-ps-img{display:block;width:100%;height:auto;margin-top:auto}
+@media (max-width:760px){.cs-ps{grid-template-columns:minmax(0,1fr)}}
 .cs-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cs-card-h{margin:0 0 14px;font-family:var(--mantine-font-family-display);font-size:18px;font-weight:700;line-height:1.3;color:var(--text-heading)}
 .cs-steps,.cs-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
@@ -685,6 +695,20 @@ a:hover{color:var(--accent-hover)}
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">The project</span><h3 class="cs-h">Overview</h3></div>
 <p class="cs-lead">{{ cs.overview }}</p>
+<sc-if value="{{ cs.hasInfographic }}" hint-placeholder-val="{{ false }}">
+<div class="cs-ps">
+<div class="cs-ps-panel cs-ps-problem">
+<span class="cs-ps-tag">{{ cs.infographic.problemTag }}</span>
+<h4 class="cs-ps-h">{{ cs.infographic.problemTitle }}</h4>
+<img class="cs-ps-img" src="{{ cs.infographic.problemImg }}" alt="{{ cs.infographic.problemAlt }}" loading="lazy">
+</div>
+<div class="cs-ps-panel cs-ps-solution">
+<span class="cs-ps-tag">{{ cs.infographic.solutionTag }}</span>
+<h4 class="cs-ps-h">{{ cs.infographic.solutionTitle }}</h4>
+<img class="cs-ps-img" src="{{ cs.infographic.solutionImg }}" alt="{{ cs.infographic.solutionAlt }}" loading="lazy">
+</div>
+</div>
+</sc-if>
 <div class="prose cs-two">
 <x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,260px">
 <h4 class="cs-card-h">{{ cs.listATitle }}</h4>
@@ -1125,6 +1149,16 @@ CASES[7] = {
     { label: 'My role', value: 'Designed and built' },
   ],
   overview: 'The Lennox ductless mini splits in my home can only be controlled with an infrared remote. I wanted a smart remote I could use from anywhere, so I created an intelligent IR blaster setup. A BroadLink IR blaster sends the same signals as the original remote, a native Mac app gives each room a full set of controls, and Home Assistant lets me control and automate every room from anywhere. It runs locally, with no cloud service during normal use.',
+  infographic: {
+    problemTag: 'The problem',
+    problemTitle: 'Control stops at the edge of the room',
+    problemImg: LR + 'problem.svg',
+    problemAlt: 'A house where each mini split only responds to an infrared remote in the same room, so a phone away from home can\u2019t reach them',
+    solutionTag: 'The solution',
+    solutionTitle: 'Every room, from anywhere',
+    solutionImg: LR + 'solution.svg',
+    solutionAlt: 'The same house with an IR blaster in each room connected to Home Assistant, so a phone can control every room from anywhere',
+  },
   listATitle: 'How it works',
   listA: [
     'A BroadLink IR blaster on my home network sends the same infrared signals as the original remote',
@@ -1253,6 +1287,8 @@ const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDo
   hasPosts: !!(c.posts && c.posts.length),
   posts: c.posts || [],
   hasBuilt: !!c.builtOn,
+  hasInfographic: !!c.infographic,
+  infographic: c.infographic || {},
   builtKicker: 'Built on',
   hasBrief: !!c.brief,
   brief: (c.brief || []).map((d) => ({ text: d.text, icon: d.icon || 'star', glyph: d.glyph || '', hasIcon: !d.glyph, hasGlyph: !!d.glyph, cls: 'cs-brief-item' + (d.big ? ' is-big' : '') })),
