@@ -778,7 +778,7 @@ a:hover{color:var(--accent-hover)}
 <section class="cs-section">
 <div class="app-dl">
 <div class="app-dl-copy">
-<div class="app-dl-title"><span>Try {{ cs.app.name }}</span><span class="dl-tag wip">Beta {{ cs.app.version }}</span></div>
+<div class="app-dl-title"><span>Try {{ cs.app.name }}</span><span class="dl-tag wip">Beta</span></div>
 <p class="app-dl-sub">For Apple silicon Macs only (M1 or later), on macOS 14 or newer. The app isn&rsquo;t notarized yet, so after the first launch click Open Anyway in System Settings &rsaquo; Privacy &amp; Security.</p>
 </div>
 <a class="app-dl-btn" href="{{ cs.app.url }}" download="{{ cs.app.file }}" onClick="{{ downloadApp }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Mac<span>{{ cs.app.size }}</span></a>
@@ -920,7 +920,7 @@ a:hover{color:var(--accent-hover)}
 <div class="dlm" role="dialog" aria-modal="true" aria-labelledby="dlm-title" onClick="{{ lbStop }}">
 <button type="button" class="dlm-x" aria-label="Close" onClick="{{ closeDlModal }}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <sc-if value="{{ cs.hasApp }}" hint-placeholder-val="{{ false }}">
-<h3 id="dlm-title" class="dlm-h"><span>Download {{ cs.app.name }}</span><span class="dl-tag wip">Beta {{ cs.app.version }}</span></h3>
+<h3 id="dlm-title" class="dlm-h"><span>Download {{ cs.app.name }}</span><span class="dl-tag wip">Beta</span></h3>
 <ul class="dl-list">
 <li><span class="dl-tag">Mac</span><span><b>Apple silicon Macs only</b> (M1 or later), running macOS 14 Sonoma or newer. It won&rsquo;t run on Intel Macs.</span></li>
 <li><span class="dl-tag wip">Beta</span><span>This is a work in progress, so expect rough edges.</span></li>
