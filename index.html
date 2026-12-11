@@ -1003,12 +1003,13 @@ const __R = (typeof window !== 'undefined' && window.__resources) || {};
 const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg', 'assets/projects/lennox/01-room-light.jpg', 'assets/projects/canvasnotes/01-canvas-light.jpg'];
 const WP = 'assets/projects/winpossible/';
 const WP_SHOTS = [
-  { video: WP + 'wp-02-assistant.mp4', src: WP + 'wp-02-assistant.jpg', caption: 'Choosing Chip as the mission assistant' },
-  { video: WP + 'wp-03-briefing.mp4', src: WP + 'wp-03-briefing.jpg', caption: 'Mission briefing from Chip' },
-  { video: WP + 'wp-04-build.mp4', src: WP + 'wp-04-build.jpg', caption: 'Step 1: build the agent' },
-  { video: WP + 'wp-05-secure.mp4', src: WP + 'wp-05-secure.jpg', caption: 'Step 2: secure the agent' },
-  { video: WP + 'wp-06-deploy.mp4', src: WP + 'wp-06-deploy.jpg', caption: 'Step 3: deploy and clear the backlog' },
-  { video: WP + 'wp-07-results.mp4', src: WP + 'wp-07-results.jpg', caption: 'Mission results and final score' },
+  { video: WP + 'wp2-02-assistant.mp4', src: WP + 'wp2-02-assistant.jpg', caption: 'Choosing Chip and an operative name' },
+  { video: WP + 'wp2-03-briefing.mp4', src: WP + 'wp2-03-briefing.jpg', caption: 'Mission briefing from Chip' },
+  { video: WP + 'wp2-04-gather.mp4', src: WP + 'wp2-04-gather.jpg', caption: 'Gathering resources with Windows Search and Copilot' },
+  { video: WP + 'wp2-05-build.mp4', src: WP + 'wp2-05-build.jpg', caption: 'Step 1: build the agent' },
+  { video: WP + 'wp2-06-secure.mp4', src: WP + 'wp2-06-secure.jpg', caption: 'Step 2: secure the agent' },
+  { video: WP + 'wp2-07-deploy.mp4', src: WP + 'wp2-07-deploy.jpg', caption: 'Step 3: deploy and clear the backlog' },
+  { video: WP + 'wp2-08-results.mp4', src: WP + 'wp2-08-results.jpg', caption: 'Mission results and final score' },
 ];
 const WP_FACTS = [
   { label: 'Client', value: 'Microsoft Windows team' },
@@ -1040,8 +1041,8 @@ const CASES = {
   5: {
     title: 'Mission: WinPossible',
     sub: 'An interactive AI mission game for Microsoft Ignite 2026',
-    hero: WP + 'wp-01-title.jpg',
-    heroVideo: WP + 'wp-01-title.mp4',
+    hero: WP + 'wp2-01-title.jpg',
+    heroVideo: WP + 'wp2-01-title.mp4',
     heroAlt: 'Mission: WinPossible title screen',
     facts: WP_FACTS,
     overview: 'An interactive, timed mission game that shows how Windows supports AI. Players build, secure and deploy an AI agent before the clock runs out. I created it in close coordination with stakeholders on the Microsoft Windows team for Microsoft Ignite.',
@@ -1293,7 +1294,7 @@ Object.assign(CASES[5], {
 });
 const CARD_ART = {
   1: { grad: 'linear-gradient(135deg,#0f6cbd 0%,#3a5bd9 55%,#6b4fd8 100%)', tagline: 'Fluent React \u00b7 Microsoft Learn', front: 'assets/projects/trainers/03-trainer-dashboard.jpg', back: 'assets/projects/trainers/07-trainee.jpg' },
-  5: { grad: 'radial-gradient(120% 120% at 85% 10%,#7b3ff2 0%,#2b2f9e 40%,#0a1240 100%)', tagline: 'Microsoft Ignite 2026', front: 'assets/projects/winpossible/wp-01-title.jpg', back: 'assets/projects/winpossible/wp-07-results.jpg' },
+  5: { grad: 'radial-gradient(120% 120% at 85% 10%,#7b3ff2 0%,#2b2f9e 40%,#0a1240 100%)', tagline: 'Microsoft Ignite 2026', front: 'assets/projects/winpossible/wp-01-title.jpg', back: 'assets/projects/winpossible/wp2-results.jpg' },
   6: { grad: 'linear-gradient(135deg,#0078d4 0%,#0a8fd8 50%,#00b7c3 100%)', tagline: 'REIMAGINE \u00b7 Microsoft Azure', front: 'assets/projects/apre/01-home.jpg', back: 'assets/projects/apre/04-journey.jpg' },
   7: { grad: 'linear-gradient(135deg,#1b2b4a 0%,#2f6fe0 55%,#f08a3c 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/lennox/01-room-light.jpg', back: 'assets/projects/lennox/02-room-dark.jpg' },
   8: { grad: 'linear-gradient(135deg,#8b6cf0 0%,#6a4fe0 50%,#3b2c8f 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/canvasnotes/01-canvas-light.jpg', back: 'assets/projects/canvasnotes/02-canvas-dark.jpg' },
