@@ -826,6 +826,17 @@ a:hover{color:var(--accent-hover)}
 </sc-if>
 
 
+<sc-if value="{{ cs.hasOutcome }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">Results</span><h3 class="cs-h">{{ cs.outcomeTitle }}</h3></div>
+<p class="cs-body">{{ cs.outcomeIntro }}</p>
+<div class="cs-cards">
+<sc-for list="{{ cs.outcomes }}" as="d" hint-placeholder-count="2">
+<div class="cs-card"><h4 class="cs-card-h">{{ d.title }}</h4><p class="cs-card-p">{{ d.text }}</p></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{ cs.hasStats }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">{{ cs.statsKicker }}</span><h3 class="cs-h">{{ cs.statsTitle }}</h3></div>
@@ -943,7 +954,7 @@ a:hover{color:var(--accent-hover)}
 <div class="car-head"><div class="px-zone-head">
 <span class="px-tag">Pixel art edition</span>
 <h3 class="px-title">The retro <b>gallery</b></h3>
-<p class="px-body">An early direction I built in a retro pixel-art style, before the client chose a realistic Windows look.</p>
+<p class="px-body">An early direction I built in pixel art, before the client chose a realistic Windows look.</p>
 </div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
 <div class="car-track car-wide px-track" role="region" aria-label="Pixel art edition screens" tabindex="0" onClick="{{ openImage }}">
 <sc-for list="{{ cs.retroShots }}" as="s" hint-placeholder-count="8">
@@ -962,7 +973,7 @@ a:hover{color:var(--accent-hover)}
 <sc-if value="{{ cs.hasReflection }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">Looking back</span><h3 class="cs-h">What I&rsquo;d do differently</h3></div>
-<div class="cs-cards cs-cards-3">
+<div class="{{ cs.reflectCls }}">
 <sc-for list="{{ cs.reflection }}" as="d" hint-placeholder-count="3">
 <div class="cs-card"><h4 class="cs-card-h">{{ d.title }}</h4><p class="cs-card-p">{{ d.text }}</p></div>
 </sc-for>
@@ -1081,7 +1092,7 @@ const __R = (typeof window !== 'undefined' && window.__resources) || {};
 const PROJECT_IMAGES = [__R.p1Img || 'assets/projects/microsoft-trainers-portal.png', __R.p2Img || 'assets/projects/elevate-admin-portal.png', '', '', 'assets/projects/winpossible/wp-01-title.jpg', 'assets/projects/apre/01-home.jpg', 'assets/projects/lennox/01-room-light.jpg', 'assets/projects/canvasnotes/01-canvas-light.jpg'];
 const WP = 'assets/projects/winpossible/';
 const WP_SHOTS = [
-  { video: WP + 'wp2-02-assistant.mp4', src: WP + 'wp2-02-assistant.jpg', caption: 'Choosing Chip and an operative name' },
+  { video: WP + 'wp2-02-assistant.mp4', src: WP + 'wp2-02-assistant.jpg', caption: 'Choosing Chip as the assistant and picking an operative name' },
   { video: WP + 'wp2-03-briefing.mp4', src: WP + 'wp2-03-briefing.jpg', caption: 'Mission briefing from Chip' },
   { video: WP + 'wp2-04-gather.mp4', src: WP + 'wp2-04-gather.jpg', caption: 'Gathering resources with Windows Search and Copilot' },
   { video: WP + 'wp2-05-build.mp4', src: WP + 'wp2-05-build.jpg', caption: 'Step 1: build the agent' },
@@ -1100,30 +1111,30 @@ const WP_PLAY = [
   'Build an AI agent from files Copilot gathers',
   'Secure it so it only reaches approved resources',
   'Deploy it to clear 1,200 expense reports',
-  'See the final score and what you learned',
+  'See your final score and what you learned',
 ];
 const WP_EVENT = [
-  'Featured and celebrated by the Windows team',
+  'Featured by the Windows team on the show floor',
   '1,681 player check-ins, with 98.4% of ratings High',
-  'Vestaboards displayed players\u2019 usernames and scores',
+  'Vestaboards showed each player\u2019s name and score',
   'Connected to a large video pillar on the show floor',
 ];
 const WP_IGNITE = [
   { src: WP + 'ignite-pillar.jpg', caption: 'The video pillar on the show floor' },
-  { src: WP + 'ignite-assistant.jpg', caption: 'Mission assistants on the pillar' },
-  { src: WP + 'ignite-vestaboard.jpg', caption: 'Vestaboard above the pillar' },
+  { src: WP + 'ignite-assistant.jpg', caption: 'Mission assistants shown on the pillar' },
+  { src: WP + 'ignite-vestaboard.jpg', caption: 'The Vestaboard above the pillar' },
   { src: WP + 'ignite-secure.jpg', caption: 'The play stations around the pillar' },
 ];
 const AP = 'assets/projects/apre/';
 const CASES = {
   5: {
     title: 'Mission: WinPossible',
-    sub: 'An interactive AI mission game for Microsoft Ignite 2026',
+    sub: 'A timed AI-agent mission game for the Windows booth at Microsoft Ignite 2026',
     hero: WP + 'wp2-01-title.jpg',
     heroVideo: WP + 'wp2-01-title.mp4',
     heroAlt: 'Mission: WinPossible title screen',
     facts: WP_FACTS,
-    overview: 'A timed mission game for the Windows booth at Microsoft Ignite 2026 that shows how Windows supports AI agents. Players build, secure and deploy an AI agent before the clock runs out. I was the sole designer. I took a rough concept from the Windows team and turned it into the finished, playable game in about a month.',
+    overview: 'A timed game for the Windows booth at Microsoft Ignite 2026 that shows how Windows supports AI agents. Players build, secure and deploy an agent before the clock runs out. I took a rough storyboard from the Windows team and turned it into the finished game in about a month, designing and building it with Claude. 1,681 players checked in, and 98.4% of ratings were High.',
     listATitle: 'How it plays',
     listA: WP_PLAY,
     listBTitle: 'At Ignite',
@@ -1186,31 +1197,31 @@ const CASES = {
 const TT = 'assets/projects/trainers/';
 CASES[1] = {
   title: 'Microsoft Trainers Portal',
-  sub: 'An onboarding portal for the Microsoft Train-the-Trainer program',
+  sub: 'One portal for the Microsoft Learn Train-the-Trainer program',
   hero: TT + 'tt-01-request.jpg',
   heroVideo: TT + 'tt-01-request.mp4',
   heroAlt: 'Trainer requesting a training session from the Microsoft Trainers Portal dashboard',
   facts: [
     { label: 'Client', value: 'Microsoft Learn' },
-    { label: 'Audience', value: 'Microsoft Certified Trainers and trainees' },
+    { label: 'My role', value: 'Sole designer: UX, visuals and front-end code' },
+    { label: 'Timeline', value: 'About 2 months' },
     { label: 'Account types', value: 'Trainer, Trainee, MCT and Admin' },
-    { label: 'My role', value: 'Designed and created' },
   ],
-  overview: 'One portal for the whole Train-the-Trainer program. It brings training requests, scheduling, trainee results, documents and Copilot demo tenants into one place, with a tailored view for each account type. It is built on Microsoft\u2019s Fluent React, and I created it in close coordination with Microsoft Learn stakeholders.',
+  overview: 'Microsoft Learn needed a way for Microsoft Certified Trainers to train and certify new trainers, and there was basically no system for it. I designed and coded the portal with Claude on Microsoft\u2019s Fluent React, working with Microsoft Learn stakeholders almost daily, then handed it to development for deployment and backend integration. It brings requests, scheduling, results, documents and Copilot demo tenants into one place, with a view for each account type.',
   listATitle: 'Account types',
   listA: [
-    'Trainer: requests training sessions, manages a calendar, records trainee results and teachback scores, and pulls Copilot demo tenants',
-    'Trainee: sees upcoming and past sessions, teachback scores, certification status, trainer comments and program documents',
-    'MCT: sees training history and program updates, with self-serve Copilot demo tenants and documents',
-    'Admin: approves training requests and manages the schedule, users, documents and program communications',
+    'Trainer: requests sessions, manages a calendar, records results and teachback scores, and pulls Copilot demo tenants',
+    'Trainee: tracks sessions, teachback scores, certification status, trainer comments and documents',
+    'MCT: sees training history and program updates, and gets self-serve demo tenants and documents',
+    'Admin: approves requests and manages the schedule, users, documents and program emails',
   ],
   listBTitle: 'Key features',
   listB: [
     'Request and approval flow for training sessions',
-    'Shared program calendar across trainers',
+    'A shared calendar across trainers',
     'Pass, fail and hold results with teachback scores',
     'Self-serve 90-day Microsoft 365 Copilot demo tenants',
-    'Announcements on every dashboard and email templates for program updates',
+    'Announcements on every dashboard, plus email templates for program updates',
   ],
   shots: [
     { video: TT + 'tt-02-calendar.mp4', src: TT + 'tt-02-calendar.jpg', caption: 'Trainer: browsing the shared calendar' },
@@ -1228,6 +1239,55 @@ CASES[1] = {
   photosTitle: '',
   photos: [],
 };
+
+const TTC = TT + 'concept/';
+Object.assign(CASES[1], {
+  conceptTitle: 'Mapping the program before the screens',
+  conceptIntro: 'With no existing system to build on, I started by mapping how a new trainer moves through the program and who touches each step. These sketches show how that became one portal with a view for each role.',
+  concept: [
+    { src: TTC + 'concept-01.jpg', caption: 'Sketch: mapping the program from request to certified' },
+    { src: TTC + 'concept-02.jpg', caption: 'Sketch: one portal, a view for each account type' },
+    { src: TTC + 'concept-03.jpg', caption: 'Sketch: the trainer dashboard' },
+    { src: TTC + 'concept-04.jpg', caption: 'Sketch: the trainee’s own journey' },
+    { src: TTC + 'concept-05.jpg', caption: 'Sketch: fitting approvals in mid-project' },
+  ],
+  challengeTitle: 'Four roles, one design system, a growing scope',
+  challengeIntro: 'The portal started from nothing, and the scope kept growing while I built it.',
+  challenges: [
+    { title: 'Starting from zero', text: 'There was basically no system to learn from or migrate. Every flow, from requesting a session to certification, had to be defined with stakeholders first.' },
+    { title: 'Four very different roles', text: 'Trainers, trainees, MCTs and admins each needed different tools, from scoring teachbacks to approving requests, yet it all had to feel like one product.' },
+    { title: 'Fluent wasn’t built for dashboards', text: 'Microsoft Fluent Design was required, but its components are thin for complex dashboards. I stretched it to cover dense tables, calendars and role-based views.' },
+    { title: 'Approvals arrived late', text: 'As the client’s scope grew, complex approval flows were added late in the design process. I had to fit them into screens and flows that were already built.' },
+  ],
+  owned: [
+    'Sole designer, from first sketch to working portal',
+    'UX, visual design and front-end code',
+    'Built the portal with Claude on Fluent React',
+    'Ran regular build reviews with stakeholders',
+    'Handed off to development for deployment and backend integration',
+  ],
+  team: [
+    '2 key Microsoft Learn stakeholders, worked with almost daily',
+    'A client partner and a project manager',
+    'Development, for deployment and backend integration',
+  ],
+  decisionsTitle: 'Choices that shaped the portal',
+  decisions: [
+    { title: 'One portal, a view per role', text: 'Rather than separate tools, every account type signs in to the same portal and sees a view built for its role. Shared navigation and layout make it feel like one product.', noteLabel: 'Trade-off:', note: 'Every screen had to account for who might be viewing it, which added design and testing work.' },
+    { title: 'Stay inside Fluent', text: 'I built on Fluent React components even where they fell short for dashboards, so the portal looks and behaves like a Microsoft product.', noteLabel: 'Trade-off:', note: 'More custom work to make tables, calendars and dashboards feel right.' },
+    { title: 'Build it, don’t mock it', text: 'I built the portal with Claude as I designed it, so stakeholders reviewed a working product almost daily instead of static mockups. When approvals arrived late, I added them to the real build.', noteLabel: 'Result:', note: 'Development only had to deploy it and connect the backend.' },
+  ],
+  outcomeTitle: 'Trainers liked it from the first demo',
+  outcomeIntro: 'Internal feedback has been extremely positive.',
+  outcomes: [
+    { title: 'A system where there wasn’t one', text: 'The program now has one place for requests, scheduling, results, documents and demo tenants.' },
+    { title: 'Positive from the first demo', text: 'Trainers responded very positively in early demos, and that held through the initial launch.' },
+  ],
+  reflection: [
+    { title: 'Lock the full scope early', text: 'I’d push the client for the full feature scope up front, so complex workflows like approvals are planned from the start.' },
+    { title: 'Plan for Fluent’s gaps', text: 'I’d scope the custom pieces Fluent needs for dashboards at the start, instead of solving them screen by screen.' },
+  ],
+});
 
 const LR = 'assets/projects/lennox/';
 CASES[7] = {
@@ -1330,13 +1390,13 @@ CASES[8] = {
 const WP_STATS = {
   hasStats: true,
   statsKicker: 'Results',
-  statsTitle: 'Player feedback at Ignite',
+  statsTitle: 'How players rated it at Ignite',
   stats: [
     { value: '1,681', label: 'Player check-ins' },
     { value: '1,030', label: 'Ratings given' },
-    { value: '98.4%', label: 'Of ratings were High' },
+    { value: '98.4%', label: 'Ratings that were High' },
   ],
-  barsTitle: 'How players rated it',
+  barsTitle: 'Rating breakdown',
   barsNote: 'Share of the 1,030 ratings',
   bars: [
     { label: 'High', count: '1,014', pct: '(98.4%)', fill: 'width:98.4%;background:var(--mantine-color-green-7)' },
@@ -1372,8 +1432,8 @@ Object.assign(CASES[5], {
 });
 const WPC = WP + 'concept/';
 Object.assign(CASES[5], {
-  conceptTitle: 'From a rough concept to the show floor',
-  conceptIntro: 'The Windows team gave me a rough storyboard: a six-minute walkthrough where players build an agent called Nova, secure it, choose where it runs and see it cleared. I worked with leadership and stakeholders to shape it into the game that ran at Ignite. Compare it with the key screens further down.',
+  conceptTitle: 'From rough storyboard to show floor',
+  conceptIntro: 'The Windows team handed me a rough storyboard: a six-minute walkthrough where players build an agent called Nova, secure it, choose where it runs and watch it get cleared. I worked with leadership and stakeholders to shape it into the game that ran at Ignite.',
   concept: [
     { src: WPC + 'concept-01.jpg', caption: 'Concept: build Nova and issue its identity' },
     { src: WPC + 'concept-02.jpg', caption: 'Concept: secure Nova so it stays in its job' },
@@ -1382,37 +1442,36 @@ Object.assign(CASES[5], {
     { src: WPC + 'concept-05.jpg', caption: 'Concept: Nova is cleared at the station' },
   ],
   challengeTitle: 'A brief that kept moving',
-  challengeIntro: 'The core idea stayed the same, but almost everything around it changed during the month.',
+  challengeIntro: 'The core idea held, but almost everything around it changed during the month.',
   challenges: [
-    { title: 'A shifting storyline', text: 'The basic storyline changed several times because some topics were sensitive for the Windows team. I reworked the narrative and copy each time without breaking the flow of the game.' },
-    { title: 'Simulating an unreleased Windows 11', text: 'One step simulates Windows 11, but the real UI wasn’t final yet. Nobody knew what fidelity to aim for, so that step went through many rounds of review with other Windows teams.' },
-    { title: 'Difficulty that flipped', text: 'The client first wanted the game to be fairly hard. By the end they wanted it very simple, so I rebalanced the steps, timing and copy to match.' },
-    { title: 'Security and compliance', text: 'Microsoft security and compliance teams reviewed the game to make sure it met internal standards before it went on the show floor.' },
+    { title: 'A shifting storyline', text: 'The storyline changed several times because some topics were sensitive for the Windows team. Each time, I reworked the narrative and copy without breaking the flow.' },
+    { title: 'Simulating an unfinished Windows 11', text: 'One step simulates Windows 11, but the real UI wasn’t final. With no clear fidelity target, that step went through many review rounds with other Windows teams.' },
+    { title: 'Difficulty that flipped', text: 'The client first wanted a fairly hard game, then a very simple one. I rebalanced the steps, timing and copy to match.' },
+    { title: 'Security and compliance', text: 'Microsoft security and compliance teams reviewed the game against internal standards before it reached the show floor.' },
   ],
   owned: [
-    'I was the only designer on the project',
+    'Sole designer, from storyboard to finished game',
     'UX, visual design and game logic',
-    'Built the working game myself, using Claude',
-    'Regular reviews of the build with stakeholders',
-    'Handed off to development, who hosted it and connected the Vestaboard API',
+    'Built the working game with Claude',
+    'Ran regular build reviews with stakeholders',
+    'Handed off to development to host it and connect the Vestaboard API',
   ],
   team: [
-    '3 to 5 key stakeholders on the Microsoft Windows team',
+    '3 to 5 key stakeholders on the Windows team',
     'Microsoft security and compliance',
-    'A client partner and a project manager at Valorem Reply',
-    'A Valorem Reply managing partner',
+    'A client partner, project manager and managing partner at Valorem Reply',
     'A development team in India',
   ],
   decisionsTitle: 'Choices that shaped the game',
   decisions: [
-    { title: 'Keep it easy to finish', text: 'Players at Ignite have a few minutes between sessions. We made the game simple enough that almost everyone reaches the end, so every player sees the full story about Windows.', noteLabel: 'Trade-off:', note: 'Less of a challenge for experienced players.' },
-    { title: 'A realistic look over retro', text: 'I explored a pixel-art version early on. The client chose a realistic style that looked like Windows 11, to match the product story.', noteLabel: 'Trade-off:', note: 'A realistic Windows 11 drew far more review while the real UI was still changing.' },
-    { title: 'Build it, not just mock it', text: 'I designed and built the game with Claude instead of handing off static mockups. Stakeholders reviewed a working build every round, so feedback stayed concrete as the brief changed.', noteLabel: 'Result:', note: 'Development only had to host it and connect the Vestaboards.' },
+    { title: 'Keep it easy to finish', text: 'Players at Ignite have a few minutes between sessions, so we made the game simple enough that almost everyone finishes and sees the full Windows story.', noteLabel: 'Trade-off:', note: 'Less challenge for experienced players.' },
+    { title: 'Realistic over retro', text: 'I explored a pixel-art version early. The client chose a realistic Windows 11 look to match the product story.', noteLabel: 'Trade-off:', note: 'A realistic Windows 11 drew much more review while the real UI was still changing.' },
+    { title: 'Build it, don’t mock it', text: 'I designed and built the game with Claude instead of handing off static mockups. Stakeholders reviewed a working build every round, which kept feedback concrete as the brief changed.', noteLabel: 'Result:', note: 'Development only had to host it and connect the Vestaboards.' },
   ],
   reflection: [
-    { title: 'Push harder for the retro style', text: 'A pixel-art look would have kept the simulated Windows 11 step from getting so much scrutiny, and left more time for the game itself.' },
-    { title: 'Get the big picture earlier', text: 'Knowing the client’s full goals from the start would have let me design a stronger experience, instead of reacting to changes.' },
-    { title: 'More time for visual polish', text: 'A month from brief to show floor left little room to refine the visuals as much as I wanted.' },
+    { title: 'Push harder for retro', text: 'A pixel-art style would have avoided the heavy scrutiny on the simulated Windows 11 step and left more time for the game itself.' },
+    { title: 'Get the full picture sooner', text: 'Knowing the client’s full goals up front would have let me design a stronger experience instead of reacting to changes.' },
+    { title: 'Protect time for polish', text: 'One month from brief to show floor left little room to refine the visuals.' },
   ],
 });
 const CARD_ART = {
@@ -1441,6 +1500,9 @@ const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDo
   decisions: (c.decisions || []).map((d, i) => Object.assign({ n: i + 1 }, d)),
   hasReflection: !!c.reflection,
   reflection: c.reflection || [],
+  reflectCls: (c.reflection || []).length === 3 ? 'cs-cards cs-cards-3' : 'cs-cards',
+  hasOutcome: !!c.outcomes,
+  outcomes: c.outcomes || [],
   hasBrief: !!c.brief,
   brief: (c.brief || []).map((d) => ({ text: d.text, icon: d.icon || 'star', glyph: d.glyph || '', hasIcon: !d.glyph, hasGlyph: !!d.glyph, cls: 'cs-brief-item' + (d.big ? ' is-big' : '') })),
   hasRetro: !!c.retroShots,
