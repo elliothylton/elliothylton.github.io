@@ -111,6 +111,19 @@ button.row:hover .name{color:var(--accent)}
 /* visit log */
 .vl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .vl-info{font-size:13px;color:var(--dim)}
+/* who visited (networks joined to city, pages and time) */
+.who td{vertical-align:top}
+.who td.net{font-weight:600;color:var(--text)}
+.who td.net small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:2px}
+.who tr.wr{cursor:pointer}
+.who tr.wr:hover td{background:#f7f9fb}
+.who tr.wr.on td{background:var(--accent-soft)}
+.who tr.wr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.who .chips{gap:4px}
+.who .chip{font-weight:500}
+.vl-net{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 6px 3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.vl-net button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 4px}
+@media (max-width:700px){.who .hide-sm{display:none}}
 .visits{display:flex;flex-direction:column;gap:8px}
 .visit{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
 .visit .when{font-weight:600;color:var(--text);font-size:13px}
@@ -249,6 +262,13 @@ button.row:hover .name{color:var(--accent)}
       <div class="heat-note"><span>Hours are in your GoatCounter time zone (set in GoatCounter → Settings).</span><span class="scale" id="heat-scale"></span></div>
     </div>
 
+    <div class="section-title">Who visited</div>
+    <div class="card span12 keep">
+      <h2><span>Networks, where they are and what they looked at</span><small id="who-note"></small></h2>
+      <div id="who-body"><div class="notice">This joins each visitor's network (company, school or internet provider) to their city, the pages they opened and how long they spent on each. It's built from the visit log below, so press <b>Load visit log</b> to fill it in.</div></div>
+      <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="who-more">Show more</button></div>
+    </div>
+
     <div class="section-title">Visit log</div>
     <div class="card span12 keep">
       <div class="vl-bar">
@@ -260,6 +280,7 @@ button.row:hover .name{color:var(--accent)}
           <button type="button" data-f="contact">Reached out</button>
         </div>
         <div class="controls">
+          <span class="vl-net hidden" id="vl-net"><span id="vl-net-name"></span><button type="button" id="vl-net-clear" aria-label="Show all networks">×</button></span>
           <span class="vl-info" id="vl-info"></span>
           <button class="btn" type="button" id="vl-load">Load visit log</button>
           <button class="btn hidden" type="button" id="vl-csv">Download CSV</button>
@@ -662,7 +683,8 @@ button.row:hover .name{color:var(--accent)}
   }
 
   // ---- visit log (CSV export of individual pageviews)
-  let vlRows = null, vlFilter = 'all', vlShown = 25, vlCsv = '';
+  let vlRows = null, vlFilter = 'all', vlShown = 25, vlCsv = '', vlNet = '', whoShown = 15;
+  const UNKNOWN_NET = 'Unknown network';
   function parseCSV(text) {
     const rows = []; let row = [], f = '', q = false;
     for (let i = 0; i < text.length; i++) {
@@ -721,7 +743,8 @@ button.row:hover .name{color:var(--accent)}
       const firstWithRef = rs.find((r) => r.ref) || rs[0];
       const withLoc = rs.find((r) => r.loc) || rs[0];
       const withDev = rs.find((r) => r.system || r.browser) || rs[0];
-      out.push({ start: rs[0].date, end: rs[rs.length - 1].date, pages, events, ref: refLabel(firstWithRef), loc: withLoc.loc, city, net, times, system: withDev.system, browser: withDev.browser, device: deviceKind(withDev.size), isNew: rs.some((r) => r.first) });
+      const timed = Object.values(times).reduce((a, b) => a + b, 0);
+      out.push({ start: rs[0].date, end: rs[rs.length - 1].date, secs: timed || (rs[rs.length - 1].date - rs[0].date) / 1000, pages, events, ref: refLabel(firstWithRef), loc: withLoc.loc, city, net, times, system: withDev.system, browser: withDev.browser, device: deviceKind(withDev.size), isNew: rs.some((r) => r.first) });
     });
     return out.sort((a, b) => b.start - a.start);
   }
@@ -729,7 +752,9 @@ button.row:hover .name{color:var(--accent)}
     const body = $('vl-body'); if (!vlRows) return;
     const sessions = sessionsFrom(vlRows);
     const has = (x, list) => x.events.some((e) => list.includes(e));
-    const filtered = sessions.filter((x) => vlFilter === 'all' || (vlFilter === 'games' && has(x, ['games-download'])) || (vlFilter === 'unlock' && has(x, ['projects-unlocked'])) || (vlFilter === 'resume' && has(x, ['resume-download', 'resume-open'])) || (vlFilter === 'contact' && has(x, ['email-click', 'phone-click', 'linkedin-click'])));
+    renderWhoVisited(sessions);
+    $('vl-net').classList.toggle('hidden', !vlNet); $('vl-net-name').textContent = vlNet;
+    const filtered = sessions.filter((x) => !vlNet || (x.net || UNKNOWN_NET) === vlNet).filter((x) => vlFilter === 'all' || (vlFilter === 'games' && has(x, ['games-download'])) || (vlFilter === 'unlock' && has(x, ['projects-unlocked'])) || (vlFilter === 'resume' && has(x, ['resume-download', 'resume-open'])) || (vlFilter === 'contact' && has(x, ['email-click', 'phone-click', 'linkedin-click'])));
     body.textContent = '';
     if (!sessions.length) { body.appendChild(el('div', 'notice', 'No individual visits in this date range yet.')); $('vl-more').classList.add('hidden'); return; }
     if (!filtered.length) { body.appendChild(el('div', 'notice', 'No visits match this filter in the selected range.')); $('vl-more').classList.add('hidden'); return; }
@@ -737,8 +762,7 @@ button.row:hover .name{color:var(--accent)}
     filtered.slice(0, vlShown).forEach((x) => {
       const v = el('div', 'visit');
       const when = el('div', 'when', x.start.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }));
-      const mins = Math.round((x.end - x.start) / 60000);
-      when.appendChild(el('small', null, x.start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (mins >= 1 ? ' · ' + mins + ' min' : '')));
+      when.appendChild(el('small', null, x.start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (x.secs >= 1 ? ' · ' + dur(x.secs) : '')));
       const main = el('div');
       const meta = el('div', 'meta');
       const add = (k, val) => { if (!val) return; const s = el('span'); s.append(el('b', null, k + ' '), document.createTextNode(val)); meta.appendChild(s); };
@@ -758,6 +782,46 @@ button.row:hover .name{color:var(--accent)}
     body.appendChild(box);
     $('vl-info').textContent = fmt(filtered.length) + ' visit' + (filtered.length === 1 ? '' : 's');
     $('vl-more').classList.toggle('hidden', filtered.length <= vlShown);
+  }
+  // One row per network + city: visits, pages with time on each, total time, last visit. Click to filter the visit log.
+  function renderWhoVisited(sessions) {
+    const body = $('who-body'); body.textContent = '';
+    const by = new Map();
+    sessions.forEach((x) => {
+      const net = x.net || UNKNOWN_NET;
+      const where = x.city || (x.loc ? countryName(x.loc.split('-')[0]) : '');
+      const k = net + '\u0000' + where;
+      const g = by.get(k) || { net, where, visits: 0, secs: 0, last: x.start, pages: new Map(), events: new Set(), devices: new Set() };
+      g.visits++; g.secs += x.secs || 0; if (x.start > g.last) g.last = x.start;
+      x.pages.forEach((p) => { const q = g.pages.get(p) || { n: 0, sec: 0 }; q.n++; q.sec += x.times[p] || 0; g.pages.set(p, q); });
+      x.events.forEach((e) => g.events.add(e)); if (x.device) g.devices.add(x.device);
+      by.set(k, g);
+    });
+    const groups = [...by.values()].sort((a, b) => (a.net === UNKNOWN_NET) - (b.net === UNKNOWN_NET) || b.last - a.last);
+    const nets = new Set(groups.filter((g) => g.net !== UNKNOWN_NET).map((g) => g.net));
+    $('who-note').textContent = nets.size ? fmt(nets.size) + ' network' + (nets.size === 1 ? '' : 's') + ' · click one to see its visits' : '';
+    if (!groups.length) { body.appendChild(el('div', 'notice', 'No visits in this date range yet.')); $('who-more').classList.add('hidden'); return; }
+    const t = el('table', 'eng who'); const head = el('tr');
+    [['Network'], ['Visits', 'hide-sm'], ['Pages viewed and time on each'], ['Total time'], ['Last visit', 'hide-sm']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
+    t.appendChild(head);
+    groups.slice(0, whoShown).forEach((g) => {
+      const tr = el('tr', 'wr' + (vlNet === g.net ? ' on' : '')); tr.tabIndex = 0;
+      const n = el('td', 'net', g.net); n.appendChild(el('small', null, [g.where || 'Unknown location', [...g.devices].join(', '), g.visits > 1 ? g.visits + ' visits' : ''].filter(Boolean).join(' · '))); tr.appendChild(n);
+      tr.appendChild(el('td', 'n hide-sm', fmt(g.visits)));
+      const pc = el('td'); const chips = el('div', 'chips');
+      [...g.pages.entries()].sort((a, b) => b[1].sec - a[1].sec || b[1].n - a[1].n).forEach(([p, q]) => chips.appendChild(el('span', 'chip', p + (q.sec ? ' · ~' + dur(q.sec) : '') + (q.n > 1 ? ' ×' + q.n : ''))));
+      g.events.forEach((k) => { const ev = EV_BY[k]; chips.appendChild(el('span', 'chip ' + (ev ? ev.chip : ''), ev ? ev.short : k)); });
+      if (!chips.children.length) chips.appendChild(el('span', 'chip new', 'No pages recorded'));
+      pc.appendChild(chips); tr.appendChild(pc);
+      tr.appendChild(el('td', 'n', g.secs >= 1 ? '~' + dur(g.secs) : '–'));
+      tr.appendChild(el('td', 'n hide-sm', g.last.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' + g.last.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
+      const pick = () => { vlNet = vlNet === g.net ? '' : g.net; vlShown = 25; renderVisits(); if (vlNet) $('vl-body').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      tr.addEventListener('click', pick); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      t.appendChild(tr);
+    });
+    body.appendChild(t);
+    body.appendChild(el('div', 'heat-note', 'Network and city come from a lookup of the visitor\u2019s IP address (ipinfo.io), so a home internet provider shows the provider, not the person. Times are rounded to the nearest band.'));
+    $('who-more').classList.toggle('hidden', groups.length <= whoShown);
   }
   function exportCache() { try { return JSON.parse(localStorage.getItem(EXPORT_KEY) || 'null'); } catch (e) { return null; } }
   function useCsv(text, at) {
@@ -809,6 +873,8 @@ button.row:hover .name{color:var(--accent)}
   }
   $('vl-load').addEventListener('click', loadVisits);
   $('vl-more').addEventListener('click', () => { vlShown += 25; renderVisits(); });
+  $('who-more').addEventListener('click', () => { whoShown += 15; renderVisits(); });
+  $('vl-net-clear').addEventListener('click', () => { vlNet = ''; vlShown = 25; renderVisits(); });
   $('vl-csv').addEventListener('click', () => {
     if (!vlCsv) return;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([vlCsv], { type: 'text/csv' }));
