@@ -1497,6 +1497,9 @@ const gcEngage = (() => {
       const d = depth >= 90 ? 100 : depth >= 75 ? 75 : depth >= 50 ? 50 : depth >= 25 ? 25 : 0;
       gcEvent('time/' + view + '/' + b, 'Time on page');
       gcEvent('scroll/' + view + '/' + d, 'Scroll depth');
+      // Same visit, tagged with the visitor's network and city, so the stats page can join them without an export.
+      let who = ''; try { who = sessionStorage.getItem('gcWho') || ''; } catch (e) {}
+      if (who) gcEvent('who/' + who + '/' + view + '/' + b, 'Network page time');
     }
     ms = 0; depth = 0; since = visible() ? Date.now() : 0;
   };
@@ -1517,6 +1520,7 @@ function gcGeo() {
   const send = (city, region, country, org) => {
     if (city || country) gcEvent('geo/' + clean([city, region, country].filter(Boolean).join(', ')), 'Visitor city');
     if (org) gcEvent('net/' + clean(org), 'Visitor network');
+    try { sessionStorage.setItem('gcWho', (clean(org) || 'Unknown network').replace(/\|/g, ' ') + '|' + clean([city, region, country].filter(Boolean).join(', ')).replace(/\|/g, ' ')); } catch (e) {}
   };
   fetch('https://ipinfo.io/json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((d) => send(d.city, d.region, d.country, String(d.org || '').replace(/^AS\d+\s+/, '')))

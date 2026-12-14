@@ -111,6 +111,9 @@ button.row:hover .name{color:var(--accent)}
 /* visit log */
 .vl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .vl-info{font-size:13px;color:var(--dim)}
+.notice.drop{border:2px dashed var(--border-soft)}
+.notice.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.notice.drop .btn{margin-top:8px}
 /* who visited (networks joined to city, pages and time) */
 .who td{vertical-align:top}
 .who td.net{font-weight:600;color:var(--text)}
@@ -265,7 +268,7 @@ button.row:hover .name{color:var(--accent)}
     <div class="section-title">Who visited</div>
     <div class="card span12 keep">
       <h2><span>Networks, where they are and what they looked at</span><small id="who-note"></small></h2>
-      <div id="who-body"><div class="notice">This joins each visitor's network (company, school or internet provider) to their city, the pages they opened and how long they spent on each. It's built from the visit log below, so press <b>Load visit log</b> to fill it in.</div></div>
+      <div id="who-body"><div class="notice">This joins each visitor's network (company, school or internet provider) to their city, the pages they opened and how long they spent on each. It fills in by itself for visits from Dec 14, 2026. Load your visit log below to see earlier visits and click through to each one.</div></div>
       <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="who-more">Show more</button></div>
     </div>
 
@@ -283,10 +286,11 @@ button.row:hover .name{color:var(--accent)}
           <span class="vl-net hidden" id="vl-net"><span id="vl-net-name"></span><button type="button" id="vl-net-clear" aria-label="Show all networks">×</button></span>
           <span class="vl-info" id="vl-info"></span>
           <button class="btn" type="button" id="vl-load">Load visit log</button>
+          <input type="file" id="vl-file" accept=".csv,.gz,text/csv,application/gzip" hidden>
           <button class="btn hidden" type="button" id="vl-csv">Download CSV</button>
         </div>
       </div>
-      <div id="vl-body"><div class="notice">The visit log lists each visit with where the person came from, their location and device, the pages they opened and what they did. Press <b>Load visit log</b> to fetch it. GoatCounter allows a fresh copy once an hour.</div></div>
+      <div id="vl-body"><div class="notice">The visit log lists each visit with where the person came from, their location and device, the pages they opened and what they did. Press <b>Load visit log</b> and open the export file you download from GoatCounter.</div></div>
       <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="vl-more">Show more</button></div>
     </div>
   </div>
@@ -314,7 +318,7 @@ button.row:hover .name{color:var(--accent)}
   ];
   const EV_BY = Object.fromEntries(EVENTS.map((e) => [e.path, e]));
   // Engagement events sent by the site: time/<view>/<bucket>, scroll/<view>/<pct>, geo/<city>, net/<network>
-  const SPECIAL = /^\/?(time|scroll|geo|net)\//;
+  const SPECIAL = /^\/?(time|scroll|geo|net|who)\//;
   const TIME_BUCKETS = [
     { id: 'under-10s', label: 'Under 10s', sec: 5, color: '#e3e7ee' },
     { id: '10-30s', label: '10–30s', sec: 20, color: '#c9d6f2' },
@@ -584,7 +588,7 @@ button.row:hover .name{color:var(--accent)}
       const pages = all.filter((h) => !h.event);
       const special = all.filter((h) => h.event && SPECIAL.test(h.path));
       const evs = all.filter((h) => h.event && !SPECIAL.test(h.path));
-      renderEngagement(special); renderWho(special);
+      renderEngagement(special); renderWho(special); whoEvents = special; if (!vlRows) renderWhoVisited(null);
       const evCount = (p) => evs.filter((x) => x.path === p || x.path === '/' + p).reduce((a, x) => a + x.count, 0);
 
       const visitors = Math.max(0, (total.total || 0) - (total.total_events || 0));
@@ -683,7 +687,7 @@ button.row:hover .name{color:var(--accent)}
   }
 
   // ---- visit log (CSV export of individual pageviews)
-  let vlRows = null, vlFilter = 'all', vlShown = 25, vlCsv = '', vlNet = '', whoShown = 15;
+  let vlRows = null, vlFilter = 'all', vlShown = 25, vlCsv = '', vlNet = '', whoShown = 15, whoEvents = [];
   const UNKNOWN_NET = 'Unknown network';
   function parseCSV(text) {
     const rows = []; let row = [], f = '', q = false;
@@ -784,8 +788,23 @@ button.row:hover .name{color:var(--accent)}
     $('vl-more').classList.toggle('hidden', filtered.length <= vlShown);
   }
   // One row per network + city: visits, pages with time on each, total time, last visit. Click to filter the visit log.
-  function renderWhoVisited(sessions) {
-    const body = $('who-body'); body.textContent = '';
+  // From the site's who/<network>|<city>/<page>/<time band> events: works from the stats API, no export needed.
+  function whoFromEvents(evs) {
+    const by = new Map();
+    evs.forEach((h) => {
+      const x = splitSpecial(h.path); if (x.kind !== 'who') return;
+      const [net, where] = x.a.split('|'); const m = x.b.split('/'); const band = TB_BY[m[m.length - 1]]; const view = viewName(m.slice(0, -1).join('/'));
+      if (!band || !view) return;
+      const k = (net || UNKNOWN_NET) + '\u0000' + (where || '');
+      const g = by.get(k) || { net: net || UNKNOWN_NET, where: where || '', visits: 0, secs: 0, last: null, day: true, pages: new Map(), events: new Set(), devices: new Set() };
+      g.visits += h.count; g.secs += h.count * band.sec;
+      const q = g.pages.get(view) || { n: 0, sec: 0 }; q.n += h.count; q.sec += h.count * band.sec; g.pages.set(view, q);
+      (h.stats || []).forEach((d) => { if (d.daily && d.day) { const t = new Date(d.day + 'T12:00:00'); if (!g.last || t > g.last) g.last = t; } });
+      by.set(k, g);
+    });
+    return [...by.values()];
+  }
+  function whoFromSessions(sessions) {
     const by = new Map();
     sessions.forEach((x) => {
       const net = x.net || UNKNOWN_NET;
@@ -797,16 +816,22 @@ button.row:hover .name{color:var(--accent)}
       x.events.forEach((e) => g.events.add(e)); if (x.device) g.devices.add(x.device);
       by.set(k, g);
     });
-    const groups = [...by.values()].sort((a, b) => (a.net === UNKNOWN_NET) - (b.net === UNKNOWN_NET) || b.last - a.last);
+    return [...by.values()];
+  }
+  function renderWhoVisited(sessions) {
+    const body = $('who-body'); body.textContent = '';
+    const fromLog = !!sessions;
+    const all = fromLog ? whoFromSessions(sessions) : whoFromEvents(whoEvents);
+    const groups = all.sort((a, b) => (a.net === UNKNOWN_NET) - (b.net === UNKNOWN_NET) || (b.last || 0) - (a.last || 0));
     const nets = new Set(groups.filter((g) => g.net !== UNKNOWN_NET).map((g) => g.net));
-    $('who-note').textContent = nets.size ? fmt(nets.size) + ' network' + (nets.size === 1 ? '' : 's') + ' · click one to see its visits' : '';
-    if (!groups.length) { body.appendChild(el('div', 'notice', 'No visits in this date range yet.')); $('who-more').classList.add('hidden'); return; }
+    $('who-note').textContent = nets.size ? fmt(nets.size) + ' network' + (nets.size === 1 ? '' : 's') + (fromLog ? ' · from your visit log · click one to see its visits' : '') : '';
+    if (!groups.length) { body.appendChild(el('div', 'notice', fromLog ? 'No visits in this date range yet.' : 'No visits with network details in this date range yet. This table fills in by itself from Dec 14, 2026. For earlier visits, load your visit log below.')); $('who-more').classList.add('hidden'); return; }
     const t = el('table', 'eng who'); const head = el('tr');
-    [['Network'], ['Visits', 'hide-sm'], ['Pages viewed and time on each'], ['Total time'], ['Last visit', 'hide-sm']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
+    [['Network'], [fromLog ? 'Visits' : 'Page views', 'hide-sm'], ['Pages viewed and time on each'], ['Total time'], ['Last visit', 'hide-sm']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
     t.appendChild(head);
     groups.slice(0, whoShown).forEach((g) => {
-      const tr = el('tr', 'wr' + (vlNet === g.net ? ' on' : '')); tr.tabIndex = 0;
-      const n = el('td', 'net', g.net); n.appendChild(el('small', null, [g.where || 'Unknown location', [...g.devices].join(', '), g.visits > 1 ? g.visits + ' visits' : ''].filter(Boolean).join(' · '))); tr.appendChild(n);
+      const tr = el('tr', fromLog ? 'wr' + (vlNet === g.net ? ' on' : '') : null); if (fromLog) tr.tabIndex = 0;
+      const n = el('td', 'net', g.net); n.appendChild(el('small', null, [g.where || 'Unknown location', [...g.devices].join(', '), fromLog && g.visits > 1 ? g.visits + ' visits' : ''].filter(Boolean).join(' · '))); tr.appendChild(n);
       tr.appendChild(el('td', 'n hide-sm', fmt(g.visits)));
       const pc = el('td'); const chips = el('div', 'chips');
       [...g.pages.entries()].sort((a, b) => b[1].sec - a[1].sec || b[1].n - a[1].n).forEach(([p, q]) => chips.appendChild(el('span', 'chip', p + (q.sec ? ' · ~' + dur(q.sec) : '') + (q.n > 1 ? ' ×' + q.n : ''))));
@@ -814,7 +839,8 @@ button.row:hover .name{color:var(--accent)}
       if (!chips.children.length) chips.appendChild(el('span', 'chip new', 'No pages recorded'));
       pc.appendChild(chips); tr.appendChild(pc);
       tr.appendChild(el('td', 'n', g.secs >= 1 ? '~' + dur(g.secs) : '–'));
-      tr.appendChild(el('td', 'n hide-sm', g.last.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' + g.last.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })));
+      tr.appendChild(el('td', 'n hide-sm', !g.last ? '–' : g.last.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + (g.day ? '' : ', ' + g.last.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }))));
+      if (!fromLog) { t.appendChild(tr); return; }
       const pick = () => { vlNet = vlNet === g.net ? '' : g.net; vlShown = 25; renderVisits(); if (vlNet) $('vl-body').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       tr.addEventListener('click', pick); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
       t.appendChild(tr);
@@ -827,8 +853,8 @@ button.row:hover .name{color:var(--accent)}
   function useCsv(text, at) {
     vlCsv = text; vlRows = toRecords(text); vlShown = 25;
     $('vl-csv').classList.remove('hidden');
-    $('vl-load').textContent = 'Refresh visit log';
-    $('vl-load').title = 'Fetched ' + new Date(at).toLocaleString();
+    $('vl-load').textContent = 'Load a newer visit log';
+    $('vl-load').title = 'Loaded ' + new Date(at).toLocaleString();
     renderVisits();
   }
   function setupNotice(title, steps) {
@@ -836,41 +862,44 @@ button.row:hover .name{color:var(--accent)}
     const ol = el('ol'); steps.forEach((s) => { const li = el('li'); li.innerHTML = s; ol.appendChild(li); }); n.appendChild(ol);
     const body = $('vl-body'); body.textContent = ''; body.appendChild(n);
   }
-  async function loadVisits() {
-    const btn = $('vl-load'); const info = $('vl-info');
-    const cached = exportCache();
-    if (cached && Date.now() - cached.at < 60 * 60 * 1000 && vlRows) { info.textContent = 'GoatCounter allows a new visit log once an hour. Showing the copy from ' + new Date(cached.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.'; return; }
-    btn.disabled = true; info.textContent = 'Asking GoatCounter for your visit log…';
+  // GoatCounter only allows one export an hour, and a browser's CORS check uses that up before the real request,
+  // so the export can't be started from this page. Elliot downloads it from GoatCounter and opens it here instead.
+  async function readExportFile(file) {
+    const info = $('vl-info');
+    info.textContent = 'Reading ' + file.name + '…';
     try {
-      let job;
-      try { job = await api('/export', null, { method: 'POST', body: JSON.stringify({ format: 'csv' }) }); }
-      catch (err) {
-        if (err.forbidden) { setupNotice('Your API key can’t export visits yet.', ['Open <a href="https://elliothylton.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a> and edit your key (or make a new one).', 'Tick <b>Export</b> as well as <b>Read statistics</b>, then save.', 'If you made a new key, press Sign out here and paste it in.']); info.textContent = ''; return; }
-        if (err.status === 400 || err.status === 429) { if (cached) { useCsv(cached.csv, cached.at); info.textContent = 'GoatCounter allows a new export once an hour. Showing the copy from ' + new Date(cached.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.'; return; } info.textContent = 'GoatCounter says: ' + err.message + '. It allows one visit log an hour; try again later.'; return; }
-        throw err;
-      }
-      let st = job;
-      for (let i = 0; i < 40 && !(st.finished_at); i++) { await sleep(2500); info.textContent = 'Preparing your visit log…'; st = await api('/export/' + job.id); }
-      if (st.error) throw new Error(st.error);
-      if (!st.finished_at) throw new Error('GoatCounter is still preparing it. Try again in a minute');
-      const r = await api('/export/' + job.id + '/download', null, { raw: true });
-      if (!r.ok) throw new Error('download answered ' + r.status);
-      const buf = new Uint8Array(await r.arrayBuffer());
+      const buf = new Uint8Array(await file.arrayBuffer());
       let text;
-      if (buf[0] === 0x1f && buf[1] === 0x8b && 'DecompressionStream' in window) { text = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }
-      else text = new TextDecoder().decode(buf);
+      if (buf[0] === 0x1f && buf[1] === 0x8b) {
+        if (!('DecompressionStream' in window)) throw new Error('this browser can’t unzip .gz files. Unzip it first (double-click it), then pick the .csv');
+        text = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      } else text = new TextDecoder().decode(buf);
+      if (!/^\s*\d?,?\s*"?\d?Path/i.test(text.slice(0, 200))) throw new Error('that doesn’t look like a GoatCounter CSV export');
+      const recs = toRecords(text);
+      if (!recs.length) { setupNotice('That export has no individual visits in it.', ['Open <a href="https://elliothylton.goatcounter.com/settings/main" target="_blank" rel="noopener">GoatCounter → Settings</a>.', 'Under <b>Data collection</b>, turn on <b>Individual pageviews</b> and save.', 'Visits from then on will be in your next export. Earlier ones can’t be recovered.']); info.textContent = ''; return; }
       const at = Date.now();
-      try { localStorage.setItem(EXPORT_KEY, JSON.stringify({ at, csv: text })); } catch (e) { /* too big to cache; fine */ }
-      if (!st.num_rows && toRecords(text).length === 0) {
-        vlRows = []; setupNotice('GoatCounter isn’t keeping individual visits yet.', ['Open <a href="https://elliothylton.goatcounter.com/settings/main" target="_blank" rel="noopener">GoatCounter → Settings</a>.', 'Under <b>Data collection</b>, turn on <b>Individual pageviews</b> and save.', 'Visits from then on will show up here. Earlier ones can’t be recovered.']);
-        info.textContent = ''; return;
-      }
+      try { localStorage.setItem(EXPORT_KEY, JSON.stringify({ at, csv: text })); } catch (e) { /* too big to keep; fine */ }
       useCsv(text, at);
-    } catch (err) {
-      if (err.auth) { setKey(''); showGate('That key didn’t work. Paste it again.'); return; }
-      info.textContent = 'Couldn’t load the visit log: ' + (err.message || err) + '.';
-    } finally { btn.disabled = false; }
+      const last = recs.reduce((m, r) => (r.date > m ? r.date : m), recs[0].date);
+      info.textContent = 'Loaded ' + fmt(recs.length) + ' pageviews, up to ' + last.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + '.';
+    } catch (err) { info.textContent = 'Couldn’t read that file: ' + (err.message || err) + '.'; }
   }
+  function loadVisits() {
+    const n = el('div', 'notice drop'); n.id = 'vl-drop';
+    n.appendChild(el('b', null, 'Load your visit log from GoatCounter'));
+    const ol = el('ol');
+    ['Open <a href="https://elliothylton.goatcounter.com/settings/export" target="_blank" rel="noopener">GoatCounter → Settings → Export</a> and press <b>Start export</b> under <b>Export to CSV</b>.', 'GoatCounter emails you a download link, usually within a minute. Download the file. It ends in <b>.csv.gz</b>.', 'Drop the file on this box, or press <b>Choose file</b>. It stays on this computer and is remembered here until you load a newer one.']
+      .forEach((h) => { const li = el('li'); li.innerHTML = h; ol.appendChild(li); });
+    n.appendChild(ol);
+    const pick = el('button', 'btn', 'Choose file'); pick.type = 'button'; pick.addEventListener('click', () => $('vl-file').click());
+    n.appendChild(pick);
+    n.addEventListener('dragover', (e) => { e.preventDefault(); n.classList.add('over'); });
+    n.addEventListener('dragleave', () => n.classList.remove('over'));
+    n.addEventListener('drop', (e) => { e.preventDefault(); n.classList.remove('over'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readExportFile(f); });
+    const body = $('vl-body'); body.textContent = ''; body.appendChild(n);
+    $('vl-info').textContent = '';
+  }
+  $('vl-file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readExportFile(f); e.target.value = ''; });
   $('vl-load').addEventListener('click', loadVisits);
   $('vl-more').addEventListener('click', () => { vlShown += 25; renderVisits(); });
   $('who-more').addEventListener('click', () => { whoShown += 15; renderVisits(); });
