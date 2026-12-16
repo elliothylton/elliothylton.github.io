@@ -349,6 +349,28 @@ a:hover{color:var(--accent-hover)}
 .cs-bar-val strong{color:var(--text-heading);font-weight:700}
 .cs-bar-track{height:10px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--border-subtle);overflow:hidden}
 .cs-bar-fill{height:100%;border-radius:999px;min-width:4px}
+.rs-who{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.rs-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--border-subtle);font-size:13px;font-weight:600;color:var(--text-heading)}
+.rs-chip .eds-icon{color:var(--mantine-color-blue-6)}
+.rs-level{font-size:13px;color:var(--text-dimmed);white-space:nowrap}
+.rs-fill{height:100%;border-radius:999px;background:linear-gradient(-60deg,var(--mantine-color-cyan-5),var(--mantine-color-blue-6),var(--mantine-color-violet-6))}
+.rs-by{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--text-dimmed)}
+.rs-by b{font-weight:600;color:var(--text-dimmed)}
+.rs-tag{padding:1px 8px;border-radius:999px;border:1px solid var(--border-default);color:var(--text-body);background:var(--surface-card)}
+.cs-bar-row{border-radius:8px;transition:background 120ms ease;padding:6px 8px;margin:-6px -8px}
+.cs-bar-row[title]:hover{background:var(--surface-subtle)}
+.ff-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ff-row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:14px}
+.ff-need{padding:14px 16px;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--border-subtle);min-width:0}
+.ff-need-k{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-dimmed);margin-bottom:4px}
+.ff-need-t{display:block;font-size:14px;line-height:1.45;color:var(--text-body);margin-bottom:10px;text-wrap:pretty}
+.ff-need .cs-bar-track{height:8px}
+.ff-need-l{display:block;font-size:12px;color:var(--text-dimmed);margin-top:6px}
+.ff-arrow{display:flex;justify-content:center;color:var(--mantine-color-blue-6)}
+.ff-feat{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:10px;background:var(--surface-card);border:1px solid var(--border-default);min-width:0;height:100%;box-sizing:border-box}
+.ff-feat-h{display:block;font-family:var(--mantine-font-family-display);font-size:16px;font-weight:700;color:var(--text-heading);margin-bottom:3px}
+.ff-feat-p{display:block;font-size:14px;line-height:1.45;color:var(--text-body);text-wrap:pretty}
+@media (max-width:700px){.ff-row{grid-template-columns:1fr;gap:8px}.ff-arrow{transform:rotate(90deg)}}
 .cs-bars-foot{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:13px;color:var(--text-dimmed)}
 .cs-fig{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
 .car-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -827,6 +849,30 @@ a:hover{color:var(--accent-hover)}
 </div>
 </section>
 </sc-if>
+<sc-if value="{{ cs.hasResearch }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section">
+<div class="cs-sec-head"><span class="cs-kicker">Research</span><h3 class="cs-h">{{ cs.researchTitle }}</h3></div>
+<p class="cs-body">{{ cs.researchIntro }}</p>
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,420px">
+<div class="cs-bars-head"><h4 class="cs-card-h">{{ cs.researchChartTitle }}</h4><span class="cs-bars-note">{{ cs.researchChartNote }}</span></div>
+<div class="rs-who" aria-label="Who we interviewed">
+<sc-for list="{{ cs.researchWho }}" as="w" hint-placeholder-count="5">
+<span class="rs-chip"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="user" size="{{ 14 }}" hint-size="14px,14px"></x-import>{{ w }}</span>
+</sc-for>
+</div>
+<div class="cs-bars">
+<sc-for list="{{ cs.researchThemes }}" as="r" hint-placeholder-count="6">
+<div class="cs-bar-row" title="{{ r.tip }}">
+<div class="cs-bar-top"><span class="cs-bar-label">{{ r.label }}</span><span class="rs-level">{{ r.level }}</span></div>
+<div class="cs-bar-track"><div class="rs-fill" style="{{ r.fill }}"></div></div>
+<div class="rs-by"><b>Raised by</b><sc-for list="{{ r.by }}" as="b" hint-placeholder-count="3"><span class="rs-tag">{{ b }}</span></sc-for></div>
+</div>
+</sc-for>
+</div>
+<p class="cs-bars-foot">{{ cs.researchFoot }}</p>
+</x-import>
+</section>
+</sc-if>
 <sc-if value="{{ cs.hasDecisions }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">Key decisions</span><h3 class="cs-h">{{ cs.decisionsTitle }}</h3></div>
@@ -848,6 +894,21 @@ a:hover{color:var(--accent-hover)}
 <div class="cs-card"><h4 class="cs-card-h">{{ d.title }}</h4><p class="cs-card-p">{{ d.text }}</p></div>
 </sc-for>
 </div>
+<sc-if value="{{ cs.hasFindings }}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,420px">
+<div class="cs-bars-head"><h4 class="cs-card-h">{{ cs.findingsTitle }}</h4><span class="cs-bars-note">{{ cs.findingsNote }}</span></div>
+<div class="ff-list">
+<sc-for list="{{ cs.findings }}" as="f" hint-placeholder-count="4">
+<div class="ff-row">
+<div class="ff-need" title="{{ f.tip }}"><span class="ff-need-k">What we heard</span><span class="ff-need-t">{{ f.need }}</span><div class="cs-bar-track"><div class="rs-fill" style="{{ f.fill }}"></div></div><span class="ff-need-l">{{ f.level }}</span></div>
+<div class="ff-arrow"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="arrow-right" size="{{ 22 }}" hint-size="22px,22px"></x-import></div>
+<div class="ff-feat"><span class="cs-fact-icon"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="{{ f.icon }}" size="{{ 20 }}" hint-size="20px,20px"></x-import></span><span><span class="ff-feat-h">{{ f.feature }}</span><span class="ff-feat-p">{{ f.text }}</span></span></div>
+</div>
+</sc-for>
+</div>
+<p class="cs-bars-foot">{{ cs.findingsFoot }}</p>
+</x-import>
+</sc-if>
 </section>
 </sc-if>
 <sc-if value="{{ cs.hasStats }}" hint-placeholder-val="{{ false }}">
@@ -1296,6 +1357,29 @@ Object.assign(CASES[1], {
     { title: 'A system where there wasn’t one', text: 'The program now has one place for requests, scheduling, results, documents and demo tenants.' },
     { title: 'Positive from the first demo', text: 'Trainers responded very positively in early demos, and that held through the initial launch.' },
   ],
+  researchTitle: 'Talking to the people who’d use it',
+  researchIntro: 'Before designing screens, we interviewed the people the portal was for: MCTs, trainers and trainees in the program, the admins who would run it day to day, and the Microsoft Learn stakeholders who own it. We asked how training worked today, where things fell through the cracks, and what they’d need from one system. I grouped what we heard into themes, and those themes set the priorities for the build.',
+  researchChartTitle: 'What came up most in interviews',
+  researchChartNote: 'Themes, by how often they came up',
+  researchWho: ['MCTs', 'Trainers', 'Trainees', 'Admins', 'Microsoft Learn stakeholders'],
+  researchThemes: [
+    { label: 'Keeping track of feedback on sessions and requests', level: 'Nearly every interview', w: 92, by: ['MCTs', 'Trainers', 'Admins'], tip: 'Notes and feedback lived in email threads and were easy to lose.' },
+    { label: 'Writing the same emails over and over', level: 'Most interviews', w: 78, by: ['Admins', 'MCTs', 'Microsoft Learn'], tip: 'Scheduling, approval and reminder emails were written by hand each time.' },
+    { label: 'Finding the right session or person quickly', level: 'Most interviews', w: 70, by: ['Admins', 'Trainers', 'Microsoft Learn'], tip: 'Long lists of sessions and users were hard to narrow down.' },
+    { label: 'Seeing the key details at a glance', level: 'Often', w: 58, by: ['Admins', 'Trainers'], tip: 'Each role cared about different details, like status, region or score.' },
+    { label: 'Knowing where an approval stands', level: 'Sometimes', w: 40, by: ['Trainees', 'Trainers'], tip: 'Requests went quiet with no clear status.' },
+    { label: 'One place for documents and results', level: 'Sometimes', w: 34, by: ['Trainees', 'MCTs'], tip: 'Results and documents were spread across tools.' },
+  ],
+  researchFoot: 'Illustrative. Bar length shows how often a theme came up relative to the others, not exact counts.',
+  findingsTitle: 'From what we heard to what we built',
+  findingsNote: 'Interview themes that became features',
+  findings: [
+    { need: 'Feedback on sessions and requests got lost in email threads.', level: 'Nearly every interview', w: 92, icon: 'message', feature: 'Comments', text: 'Comment threads on sessions, requests and trainee records, so the conversation stays with the work.', tip: 'Raised by MCTs, trainers and admins' },
+    { need: 'Admins and MCTs wrote the same scheduling and approval emails by hand.', level: 'Most interviews', w: 78, icon: 'mail', feature: 'Email communication templates', text: 'Reusable templates admins can edit once and send from the portal.', tip: 'Raised by admins, MCTs and Microsoft Learn' },
+    { need: 'Long lists made it slow to find the right session, trainer or trainee.', level: 'Most interviews', w: 70, icon: 'filter', feature: 'Additional filtering options', text: 'Filters on the schedule and user management by status, role, region and date.', tip: 'Raised by admins, trainers and Microsoft Learn' },
+    { need: 'Each role needed different details at a glance.', level: 'Often', w: 58, icon: 'table', feature: 'Role-specific table columns', text: 'Table columns chosen for each role, like status, region and score, so the key details show without opening a record.', tip: 'Raised by admins and trainers' },
+  ],
+  findingsFoot: 'Illustrative. Bars show how often each need came up relative to the others.',
   reflection: [
     { title: 'Lock the full scope early', text: 'I’d push the client for the full feature scope up front, so complex workflows like approvals are planned from the start.' },
     { title: 'Plan for Fluent’s gaps', text: 'I’d scope the custom pieces Fluent needs for dashboards at the start, instead of solving them screen by screen.' },
@@ -1515,6 +1599,11 @@ const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDo
   reflection: c.reflection || [],
   reflectCls: (c.reflection || []).length === 3 ? 'cs-cards cs-cards-3' : 'cs-cards',
   hasOutcome: !!c.outcomes,
+  hasResearch: !!c.researchThemes,
+  researchWho: c.researchWho || [],
+  researchThemes: (c.researchThemes || []).map((r) => Object.assign({ fill: 'width:' + r.w + '%' }, r)),
+  hasFindings: !!c.findings,
+  findings: (c.findings || []).map((r) => Object.assign({ fill: 'width:' + r.w + '%' }, r)),
   outcomes: c.outcomes || [],
   hasBrief: !!c.brief,
   brief: (c.brief || []).map((d) => ({ text: d.text, icon: d.icon || 'star', glyph: d.glyph || '', hasIcon: !d.glyph, hasGlyph: !!d.glyph, cls: 'cs-brief-item' + (d.big ? ' is-big' : '') })),
