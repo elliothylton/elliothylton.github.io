@@ -212,7 +212,8 @@ button.row:hover .name{color:var(--accent)}
 .modal .stage .rr-player{float:none;box-shadow:none}
 .modal .msg{color:var(--dim);font-size:14px;padding:60px 20px;text-align:center;max-width:520px}
 .modal .side{display:flex;gap:8px;align-items:center}
-@media (max-width:760px){.ses{grid-template-columns:1fr}.ppl .hide-sm{display:none}}
+#people{overflow-x:auto}
+@media (max-width:760px){.ses{grid-template-columns:1fr}.ppl .hide-sm{display:none}.ppl{min-width:520px}.modal{padding:8px}.modal .bar{flex-wrap:wrap}.modal .bar .ttl{flex:1 1 100%}.modal .stage{padding:6px}.rr-timeline{width:100%!important}.rr-timeline__time{padding:0 8px!important}}
 </style>
 </head>
 <body>
@@ -263,7 +264,7 @@ button.row:hover .name{color:var(--accent)}
     <div class="controls">
       <nav class="nav" aria-label="Dashboard pages"><a href="./">Overview</a><a href="people.html" aria-current="page">People and replays</a></nav>
       <div class="seg" role="group" aria-label="Date range">
-        <button type="button" data-days="1">Today</button>
+        <button type="button" data-days="1">24 hours</button>
         <button type="button" data-days="7" aria-pressed="true">7 days</button>
         <button type="button" data-days="30">30 days</button>
         <button type="button" data-days="90">90 days</button>
@@ -365,13 +366,13 @@ button.row:hover .name{color:var(--accent)}
     const since = 'timestamp >= now() - INTERVAL ' + days + ' DAY';
     const [who, sess, pages, ever, recList] = await Promise.all([
       hogql(`SELECT toString(person_id) AS pid,
-          argMax(properties.$geoip_city_name, timestamp) AS city,
-          argMax(properties.$geoip_subdivision_1_name, timestamp) AS region,
-          argMax(properties.$geoip_country_code, timestamp) AS country,
-          argMax(properties.network, timestamp) AS network,
-          argMax(properties.$device_type, timestamp) AS device,
-          argMax(properties.$browser, timestamp) AS browser,
-          argMax(properties.$os, timestamp) AS os,
+          coalesce(nullIf(argMaxIf(properties.$geoip_city_name, timestamp, notEmpty(toString(properties.$geoip_city_name))), ''), argMaxIf(properties.visitor_city, timestamp, notEmpty(toString(properties.visitor_city)))) AS city,
+          argMaxIf(properties.$geoip_subdivision_1_name, timestamp, notEmpty(toString(properties.$geoip_subdivision_1_name))) AS region,
+          argMaxIf(properties.$geoip_country_code, timestamp, notEmpty(toString(properties.$geoip_country_code))) AS country,
+          argMaxIf(properties.network, timestamp, notEmpty(toString(properties.network))) AS network,
+          argMaxIf(properties.$device_type, timestamp, notEmpty(toString(properties.$device_type))) AS device,
+          argMaxIf(properties.$browser, timestamp, notEmpty(toString(properties.$browser))) AS browser,
+          argMaxIf(properties.$os, timestamp, notEmpty(toString(properties.$os))) AS os,
           argMin(properties.$referring_domain, timestamp) AS ref,
           max(timestamp) AS last_seen
         FROM events WHERE ${since} GROUP BY pid ORDER BY last_seen DESC LIMIT 2000`),
@@ -415,7 +416,7 @@ button.row:hover .name{color:var(--accent)}
     const box = $('people'); box.textContent = '';
     if (!people.length) { box.appendChild(el('div', 'notice', 'No visitors in this range yet. PostHog started recording on Dec 16, 2026, so try a longer range or check back after someone visits.')); $('more').classList.add('hidden'); return; }
     const t = el('table', 'ppl'); const head = el('tr');
-    [['Who'], ['Device', 'hide-sm'], ['Came from', 'hide-sm'], ['Pages they viewed'], ['Visits'], ['Time'], ['Last seen']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
+    [['Who'], ['Device', 'hide-sm'], ['Came from', 'hide-sm'], ['Pages they viewed'], ['Visits'], ['Time', 'hide-sm'], ['Last seen']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
     t.appendChild(head);
     people.slice(0, shown).forEach((p) => {
       const tr = el('tr', 'pr' + (openPid === p.pid ? ' on' : '')); tr.tabIndex = 0; tr.setAttribute('aria-expanded', openPid === p.pid ? 'true' : 'false');
@@ -430,7 +431,7 @@ button.row:hover .name{color:var(--accent)}
       const vc = el('td', 'n'); vc.appendChild(document.createTextNode(fmt(p.sessions.length)));
       if (p.returning) { vc.appendChild(document.createTextNode(' ')); vc.appendChild(el('span', 'chip ret', p.allVisits > p.sessions.length ? 'back, ' + p.allVisits + ' in all' : 'came back')); }
       tr.appendChild(vc);
-      tr.appendChild(el('td', 'n', dur(p.time)));
+      tr.appendChild(el('td', 'n hide-sm', dur(p.time)));
       const lw = el('td', 'when'); lw.appendChild(document.createTextNode(ago(p.last))); lw.appendChild(el('small', null, p.last ? dayFmt.format(p.last) + ', ' + timeFmt.format(p.last) : '')); tr.appendChild(lw);
       const toggle = () => { openPid = openPid === p.pid ? null : p.pid; renderPeople(); };
       tr.addEventListener('click', toggle);
@@ -607,7 +608,7 @@ button.row:hover .name{color:var(--accent)}
     if (events.length < 2) { stage.appendChild(el('div', 'msg', 'There’s no replay for this visit yet. Replays show up a few minutes after a visit ends, and very short visits may not be kept. Use Open in PostHog to check there.')); return; }
     const Ctor = window.rrwebPlayer && (window.rrwebPlayer.default || window.rrwebPlayer.Player || window.rrwebPlayer);
     if (typeof Ctor !== 'function') { stage.appendChild(el('div', 'msg', 'The replay player didn’t load. Use Open in PostHog to watch it there.')); return; }
-    const w = Math.max(300, stage.clientWidth - 28), h = Math.max(200, stage.clientHeight - 28 - 80);
+    const pad = window.innerWidth < 760 ? 12 : 28; const w = Math.max(260, stage.clientWidth - pad), h = Math.max(200, stage.clientHeight - pad - 80);
     try {
       player = new Ctor({ target: stage, props: { events, width: w, height: h, autoPlay: true, skipInactive: true, showController: true, mouseTail: false, speedOption: [1, 2, 4, 8] } });
     } catch (e) { stage.textContent = ''; stage.appendChild(el('div', 'msg', 'The replay couldn’t play here (' + e.message + '). Use Open in PostHog to watch it there.')); }
@@ -628,7 +629,7 @@ button.row:hover .name{color:var(--accent)}
     const my = ++gen;
     $('err').style.display = 'none';
     $('grid').classList.add('loading');
-    $('range-label').textContent = days === 1 ? 'Today' : 'Last ' + days + ' days';
+    $('range-label').textContent = days === 1 ? 'Last 24 hours' : 'Last ' + days + ' days';
     $('ph-link').href = HOST + '/project/' + encodeURIComponent(getPid()) + '/persons';
     try {
       const data = await loadAll();
@@ -638,7 +639,7 @@ button.row:hover .name{color:var(--accent)}
       $('updated').textContent = 'Updated ' + timeFmt.format(new Date()) + '.';
     } catch (e) {
       if (my !== gen) return;
-      if (e.auth) { setCreds('', ''); showGate(e.message); return; }
+      if (e.auth) { try { localStorage.removeItem(KEY); } catch (x) {} showGate(e.message); return; }
       $('err').textContent = e.message; $('err').style.display = 'block';
     } finally { if (my === gen) $('grid').classList.remove('loading'); }
   }
