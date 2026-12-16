@@ -157,6 +157,10 @@ button.row:hover .name{color:var(--accent)}
 .gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .gate .fine{font-size:12px;color:var(--faint);margin-top:12px}
 .hidden{display:none!important}
+.nav{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
+.nav a{font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;text-decoration:none}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.nav a:hover{color:var(--accent)}
 .loading .card:not(.keep){opacity:.55;transition:opacity .2s}
 @media (max-width:980px){.kpi{grid-column:span 6}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}}
 @media (max-width:640px){.visit{grid-template-columns:1fr;gap:6px}.heat{grid-template-columns:28px repeat(24,minmax(0,1fr));gap:2px}.heat .hh{font-size:9px}}
@@ -207,6 +211,7 @@ button.row:hover .name{color:var(--accent)}
       <div class="sub" id="range-label">&nbsp;</div>
     </div>
     <div class="controls">
+      <nav class="nav" aria-label="Dashboard pages"><a href="./" aria-current="page">Overview</a><a href="people.html">People and replays</a></nav>
       <div class="seg" role="group" aria-label="Date range">
         <button type="button" data-days="1" aria-pressed="true">Today</button>
         <button type="button" data-days="7">7 days</button>

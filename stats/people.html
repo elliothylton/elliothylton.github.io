@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>People and replays · Elliot Hylton</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="vendor/rrweb-player.css">
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--border:#e3e6ea;--border-soft:#eef0f3;
+  --text:#14171c;--body:#3b414a;--dim:#6b7280;--faint:#9aa1ab;
+  --g1:#7048e8;--g2:#2f7fe6;--g3:#15aabf;
+  --grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));
+  --accent:#2f7fe6;--accent-soft:#eaf2fd;--green:#2b8a3e;--green-soft:#ebfbee;--red:#c92a2a;--red-soft:#fff5f5;--amber:#e67700;--amber-soft:#fff4e6;--violet-soft:#f3f0ff;
+  --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
+.topbar{height:4px;background:var(--grad)}
+header.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:36px;height:36px}
+h1{font-family:Outfit,Inter,sans-serif;font-size:28px;line-height:1.15;margin:0;color:var(--text);letter-spacing:-.3px}
+h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13px;margin-top:2px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;font-size:13px;font-weight:600;color:var(--body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.primary{background:var(--grad);border:0;color:#fff;height:40px;padding:0 18px;font-size:14px}
+.btn.primary:hover{filter:brightness(1.05);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.card h2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint)}
+.section-title{grid-column:span 12;font-family:Outfit,Inter,sans-serif;font-size:18px;font-weight:700;color:var(--text);margin:14px 0 -4px}
+.kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px}
+.kpi .label{font-size:12px;font-weight:600;color:var(--dim)}
+.kpi .value{font-family:Outfit,Inter,sans-serif;font-size:34px;font-weight:700;color:var(--text);line-height:1.1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .note{font-size:12px;color:var(--faint)}
+.kpi.hero .value .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.delta{font-family:Inter,sans-serif;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;line-height:1.4}
+.delta.up{color:var(--green);background:var(--green-soft)}.delta.down{color:var(--red);background:var(--red-soft)}.delta.flat{color:var(--dim);background:var(--bg)}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+.chart{position:relative;height:240px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .axis text{font-size:11px;fill:var(--faint)}
+.chart .grid-line{stroke:var(--border-soft)}
+.chart .bar{fill:url(#barGrad)}
+.chart .bar.on{fill:var(--g1)}
+.chart .prev{fill:none;stroke:#c3c9d2;stroke-width:1.5;stroke-dasharray:4 3}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;opacity:0;transition:opacity .1s;z-index:5}
+.tip b{font-weight:700}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);font-weight:500;text-transform:none;letter-spacing:0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--grad)}
+.legend i.prev{background:none;border-top:2px dashed #c3c9d2;height:0;border-radius:0;vertical-align:3px}
+/* lists */
+.list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.list .list{margin:6px 0 4px 14px;gap:4px}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:6px;overflow:hidden;width:100%;border:0;background:none;text-align:left;color:inherit}
+button.row{cursor:pointer}
+button.row:hover .name{color:var(--accent)}
+.row .fill{position:absolute;inset:0 auto 0 0;background:var(--accent-soft);border-radius:6px;z-index:0}
+.list .list .row .fill{background:#f1f3f5}
+.row .name,.row .num,.row .spark{position:relative;z-index:1}
+.row .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:500;display:flex;align-items:center;gap:6px}
+.row .name .chev{flex:none;width:12px;height:12px;color:var(--faint);transition:transform .15s}
+.row[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.row .name small{color:var(--faint);font-weight:400}
+.row .right{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.row .num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--body);min-width:28px;text-align:right}
+.row .pct{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.spark{width:72px;height:22px;display:block}
+.spark path{fill:none;stroke:var(--g2);stroke-width:1.5}
+.empty{color:var(--faint);font-size:13px;padding:8px 2px;list-style:none}
+.loadingrow{color:var(--faint);font-size:12px;padding:4px 10px;list-style:none}
+/* events */
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ev .tile{border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.ev .tile .t{font-size:12px;color:var(--dim);font-weight:600}
+.ev .tile .v{font-family:Outfit,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--text);margin-top:2px}
+/* engagement */
+.eng{width:100%;border-collapse:collapse;font-size:13px}
+.eng th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:0 8px 8px;text-transform:uppercase;letter-spacing:.04em}
+.eng td{padding:9px 8px;border-top:1px solid var(--border-soft);vertical-align:middle}
+.eng td.n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);white-space:nowrap}
+.eng td.pg{color:var(--body);font-weight:500}
+.dist{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eef0f3;min-width:120px}
+.dist i{display:block;height:100%}
+.dist-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--faint);margin-top:12px}
+.dist-key span{display:inline-flex;align-items:center;gap:5px}
+.dist-key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+@media (max-width:700px){.eng .hide-sm{display:none}}
+/* heatmap */
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:3px;align-items:center}
+.heat .hl{font-size:11px;color:var(--faint);text-align:right;padding-right:6px}
+.heat .hh{font-size:10px;color:var(--faint);text-align:left;white-space:nowrap;overflow:visible;min-width:0}
+.heat .c{aspect-ratio:1/1;border-radius:3px;background:#eef0f3;min-height:8px}
+.heat-note{font-size:12px;color:var(--faint);margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scale{display:inline-flex;align-items:center;gap:3px}
+.scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* visit log */
+.vl-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vl-info{font-size:13px;color:var(--dim)}
+.notice.drop{border:2px dashed var(--border-soft)}
+.notice.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.notice.drop .btn{margin-top:8px}
+/* who visited (networks joined to city, pages and time) */
+.who td{vertical-align:top}
+.who td.net{font-weight:600;color:var(--text)}
+.who td.net small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:2px}
+.who tr.wr{cursor:pointer}
+.who tr.wr:hover td{background:#f7f9fb}
+.who tr.wr.on td{background:var(--accent-soft)}
+.who tr.wr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.who .chips{gap:4px}
+.who .chip{font-weight:500}
+.vl-net{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 6px 3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.vl-net button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 4px}
+@media (max-width:700px){.who .hide-sm{display:none}}
+.visits{display:flex;flex-direction:column;gap:8px}
+.visit{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.visit .when{font-weight:600;color:var(--text);font-size:13px}
+.visit .when small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.visit .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.visit .meta b{color:var(--body);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.ev-unlock{background:var(--green-soft);color:var(--green)}
+.chip.ev-resume{background:var(--violet-soft);color:var(--g1)}
+.chip.ev-contact{background:var(--amber-soft);color:var(--amber)}
+.chip.ev-wrong{background:var(--red-soft);color:var(--red)}
+.chip.new{background:#f1f3f5;color:var(--dim)}
+.notice{border:1px dashed var(--border);border-radius:10px;padding:16px;color:var(--body);background:#fbfcfd;font-size:13px}
+.notice ol{margin:8px 0 0;padding-left:20px}
+.notice li{margin:3px 0}
+.status{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.err{background:var(--red-soft);border:1px solid #ffc9c9;color:var(--red);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none}
+/* gates */
+.gate{max-width:460px;margin:10vh auto 0}
+.gate .card{padding:28px}
+.gate h1{font-size:24px;margin-bottom:6px}
+.gate p{margin:0 0 14px;color:var(--body)}
+.gate ol{margin:0 0 18px;padding-left:20px;color:var(--body)}
+.gate ol li{margin:4px 0}
+.gate label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.gate input{width:100%;height:42px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:12px}
+.gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.gate .fine{font-size:12px;color:var(--faint);margin-top:12px}
+.hidden{display:none!important}
+.loading .card:not(.keep){opacity:.55;transition:opacity .2s}
+@media (max-width:980px){.kpi{grid-column:span 6}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}}
+@media (max-width:640px){.visit{grid-template-columns:1fr;gap:6px}.heat{grid-template-columns:28px repeat(24,minmax(0,1fr));gap:2px}.heat .hh{font-size:9px}}
+@media (max-width:520px){.wrap{padding:20px 14px 40px}.grid{gap:12px}.kpi{grid-column:span 6;padding:14px}.kpi .note{font-size:11px}h1{font-size:24px}.kpi .value{font-size:28px}.spark{display:none}.card{padding:16px}}
+/* people page */
+.nav{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
+.nav a{font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;text-decoration:none}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.nav a:hover{color:var(--accent)}
+.ppl{width:100%;border-collapse:collapse;font-size:13px}
+.ppl th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:0 10px 8px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ppl td{padding:11px 10px;border-top:1px solid var(--border-soft);vertical-align:top}
+.ppl tr.pr{cursor:pointer}
+.ppl tr.pr:hover td{background:#f7f9fb}
+.ppl tr.pr.on td{background:var(--accent-soft)}
+.ppl tr.pr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ppl .who b{display:block;color:var(--text);font-weight:600}
+.ppl .who small,.ppl .dev small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.ppl .n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);white-space:nowrap}
+.ppl .when{white-space:nowrap;color:var(--body)}
+.ppl .when small{display:block;color:var(--faint);font-size:12px}
+.ppl td.detail{background:#fbfcfd;padding:14px 16px 16px}
+.chip.ret{background:var(--green-soft);color:var(--green)}
+.chip.click{background:#f1f3f5;color:var(--body);font-weight:500}
+.chip.rage{background:var(--red-soft);color:var(--red)}
+.chip .t{font-weight:500;opacity:.75}
+.sess{display:flex;flex-direction:column;gap:10px}
+.ses{display:grid;grid-template-columns:190px 1fr auto;gap:14px;align-items:start;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fff}
+.ses .when{font-weight:600;color:var(--text);font-size:13px}
+.ses .when small{display:block;font-weight:400;color:var(--faint);font-size:12px;margin-top:1px}
+.ses .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ses .arrow{color:var(--faint);font-size:12px}
+.btn.play{color:var(--accent);border-color:#c9dcf7;background:var(--accent-soft)}
+.btn.play svg{width:12px;height:12px}
+.norec{font-size:12px;color:var(--faint);white-space:nowrap;padding-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--dim);margin-bottom:12px}
+.facts b{color:var(--body);font-weight:600}
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.rep{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.rep:hover{border-color:var(--accent)}
+.rep .top{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--text)}
+.rep .top span:last-child{font-variant-numeric:tabular-nums;color:var(--accent)}
+.rep .sub2{font-size:12px;color:var(--dim)}
+.rep.seen{opacity:.75}
+/* player modal */
+.modal{position:fixed;inset:0;background:rgba(15,18,24,.72);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .box{background:var(--card);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.35);width:min(1400px,100%);height:min(940px,100%);display:flex;flex-direction:column;overflow:hidden}
+.modal .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border-soft)}
+.modal .bar .ttl{font-weight:600;color:var(--text)}
+.modal .bar .ttl small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+.modal .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#eef0f3;padding:14px;overflow:auto}
+.modal .stage .rr-player{float:none;box-shadow:none}
+.modal .msg{color:var(--dim);font-size:14px;padding:60px 20px;text-align:center;max-width:520px}
+.modal .side{display:flex;gap:8px;align-items:center}
+@media (max-width:760px){.ses{grid-template-columns:1fr}.ppl .hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div id="pwgate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>Portfolio <span>visitors</span></h1>
+    <p>This page is private. Enter the password to continue.</p>
+    <form id="pw-form" autocomplete="off">
+      <label for="pw-input">Password</label>
+      <input id="pw-input" type="password" autocomplete="current-password">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Continue</button>
+    </form>
+    <p id="pw-err" class="fine" style="color:var(--red);display:none">That password isn’t right.</p>
+  </div>
+</div>
+
+<div id="gate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>People and <span>replays</span></h1>
+    <p>Connect PostHog to see each visitor, what they looked at and recordings of their visits.</p>
+    <ol>
+      <li>In PostHog, open <b>Settings → Project → General</b> and copy the <b>Project ID</b> (a number).</li>
+      <li>Open <a href="https://us.posthog.com/settings/user-api-keys" target="_blank" rel="noopener">Settings → Personal API keys</a> and create a key. Limit it to this project and give it <b>Read</b> access to <b>Query</b>, <b>Person</b> and <b>Session recording</b> only.</li>
+      <li>Paste both below.</li>
+    </ol>
+    <form id="key-form" autocomplete="off">
+      <label for="pid-input">Project ID</label>
+      <input id="pid-input" inputmode="numeric" spellcheck="false" autocomplete="off">
+      <label for="key-input">Personal API key</label>
+      <input id="key-input" type="password" spellcheck="false" autocomplete="off">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Show people</button>
+    </form>
+    <p id="gate-err" class="fine" style="color:var(--red);display:none"></p>
+    <p class="fine">Your key is saved only in this browser and is sent only to PostHog.</p>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="head">
+    <div>
+      <div class="brand"><img src="../assets/favicon.svg" alt=""><h1>People and <span>replays</span></h1></div>
+      <div class="sub" id="range-label">&nbsp;</div>
+    </div>
+    <div class="controls">
+      <nav class="nav" aria-label="Dashboard pages"><a href="./">Overview</a><a href="people.html" aria-current="page">People and replays</a></nav>
+      <div class="seg" role="group" aria-label="Date range">
+        <button type="button" data-days="1">Today</button>
+        <button type="button" data-days="7" aria-pressed="true">7 days</button>
+        <button type="button" data-days="30">30 days</button>
+        <button type="button" data-days="90">90 days</button>
+      </div>
+      <button class="btn" type="button" id="refresh">Refresh</button>
+      <a class="btn" id="ph-link" href="https://us.posthog.com" target="_blank" rel="noopener">PostHog ↗</a>
+      <button class="btn" type="button" id="signout" title="Forget the password and PostHog key on this browser">Sign out</button>
+    </div>
+  </header>
+
+  <div id="err" class="err"></div>
+
+  <div class="grid" id="grid">
+    <div class="card kpi hero"><span class="label">People</span><span class="value"><span class="n" id="k-people">–</span></span><span class="note">Different visitors in this range</span></div>
+    <div class="card kpi"><span class="label">Came back</span><span class="value"><span id="k-return">–</span></span><span class="note">Visited on more than one occasion</span></div>
+    <div class="card kpi"><span class="label">Visits</span><span class="value"><span id="k-visits">–</span></span><span class="note" id="k-visits-note">&nbsp;</span></div>
+    <div class="card kpi"><span class="label">Replays</span><span class="value"><span id="k-reps">–</span></span><span class="note">Recorded visits you can watch</span></div>
+
+    <div class="section-title">People</div>
+    <div class="card span12 keep">
+      <h2><span>Who visited and what they looked at</span><small>click a person for each visit and its replay</small></h2>
+      <div id="people"></div>
+      <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="more">Show more</button></div>
+    </div>
+
+    <div class="section-title">Latest replays</div>
+    <div class="card span12 keep">
+      <h2><span>Recorded visits</span><small id="reps-note">a replay shows up a few minutes after the visit ends</small></h2>
+      <div id="reps"></div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:18px">Data from PostHog, which records the live site only. Times are in this browser’s time zone. Text typed into fields is hidden in replays. <span id="updated"></span></p>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="box">
+    <div class="bar">
+      <div class="ttl" id="m-title">Replay<small id="m-sub"></small></div>
+      <div class="side"><a class="btn" id="m-open" target="_blank" rel="noopener" href="#">Open in PostHog ↗</a><button class="btn" type="button" id="m-close">Close</button></div>
+    </div>
+    <div class="stage" id="m-stage"></div>
+  </div>
+</div>
+
+<script src="vendor/rrweb-player.min.js"></script>
+<script>
+(function () {
+  const HOST = 'https://us.posthog.com';
+  const KEY = 'phStatsKey', PID = 'phStatsProject';
+  const PAGE_NAMES = { home: 'Home', resume: 'Resume', project1: 'Microsoft Trainers Portal', project5: 'Mission: WinPossible', project6: 'Azure Partner Resources Explorer', project7: 'Lennox Remote', project8: 'Canvas Notes' };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = (n) => (n == null || isNaN(n) ? '–' : Number(n).toLocaleString());
+  const dur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); if (sec < 60) return sec + 's'; const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60; return h ? h + 'h ' + m + 'm' : m + 'm' + (r ? ' ' + String(r).padStart(2, '0') + 's' : ''); };
+  const toDate = (s) => { if (!s) return null; const t = String(s); return new Date(/Z$|[+-]\d\d:?\d\d$/.test(t) ? t : t.replace(' ', 'T') + 'Z'); };
+  const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const ago = (d) => { if (!d) return ''; const s = (Date.now() - d.getTime()) / 1000; if (s < 90) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; const n = Math.round(s / 86400); return n === 1 ? 'yesterday' : n + ' days ago'; };
+  const pageName = (v, title) => PAGE_NAMES[v] || title || (v ? v : 'Page');
+  let regionNames = null; try { regionNames = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }); } catch (e) {}
+  const countryName = (c) => { if (!c) return ''; try { return (regionNames && regionNames.of(c)) || c; } catch (e) { return c; } };
+  const refName = (r) => { if (!r || r === '$direct') return 'Direct or unknown'; return String(r).replace(/^www\./, ''); };
+  const devName = (t) => ({ Desktop: 'Desktop', Mobile: 'Phone', Tablet: 'Tablet' }[t] || t || 'Unknown device');
+
+  let days = 7, gen = 0, people = [], shown = 30, recs = new Map(), openPid = null;
+
+  function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function getPid() { try { return localStorage.getItem(PID) || ''; } catch (e) { return ''; } }
+  function setCreds(pid, k) { try { if (k) { localStorage.setItem(KEY, k); localStorage.setItem(PID, pid); } else { localStorage.removeItem(KEY); localStorage.removeItem(PID); } } catch (e) {} }
+
+  // ---- PostHog API
+  async function ph(path, init) {
+    let r;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try { r = await fetch(HOST + '/api/projects/' + encodeURIComponent(getPid()) + path, Object.assign({ headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } }, init || {})); }
+      catch (netErr) {
+        if (attempt < 3) { await new Promise((res) => setTimeout(res, 800 * (attempt + 1))); continue; }
+        const e = new Error('This browser can’t reach PostHog. An ad blocker or privacy setting is probably blocking us.posthog.com. Allow it for this page and press Refresh.'); e.net = true; throw e;
+      }
+      if (r.status === 429 || r.status >= 502) { await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); continue; }
+      break;
+    }
+    if (r.status === 401) { const e = new Error('PostHog didn’t accept that key. Check it and try again.'); e.auth = true; throw e; }
+    if (r.status === 403) { let d = ''; try { d = (await r.json()).detail || ''; } catch (x) {} const e = new Error('That key can’t read this project' + (d ? ': ' + d : '') + '. Give it Read access to Query, Person and Session recording for this project.'); e.auth = true; throw e; }
+    if (r.status === 404) { const e = new Error('PostHog couldn’t find project ' + getPid() + '. Check the Project ID.'); e.auth = true; throw e; }
+    if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.detail || j.error || ''; } catch (x) {} throw new Error(m || ('PostHog answered ' + r.status)); }
+    return r;
+  }
+  async function hogql(query, values) {
+    const r = await ph('/query/', { method: 'POST', body: JSON.stringify({ query: { kind: 'HogQLQuery', query, values: values || {} } }) });
+    const j = await r.json();
+    const cols = j.columns || [];
+    return (j.results || []).map((row) => Object.fromEntries(cols.map((c, i) => [c, row[i]])));
+  }
+
+  // ---- data
+  async function loadAll() {
+    const since = 'timestamp >= now() - INTERVAL ' + days + ' DAY';
+    const [who, sess, pages, ever, recList] = await Promise.all([
+      hogql(`SELECT toString(person_id) AS pid,
+          argMax(properties.$geoip_city_name, timestamp) AS city,
+          argMax(properties.$geoip_subdivision_1_name, timestamp) AS region,
+          argMax(properties.$geoip_country_code, timestamp) AS country,
+          argMax(properties.network, timestamp) AS network,
+          argMax(properties.$device_type, timestamp) AS device,
+          argMax(properties.$browser, timestamp) AS browser,
+          argMax(properties.$os, timestamp) AS os,
+          argMin(properties.$referring_domain, timestamp) AS ref,
+          max(timestamp) AS last_seen
+        FROM events WHERE ${since} GROUP BY pid ORDER BY last_seen DESC LIMIT 2000`),
+      hogql(`SELECT toString(person_id) AS pid, properties.$session_id AS sid, min(timestamp) AS s, max(timestamp) AS e, countIf(event = '$pageview') AS views
+        FROM events WHERE ${since} AND properties.$session_id IS NOT NULL GROUP BY pid, sid LIMIT 10000`),
+      hogql(`SELECT toString(person_id) AS pid, properties.view AS view, any(properties.page_title) AS title, count() AS n
+        FROM events WHERE ${since} AND event = '$pageview' GROUP BY pid, view LIMIT 10000`),
+      hogql(`SELECT toString(person_id) AS pid, min(timestamp) AS first_seen, count(DISTINCT properties.$session_id) AS all_visits
+        FROM events WHERE person_id IN (SELECT person_id FROM events WHERE ${since}) GROUP BY pid LIMIT 2000`),
+      ph('/session_recordings/?limit=300&date_from=-' + days + 'd').then((r) => r.json()).then((j) => j.results || []).catch(() => []),
+    ]);
+    const by = new Map();
+    who.forEach((w) => by.set(w.pid, Object.assign(w, { sessions: [], pages: [], views: 0, time: 0, last: toDate(w.last_seen) })));
+    sess.forEach((s) => { const p = by.get(s.pid); if (!p) return; const a = toDate(s.s), b = toDate(s.e); p.sessions.push({ sid: s.sid, start: a, end: b, views: s.views }); p.views += s.views || 0; p.time += Math.max(0, (b - a) / 1000); });
+    pages.forEach((x) => { const p = by.get(x.pid); if (p && x.view) p.pages.push({ view: x.view, title: x.title, n: x.n }); });
+    ever.forEach((x) => { const p = by.get(x.pid); if (p) { p.first = toDate(x.first_seen); p.allVisits = x.all_visits; } });
+    recs = new Map(recList.map((r) => [r.id, r]));
+    const out = [...by.values()].filter((p) => p.sessions.length);
+    out.forEach((p) => {
+      p.sessions.sort((a, b) => b.start - a.start);
+      p.pages.sort((a, b) => b.n - a.n);
+      p.returning = (p.allVisits || p.sessions.length) > 1;
+      p.recCount = p.sessions.filter((s) => recs.has(s.sid)).length;
+    });
+    out.sort((a, b) => b.last - a.last);
+    return out;
+  }
+
+  // ---- render
+  function whereText(p) { return [p.city, p.region && p.region !== p.city ? p.region : '', countryName(p.country)].filter(Boolean).join(', ') || 'Unknown location'; }
+  function renderKpis() {
+    $('k-people').textContent = fmt(people.length);
+    $('k-return').textContent = fmt(people.filter((p) => p.returning).length);
+    const v = people.reduce((a, p) => a + p.sessions.length, 0);
+    $('k-visits').textContent = fmt(v);
+    const t = people.reduce((a, p) => a + p.time, 0);
+    $('k-visits-note').textContent = v ? 'about ' + dur(t / v) + ' each' : 'No visits yet';
+    $('k-reps').textContent = fmt(recs.size);
+  }
+  function renderPeople() {
+    const box = $('people'); box.textContent = '';
+    if (!people.length) { box.appendChild(el('div', 'notice', 'No visitors in this range yet. PostHog started recording on Dec 16, 2026, so try a longer range or check back after someone visits.')); $('more').classList.add('hidden'); return; }
+    const t = el('table', 'ppl'); const head = el('tr');
+    [['Who'], ['Device', 'hide-sm'], ['Came from', 'hide-sm'], ['Pages they viewed'], ['Visits'], ['Time'], ['Last seen']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
+    t.appendChild(head);
+    people.slice(0, shown).forEach((p) => {
+      const tr = el('tr', 'pr' + (openPid === p.pid ? ' on' : '')); tr.tabIndex = 0; tr.setAttribute('aria-expanded', openPid === p.pid ? 'true' : 'false');
+      const w = el('td', 'who'); w.appendChild(el('b', null, whereText(p))); w.appendChild(el('small', null, p.network || 'Network not known')); tr.appendChild(w);
+      const d = el('td', 'dev hide-sm'); d.appendChild(document.createTextNode(devName(p.device))); d.appendChild(el('small', null, [p.browser, p.os].filter(Boolean).join(' on '))); tr.appendChild(d);
+      tr.appendChild(el('td', 'hide-sm', refName(p.ref)));
+      const pg = el('td'); const chips = el('div', 'chips');
+      p.pages.slice(0, 6).forEach((x) => { const c = el('span', 'chip', pageName(x.view, x.title)); if (x.n > 1) c.appendChild(el('span', 't', ' ×' + x.n)); chips.appendChild(c); });
+      if (p.pages.length > 6) chips.appendChild(el('span', 'chip new', '+' + (p.pages.length - 6) + ' more'));
+      if (!p.pages.length) chips.appendChild(el('span', 'chip new', 'No page views'));
+      pg.appendChild(chips); tr.appendChild(pg);
+      const vc = el('td', 'n'); vc.appendChild(document.createTextNode(fmt(p.sessions.length)));
+      if (p.returning) { vc.appendChild(document.createTextNode(' ')); vc.appendChild(el('span', 'chip ret', p.allVisits > p.sessions.length ? 'back, ' + p.allVisits + ' in all' : 'came back')); }
+      tr.appendChild(vc);
+      tr.appendChild(el('td', 'n', dur(p.time)));
+      const lw = el('td', 'when'); lw.appendChild(document.createTextNode(ago(p.last))); lw.appendChild(el('small', null, p.last ? dayFmt.format(p.last) + ', ' + timeFmt.format(p.last) : '')); tr.appendChild(lw);
+      const toggle = () => { openPid = openPid === p.pid ? null : p.pid; renderPeople(); };
+      tr.addEventListener('click', toggle);
+      tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      t.appendChild(tr);
+      if (openPid === p.pid) { const dr = el('tr'); const dc = el('td', 'detail'); dc.colSpan = 7; dr.appendChild(dc); t.appendChild(dr); renderDetail(p, dc); }
+    });
+    box.appendChild(t);
+    $('more').classList.toggle('hidden', people.length <= shown);
+  }
+
+  const detailCache = new Map();
+  async function renderDetail(p, box) {
+    const facts = el('div', 'facts');
+    const fact = (k, v) => { const s = el('span'); s.appendChild(document.createTextNode(k + ' ')); s.appendChild(el('b', null, v)); facts.appendChild(s); };
+    fact('First seen', p.first ? dayFmt.format(p.first) + ', ' + timeFmt.format(p.first) : '–');
+    fact('Visits in all', fmt(p.allVisits || p.sessions.length));
+    fact('Device', [devName(p.device), p.browser, p.os].filter(Boolean).join(' · '));
+    fact('First came from', refName(p.ref));
+    box.appendChild(facts);
+    const list = el('div', 'sess'); box.appendChild(list);
+    list.appendChild(el('div', 'loadingrow', 'Loading their visits…'));
+    let evs = detailCache.get(p.pid);
+    try {
+      if (!evs) {
+        evs = await hogql(`SELECT properties.$session_id AS sid, timestamp AS ts, event, properties.view AS view, properties.page_title AS title, properties.$el_text AS text, properties.$referring_domain AS ref
+          FROM events WHERE toString(person_id) = {pid} AND timestamp >= now() - INTERVAL 365 DAY AND event IN ('$pageview', '$pageleave', '$autocapture', '$rageclick')
+          ORDER BY ts LIMIT 5000`, { pid: p.pid });
+        detailCache.set(p.pid, evs);
+      }
+    } catch (e) { list.textContent = ''; list.appendChild(el('div', 'empty', 'Couldn’t load this person’s visits: ' + e.message)); return; }
+    list.textContent = '';
+    const bySid = new Map();
+    evs.forEach((e) => { const k = e.sid || 'none'; if (!bySid.has(k)) bySid.set(k, []); bySid.get(k).push(Object.assign(e, { t: toDate(e.ts) })); });
+    const sessions = [...bySid.entries()].map(([sid, list]) => ({ sid, list, start: list[0].t, end: list[list.length - 1].t })).sort((a, b) => b.start - a.start);
+    if (!sessions.length) { list.appendChild(el('div', 'empty', 'No visits found.')); return; }
+    sessions.forEach((s) => list.appendChild(sessionCard(p, s)));
+  }
+  function sessionCard(p, s) {
+    const card = el('div', 'ses');
+    const when = el('div', 'when'); when.appendChild(document.createTextNode(dayFmt.format(s.start) + ', ' + timeFmt.format(s.start)));
+    const ref = (s.list.find((e) => e.event === '$pageview') || s.list[0]).ref;
+    when.appendChild(el('small', null, dur((s.end - s.start) / 1000) + ' · from ' + refName(ref)));
+    card.appendChild(when);
+    const flow = el('div', 'flow');
+    const views = s.list.filter((e) => e.event === '$pageview');
+    let first = true;
+    s.list.forEach((e, i) => {
+      if (e.event === '$pageview') {
+        if (!first) flow.appendChild(el('span', 'arrow', '→'));
+        first = false;
+        const nextView = views[views.indexOf(e) + 1];
+        const endT = nextView ? nextView.t : s.end;
+        const c = el('span', 'chip', pageName(e.view, e.title));
+        const secs = (endT - e.t) / 1000;
+        if (secs >= 1) c.appendChild(el('span', 't', ' ' + dur(secs)));
+        flow.appendChild(c);
+      } else if (e.event === '$autocapture' || e.event === '$rageclick') {
+        const txt = String(e.text || '').trim().slice(0, 40);
+        if (!txt && e.event !== '$rageclick') return;
+        flow.appendChild(el('span', 'chip ' + (e.event === '$rageclick' ? 'rage' : 'click'), (e.event === '$rageclick' ? 'Rage-clicked ' : 'Clicked ') + (txt ? '“' + txt + '”' : '')));
+      }
+    });
+    if (!views.length) flow.appendChild(el('span', 'chip new', 'No page views'));
+    card.appendChild(flow);
+    const rec = recs.get(s.sid);
+    if (rec || s.sid !== 'none') {
+      const b = el('button', 'btn play'); b.type = 'button';
+      b.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>';
+      b.appendChild(document.createTextNode(rec ? 'Watch replay ' + dur(rec.recording_duration) : 'Try replay'));
+      if (!rec) b.title = 'Not in the replay list for this range. It may be too short, still being processed, or outside the range.';
+      b.addEventListener('click', (ev) => { ev.stopPropagation(); openReplay(s.sid, p, rec); });
+      card.appendChild(b);
+    } else card.appendChild(el('span', 'norec', 'No replay'));
+    return card;
+  }
+  function renderReps() {
+    const box = $('reps'); box.textContent = '';
+    const list = [...recs.values()].sort((a, b) => toDate(b.start_time) - toDate(a.start_time)).slice(0, 24);
+    if (!list.length) { box.appendChild(el('div', 'notice', 'No replays in this range yet. A replay appears a few minutes after a visit ends. If this stays empty, check that session replay is turned on in PostHog (Settings → Session replay).')); return; }
+    const pByPid = new Map(); people.forEach((p) => p.sessions.forEach((s) => pByPid.set(s.sid, p)));
+    const grid = el('div', 'reps');
+    list.forEach((r) => {
+      const p = pByPid.get(r.id);
+      const b = el('button', 'rep' + (r.viewed ? ' seen' : '')); b.type = 'button';
+      const top = el('div', 'top'); top.appendChild(el('span', null, p ? whereText(p) : 'Visitor')); top.appendChild(el('span', null, '▶ ' + dur(r.recording_duration))); b.appendChild(top);
+      const st = toDate(r.start_time);
+      b.appendChild(el('div', 'sub2', (st ? dayFmt.format(st) + ', ' + timeFmt.format(st) : '') + (p && p.network ? ' · ' + p.network : '')));
+      b.appendChild(el('div', 'sub2', fmt(r.click_count || 0) + ' clicks · ' + dur(r.active_seconds || 0) + ' active' + (r.viewed ? ' · watched' : '')));
+      b.addEventListener('click', () => openReplay(r.id, p, r));
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+  }
+
+  // ---- replay player
+  let player = null, playGen = 0;
+  function latin1ToBytes(s) { const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; }
+  async function unzip(s) {
+    if (s == null || typeof s !== 'string') return s;
+    const bytes = latin1ToBytes(s);
+    if (!(bytes[0] === 0x1f && bytes[1] === 0x8b)) throw new Error('unsupported compression');
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+  }
+  async function decompressEvent(ev) {
+    if (!ev || typeof ev !== 'object' || !('cv' in ev)) return ev;
+    if (ev.cv !== '2024-10') return ev;
+    const out = Object.assign({}, ev); delete out.cv;
+    if (ev.type === 2 && typeof ev.data === 'string') out.data = await unzip(ev.data);
+    else if (ev.type === 3 && ev.data && typeof ev.data === 'object') {
+      const d = Object.assign({}, ev.data);
+      if (d.source === 8) { d.adds = await unzip(d.adds); d.removes = await unzip(d.removes); }
+      else if (d.source === 0 && 'texts' in d) { d.adds = await unzip(d.adds); d.removes = await unzip(d.removes); d.texts = await unzip(d.texts); d.attributes = await unzip(d.attributes); }
+      out.data = d;
+    }
+    return out;
+  }
+  async function loadSnapshots(sid) {
+    const base = '/session_recordings/' + encodeURIComponent(sid) + '/snapshots';
+    const src = await (await ph(base + '?blob_v2=true')).json();
+    const keys = (src.sources || []).filter((x) => x.source === 'blob_v2').map((x) => parseInt(x.blob_key, 10)).filter((n) => !isNaN(n)).sort((a, b) => a - b);
+    const lines = [];
+    for (let i = 0; i < keys.length; i += 20) {
+      const a = keys[i], b = keys[Math.min(i + 19, keys.length - 1)];
+      const r = await ph(base + '?source=blob_v2&start_blob_key=' + a + '&end_blob_key=' + b);
+      (await r.text()).split('\n').forEach((l) => { if (l.trim()) lines.push(l); });
+    }
+    const byWin = new Map(); const seen = new Set();
+    for (const l of lines) {
+      let j; try { j = JSON.parse(l); } catch (e) { continue; }
+      let win, list;
+      if (Array.isArray(j)) { win = j[0]; list = [j[1]]; }
+      else if (j && 'type' in j && 'timestamp' in j) { win = j.windowId || ''; list = [j]; }
+      else if (j) { win = j.window_id || j.windowId || ''; list = j.data || []; }
+      for (const raw of list) {
+        if (!raw || typeof raw !== 'object') continue;
+        let ev; try { ev = await decompressEvent(raw); } catch (e) { continue; }
+        const key = ev.type + '|' + ev.timestamp + '|' + (ev.type === 3 ? JSON.stringify(ev.data).slice(0, 200) : '');
+        if (ev.type === 3 && seen.has(key)) continue; seen.add(key);
+        if (!byWin.has(win)) byWin.set(win, []);
+        byWin.get(win).push(ev);
+      }
+    }
+    // Play the browser tab that has a full page snapshot and the most activity.
+    let best = null;
+    byWin.forEach((list) => { if (list.some((e) => e.type === 2) && (!best || list.length > best.length)) best = list; });
+    if (!best) return [];
+    best.sort((a, b) => a.timestamp - b.timestamp);
+    // rrweb needs a Meta event (page size) before the first full snapshot.
+    const fi = best.findIndex((e) => e.type === 2);
+    if (!best.slice(0, fi).some((e) => e.type === 4)) best.splice(fi, 0, { type: 4, timestamp: best[fi].timestamp, data: { href: location.origin, width: 1440, height: 900 } });
+    return best.slice(best.findIndex((e) => e.type === 4));
+  }
+  function closeReplay() {
+    playGen++;
+    try { if (player && player.$destroy) player.$destroy(); else if (player && player.getReplayer) player.getReplayer().destroy(); } catch (e) {}
+    player = null; $('m-stage').textContent = ''; $('modal').classList.add('hidden'); document.body.style.overflow = '';
+  }
+  async function openReplay(sid, p, rec) {
+    const my = ++playGen;
+    $('modal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    $('m-title').firstChild.textContent = p ? whereText(p) : 'Replay';
+    const st = rec ? toDate(rec.start_time) : null;
+    $('m-sub').textContent = [st ? dayFmt.format(st) + ', ' + timeFmt.format(st) : '', p && p.network, rec ? dur(rec.recording_duration) : ''].filter(Boolean).join(' · ');
+    $('m-open').href = HOST + '/project/' + encodeURIComponent(getPid()) + '/replay/' + encodeURIComponent(sid);
+    const stage = $('m-stage'); stage.textContent = ''; stage.appendChild(el('div', 'msg', 'Loading the replay…'));
+    $('m-close').focus();
+    let events;
+    try { events = await loadSnapshots(sid); }
+    catch (e) { if (my !== playGen) return; stage.textContent = ''; stage.appendChild(el('div', 'msg', 'Couldn’t load this replay: ' + e.message + '. Use Open in PostHog to watch it there.')); return; }
+    if (my !== playGen) return;
+    stage.textContent = '';
+    if (events.length < 2) { stage.appendChild(el('div', 'msg', 'There’s no replay for this visit yet. Replays show up a few minutes after a visit ends, and very short visits may not be kept. Use Open in PostHog to check there.')); return; }
+    const Ctor = window.rrwebPlayer && (window.rrwebPlayer.default || window.rrwebPlayer.Player || window.rrwebPlayer);
+    if (typeof Ctor !== 'function') { stage.appendChild(el('div', 'msg', 'The replay player didn’t load. Use Open in PostHog to watch it there.')); return; }
+    const w = Math.max(300, stage.clientWidth - 28), h = Math.max(200, stage.clientHeight - 28 - 80);
+    try {
+      player = new Ctor({ target: stage, props: { events, width: w, height: h, autoPlay: true, skipInactive: true, showController: true, mouseTail: false, speedOption: [1, 2, 4, 8] } });
+    } catch (e) { stage.textContent = ''; stage.appendChild(el('div', 'msg', 'The replay couldn’t play here (' + e.message + '). Use Open in PostHog to watch it there.')); }
+  }
+  $('m-close').addEventListener('click', closeReplay);
+  $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) closeReplay(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeReplay(); });
+
+  // ---- flow
+  function showGate(msg) {
+    $('app').classList.add('hidden'); $('gate').classList.remove('hidden');
+    $('pid-input').value = getPid();
+    const ge = $('gate-err'); ge.textContent = msg || ''; ge.style.display = msg ? 'block' : 'none';
+    setTimeout(() => (getPid() ? $('key-input') : $('pid-input')).focus(), 0);
+  }
+  function showApp() { $('gate').classList.add('hidden'); $('pwgate').classList.add('hidden'); $('app').classList.remove('hidden'); }
+  async function refresh() {
+    const my = ++gen;
+    $('err').style.display = 'none';
+    $('grid').classList.add('loading');
+    $('range-label').textContent = days === 1 ? 'Today' : 'Last ' + days + ' days';
+    $('ph-link').href = HOST + '/project/' + encodeURIComponent(getPid()) + '/persons';
+    try {
+      const data = await loadAll();
+      if (my !== gen) return;
+      people = data; detailCache.clear();
+      renderKpis(); renderPeople(); renderReps();
+      $('updated').textContent = 'Updated ' + timeFmt.format(new Date()) + '.';
+    } catch (e) {
+      if (my !== gen) return;
+      if (e.auth) { setCreds('', ''); showGate(e.message); return; }
+      $('err').textContent = e.message; $('err').style.display = 'block';
+    } finally { if (my === gen) $('grid').classList.remove('loading'); }
+  }
+  function start() {
+    $('pwgate').classList.add('hidden');
+    if (!getKey() || !getPid()) { showGate(); return; }
+    showApp(); refresh();
+  }
+  $('key-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pid = $('pid-input').value.trim(), k = $('key-input').value.trim();
+    if (!/^\d+$/.test(pid)) { showGate('The Project ID is a number, shown in PostHog under Settings → Project → General.'); return; }
+    if (!k) { showGate('Paste your personal API key.'); return; }
+    setCreds(pid, k); $('key-input').value = ''; start();
+  });
+  document.querySelectorAll('.seg button[data-days]').forEach((b) => b.addEventListener('click', () => {
+    days = parseInt(b.dataset.days, 10); shown = 30; openPid = null;
+    document.querySelectorAll('.seg button[data-days]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    refresh();
+  }));
+  $('refresh').addEventListener('click', refresh);
+  $('more').addEventListener('click', () => { shown += 30; renderPeople(); });
+
+  // ---- password gate (shared with the Overview page)
+  const PW_SALT = 'a13b397e6f291021fc7ab909713a8d15';
+  const PW_HASH = '33360e62d5c5cf4d750673a015daa6072fdf5ddeea5cf41e0cffa14d5e300ae6';
+  const PW_OK = 'statsPwOk';
+  async function pwHash(v) {
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(v), 'PBKDF2', false, ['deriveBits']);
+    const salt = new Uint8Array(PW_SALT.match(/../g).map((x) => parseInt(x, 16)));
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 250000 }, base, 256);
+    return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  function pwPassed() { try { return localStorage.getItem(PW_OK) === PW_HASH.slice(0, 16); } catch (e) { return false; } }
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let ok = false;
+    try { ok = (await pwHash($('pw-input').value)) === PW_HASH; } catch (err) { ok = false; }
+    if (!ok) { $('pw-err').style.display = 'block'; $('pw-input').select(); return; }
+    try { localStorage.setItem(PW_OK, PW_HASH.slice(0, 16)); } catch (err) {}
+    $('pw-input').value = '';
+    start();
+  });
+  $('signout').addEventListener('click', () => {
+    setCreds('', ''); try { localStorage.removeItem(PW_OK); } catch (e) {}
+    $('app').classList.add('hidden'); $('gate').classList.add('hidden'); $('pw-err').style.display = 'none'; $('pwgate').classList.remove('hidden');
+  });
+  if (pwPassed()) start(); else { $('pwgate').classList.remove('hidden'); setTimeout(() => $('pw-input').focus(), 0); }
+})();
+</script>
+</body>
+</html>

@@ -1550,7 +1550,7 @@ function gcView(v) {
   const n = v.indexOf('project') === 0 ? parseInt(v.slice(7), 10) : 0;
   const title = v === 'home' ? 'Home' : v === 'resume' ? 'Resume' : ((CASES[n] && CASES[n].title) || ('Project ' + n));
   gcCount({ path: v === 'home' ? '/' : '/' + v, title: title });
-  if (window.posthog && typeof window.posthog.capture === 'function') posthog.capture('$pageview', { view: v, title: title });
+  if (window.posthog && typeof window.posthog.capture === 'function') posthog.capture('$pageview', { view: v, page_title: title });
 }
 function gcEvent(path, title) { gcCount({ path: path, title: title, event: true }); }
 // Time on page and scroll depth: one event per page visit, sent when the visitor leaves it.
@@ -1596,6 +1596,7 @@ function gcGeo() {
   const send = (city, region, country, org) => {
     if (city || country) gcEvent('geo/' + clean([city, region, country].filter(Boolean).join(', ')), 'Visitor city');
     if (org) gcEvent('net/' + clean(org), 'Visitor network');
+    if (org && window.posthog && typeof window.posthog.register === 'function') { posthog.register({ network: clean(org) }); posthog.setPersonProperties({ network: clean(org) }); }
     try { sessionStorage.setItem('gcWho', (clean(org) || 'Unknown network').replace(/\|/g, ' ') + '|' + clean([city, region, country].filter(Boolean).join(', ')).replace(/\|/g, ' ')); } catch (e) {}
   };
   fetch('https://ipinfo.io/json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
