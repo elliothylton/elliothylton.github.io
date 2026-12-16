@@ -21,6 +21,19 @@
 <template id="__bundler_thumbnail" data-bg-color="#f8f9fa">
 <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="26" height="60" rx="4" fill="#228be6"/><rect x="42" y="10" width="68" height="26" rx="4" fill="#dee2e6"/><rect x="42" y="42" width="32" height="28" rx="4" fill="#dee2e6"/><rect x="78" y="42" width="32" height="28" rx="4" fill="#adb5bd"/></svg>
 </template>
+<!-- PostHog: per-visitor analytics + session replay. Live site only. -->
+<script>
+if (location.hostname === 'elliothylton.github.io') {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_oVzNjjZhDCAoTcMKYzWfynBdJxLMUE5Gp97P9fCcUnTS', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'always',
+        capture_pageview: false,
+        session_recording: { maskAllInputs: true }
+    });
+}
+</script>
 <script data-goatcounter="https://elliothylton.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -1537,6 +1550,7 @@ function gcView(v) {
   const n = v.indexOf('project') === 0 ? parseInt(v.slice(7), 10) : 0;
   const title = v === 'home' ? 'Home' : v === 'resume' ? 'Resume' : ((CASES[n] && CASES[n].title) || ('Project ' + n));
   gcCount({ path: v === 'home' ? '/' : '/' + v, title: title });
+  if (window.posthog && typeof window.posthog.capture === 'function') posthog.capture('$pageview', { view: v, title: title });
 }
 function gcEvent(path, title) { gcCount({ path: path, title: title, event: true }); }
 // Time on page and scroll depth: one event per page visit, sent when the visitor leaves it.
