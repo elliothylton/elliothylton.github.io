@@ -1776,6 +1776,15 @@ const gcEngage = (() => {
 // City and network (company or ISP), looked up once per browser session.
 function gcGeo() {
   if (typeof location === 'undefined' || location.hostname !== 'elliothylton.github.io') return;
+  // A tab that already looked up its network this session still passes it to PostHog (it may have loaded after the lookup).
+  try {
+    const prev = sessionStorage.getItem('gcWho');
+    if (prev && window.posthog && typeof window.posthog.register === 'function') {
+      const [net, place] = prev.split('|');
+      if (net && net !== 'Unknown network') { posthog.register({ network: net }); posthog.setPersonProperties({ network: net }); }
+      if (place) posthog.register({ visitor_city: place.split(',')[0].trim() });
+    }
+  } catch (e) {}
   try { if (sessionStorage.getItem('gcGeo')) return; sessionStorage.setItem('gcGeo', '1'); } catch (e) { return; }
   const clean = (x) => String(x || '').replace(/[\/\\?#]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   const send = (city, region, country, org) => {
