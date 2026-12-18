@@ -183,6 +183,13 @@ a:hover{color:var(--accent-hover)}
 .dl-tag.wip{background:#fff4e0;color:#a35a00}
 .dl-list .dl-tag{margin-top:0}
 .dl-note{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;padding:12px 14px;border-radius:8px;background:var(--surface-muted,#f4f6f9);font-size:14px;line-height:1.5;color:var(--text-body)}
+.dl-intro{margin:0;font-size:15px;font-weight:600;line-height:1.5;color:var(--text-heading)}
+.dl-vers{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border:1px solid var(--border-subtle,#e6e8ec);border-radius:8px}
+.dl-vers li{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
+.dl-vers li+li{border-top:1px solid var(--border-subtle,#e6e8ec)}
+.dl-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px;font-weight:600;line-height:1.5;color:var(--text-heading)}
+.dl-name .dl-tag{margin:0;align-self:center}
+.dl-desc{font-size:14px;line-height:1.5;color:var(--mantine-color-gray-7,#495057)}
 .dl-note svg{flex:0 0 18px;margin-top:1px;color:var(--mantine-color-blue-6)}
 .dl-action{display:flex;flex-direction:column;gap:12px;padding-left:28px;border-left:1px solid var(--border-subtle,#e6e8ec)}
 .dl-action .lock-sub{margin:0}
@@ -1030,12 +1037,12 @@ a:hover{color:var(--accent-hover)}
 <x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Paper" withBorder="{{ true }}" padding="lg" hint-size="100%,260px">
 <form id="dl-form" class="dl-card" autocomplete="off">
 <div class="dl-info">
-<p class="lock-sub">One download with both versions of the game:</p>
-<ul class="dl-list">
-<li><span class="dl-tag">Final</span><span><b>Mission: WinPossible</b>, the version played at Microsoft Ignite 2026.</span></li>
-<li><span class="dl-tag wip">Early WIP</span><span><b>Pixel Art Edition</b>, an early work-in-progress version in a retro style. Some parts are unfinished.</span></li>
+<p class="dl-intro">Both versions of the game come in one download.</p>
+<ul class="dl-vers">
+<li><span class="dl-name">Mission: WinPossible<span class="dl-tag">Final</span></span><span class="dl-desc">The finished game, as played at Microsoft Ignite 2026.</span></li>
+<li><span class="dl-name">Pixel Art Edition<span class="dl-tag wip">Work in progress</span></span><span class="dl-desc">An early take in a retro pixel art style. Some parts aren&rsquo;t finished.</span></li>
 </ul>
-<p class="dl-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span>Open the files in a desktop browser, ideally <b>Microsoft Edge</b> or <b>Google Chrome</b>. They aren&rsquo;t built for phones or tablets.</span></p>
+<p class="dl-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><b>Play on a computer</b> in Microsoft Edge or Google Chrome. The games aren&rsquo;t made for phones or tablets.</span></p>
 </div>
 <div class="dl-action">
 <p class="lock-sub">The download is password protected. Use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
@@ -1164,12 +1171,13 @@ a:hover{color:var(--accent-hover)}
 <sc-if value="{{ cs.hasGames }}" hint-placeholder-val="{{ false }}">
 <h3 id="dlm-title" class="dlm-h">Download the games</h3>
 <form id="dl-form-m" class="dlm-form" autocomplete="off">
-<p class="lock-sub">One ZIP file (1.9 MB) with both versions of the game:</p>
-<ul class="dl-list">
-<li><span class="dl-tag">Final</span><span><b>Mission: WinPossible</b>, the version played at Microsoft Ignite 2026.</span></li>
-<li><span class="dl-tag wip">Early WIP</span><span><b>Pixel Art Edition</b>, an early work-in-progress version in a retro style.</span></li>
+<p class="dl-intro">Both versions of the game come in one ZIP file (1.9 MB).</p>
+<ul class="dl-vers">
+<li><span class="dl-name">Mission: WinPossible<span class="dl-tag">Final</span></span><span class="dl-desc">The finished game, as played at Microsoft Ignite 2026.</span></li>
+<li><span class="dl-name">Pixel Art Edition<span class="dl-tag wip">Work in progress</span></span><span class="dl-desc">An early take in a retro pixel art style. Some parts aren&rsquo;t finished.</span></li>
 </ul>
-<p class="lock-sub">Open the files in Microsoft Edge or Google Chrome on a computer. The download is password protected: use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
+<p class="dl-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><b>Play on a computer</b> in Microsoft Edge or Google Chrome. The games aren&rsquo;t made for phones or tablets.</span></p>
+<p class="lock-sub">The download is password protected. Use the same password as my other projects, or email <a href="mailto:elliothy@gmail.com">elliothy@gmail.com</a> to request it.</p>
 <label class="lock-label" for="dl-input-m">Password</label>
 <input id="dl-input-m" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status-m" data-error="{{ dlErrorAttr }}">
 <p id="dl-status-m" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
