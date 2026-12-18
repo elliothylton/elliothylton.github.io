@@ -300,7 +300,7 @@ button.row:hover .name{color:var(--accent)}
     </div>
   </div>
 
-  <p class="sub" style="margin-top:18px">Counts are unique visitors from GoatCounter. Visits from localhost and the Claude preview aren't counted. <span id="updated"></span></p>
+  <p class="sub" style="margin-top:18px">Visitors counts people: each device once a day, from the city lookup the site does once per visit, so someone who comes back on 3 days counts 3 times in a 7-day range. Page counts are separate, so one person who opens 4 pages is 1 visitor and 4 page views. Visits from localhost and the Claude preview aren't counted. <span id="updated"></span></p>
 </div>
 
 <script>
@@ -339,7 +339,8 @@ button.row:hover .name{color:var(--accent)}
   const splitSpecial = (path) => { const m = path.replace(/^\//, '').split('/'); return { kind: m[0], a: m[1] || '', b: m.slice(2).join('/') }; };
   async function allHits(P) {
     let out = [], seen = new Set();
-    for (let page = 0; page < 6; page++) {
+    // Up to 2,000 paths: the per-network who/ events add many small paths, and the geo/ ones that count people must not be cut off.
+    for (let page = 0; page < 20; page++) {
       const q = Object.assign({ limit: 100, group: 'day' }, P);
       if (seen.size) q.exclude_paths = [...seen].join(',');
       const r = await api('/stats/hits', q);
@@ -347,6 +348,25 @@ button.row:hover .name{color:var(--accent)}
       fresh.forEach((h) => seen.add(String(h.path_id))); out = out.concat(fresh);
       if (!r.more || !fresh.length) break;
     }
+    return out;
+  }
+  // GoatCounter counts a visitor once per page, so its site "total" adds up every page each person opened
+  // (one person opening 4 pages = 4). People are counted instead from the geo/ event, which the site sends once
+  // per browser session, or from the busiest single page when that's higher (lookup blocked, or before Dec 8).
+  function people(hits) {
+    const days = {};
+    const day = (d) => days[d] || (days[d] = { geo: new Array(24).fill(0), geoD: 0, top: new Array(24).fill(0), topD: 0, views: new Array(24).fill(0), viewsD: 0 });
+    hits.forEach((h) => {
+      const isGeo = h.event && /^\/?geo\//.test(h.path), isPage = !h.event;
+      if (!isGeo && !isPage) return;
+      (h.stats || []).forEach((st) => {
+        if (!st.day) return; const d = day(st.day); const hr = st.hourly || [];
+        if (isGeo) { d.geoD += st.daily || 0; hr.forEach((v, i) => { d.geo[i] += v || 0; }); }
+        else { d.topD = Math.max(d.topD, st.daily || 0); d.viewsD += st.daily || 0; hr.forEach((v, i) => { d.top[i] = Math.max(d.top[i], v || 0); d.views[i] += v || 0; }); }
+      });
+    });
+    const out = {};
+    Object.entries(days).forEach(([k, d]) => { out[k] = { daily: Math.max(d.geoD, d.topD), hourly: d.geo.map((v, i) => Math.max(v, d.top[i])), views: d.viewsD, viewsHourly: d.views }; });
     return out;
   }
   function renderEngagement(evs) {
@@ -395,7 +415,7 @@ button.row:hover .name{color:var(--accent)}
   let regionNames = null; try { regionNames = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' }); } catch (e) {}
   const countryName = (code) => { if (!code) return 'Unknown'; const c = code.split('-')[0]; try { return (regionNames && regionNames.of(c)) || code; } catch (e) { return code; } };
   let days = 1;
-  let busy = false;
+  let busy = false, again = false;
   let gen = 0;
 
   function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
@@ -530,7 +550,8 @@ button.row:hover .name{color:var(--accent)}
       const hit = document.createElementNS(NS, 'rect'); hit.setAttribute('x', pl + i * bw); hit.setAttribute('y', pt); hit.setAttribute('width', bw); hit.setAttribute('height', ih); hit.setAttribute('fill', 'transparent');
       const on = () => {
         r.classList.add('on'); tip.textContent = '';
-        tip.append(el('b', null, fmt(d.v)), document.createTextNode(' visitors · ' + d.label));
+        tip.append(el('b', null, fmt(d.v)), document.createTextNode(' visitor' + (d.v === 1 ? '' : 's') + ' · ' + d.label));
+        if (d.views != null) tip.append(document.createElement('br'), document.createTextNode(fmt(d.views) + ' page view' + (d.views === 1 ? '' : 's')));
         if (prev && prev[i]) tip.append(document.createElement('br'), document.createTextNode(fmt(prev[i].v) + ' in the previous period'));
         tip.style.left = Math.min(W - 80, Math.max(80, x + (bw - gap) / 2)) + 'px'; tip.style.top = (h ? y : pt + ih) + 'px'; tip.style.opacity = 1;
       };
@@ -577,7 +598,7 @@ button.row:hover .name{color:var(--accent)}
   // ---- main load
   let lastSeries = [], lastPrev = [];
   async function load() {
-    if (busy || !getKey()) return; busy = true; const my = ++gen;
+    if (!getKey()) return; if (busy) { again = true; return; } again = false; busy = true; const my = ++gen;
     $('err').style.display = 'none'; document.body.classList.add('loading');
     const { start, end, s, e } = range(); const pr = range(true);
     const opts = { year: 'numeric', month: 'short', day: 'numeric' };
@@ -585,9 +606,10 @@ button.row:hover .name{color:var(--accent)}
     $('heat-range').textContent = $('range-label').textContent;
     const P = { start, end };
     try {
-      const total = await api('/stats/total', P);
-      const prevTotal = await api('/stats/total', { start: pr.start, end: pr.end });
       const all = await allHits(P);
+      const prevAll = await allHits({ start: pr.start, end: pr.end });
+      const ppl = people(all), pppl = people(prevAll);
+      const sum = (o, k) => Object.values(o).reduce((a, d) => a + (d[k] || 0), 0);
       if (my !== gen) return;
 
       const pages = all.filter((h) => !h.event);
@@ -596,8 +618,7 @@ button.row:hover .name{color:var(--accent)}
       renderEngagement(special); renderWho(special); whoEvents = special; if (!vlRows) renderWhoVisited(null);
       const evCount = (p) => evs.filter((x) => x.path === p || x.path === '/' + p).reduce((a, x) => a + x.count, 0);
 
-      const visitors = Math.max(0, (total.total || 0) - (total.total_events || 0));
-      const prevVisitors = Math.max(0, (prevTotal.total || 0) - (prevTotal.total_events || 0));
+      const visitors = sum(ppl, 'daily'), prevVisitors = sum(pppl, 'daily'), views = sum(ppl, 'views');
       $('k-visitors').textContent = fmt(visitors);
       const dEl = $('k-visitors-delta');
       if (prevVisitors || visitors) {
@@ -606,7 +627,8 @@ button.row:hover .name{color:var(--accent)}
         else { const pct = Math.round(((visitors - prevVisitors) / prevVisitors) * 100); dEl.textContent = (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '') + Math.abs(pct) + '%'; dEl.classList.add(pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat'); }
         dEl.title = fmt(prevVisitors) + ' visitors in the previous ' + (days === 1 ? 'day' : days + ' days');
       } else dEl.classList.add('hidden');
-      $('k-visitors-note').textContent = days === 1 ? 'So far today · ' + fmt(prevVisitors) + ' yesterday' : fmt(Math.round((visitors / days) * 10) / 10) + ' a day · ' + fmt(prevVisitors) + ' the period before';
+      const viewsTxt = fmt(views) + ' page view' + (views === 1 ? '' : 's');
+      $('k-visitors-note').textContent = days === 1 ? 'So far today · ' + viewsTxt + ' · ' + fmt(prevVisitors) + ' yesterday' : fmt(Math.round((visitors / days) * 10) / 10) + ' a day · ' + viewsTxt + ' · ' + fmt(prevVisitors) + ' the period before';
       $('k-resume').textContent = fmt(evCount('resume-download') + evCount('resume-open'));
       const unl = evCount('projects-unlocked'), wrong = evCount('password-wrong');
       $('k-games').textContent = fmt(evCount('games-download'));
@@ -616,36 +638,38 @@ button.row:hover .name{color:var(--accent)}
       $('k-contact-note').textContent = (em + ph + li) ? fmt(em) + ' email · ' + fmt(ph) + ' phone · ' + fmt(li) + ' LinkedIn' : 'Clicked your email, phone or LinkedIn';
 
       // chart
-      const stats = total.stats || []; const pstats = prevTotal.stats || [];
+      const stats = Object.entries(ppl).map(([day, d]) => ({ day, hourly: d.hourly }));
       let series, prev;
       if (days === 1) {
-        const hours = new Array(24).fill(0); stats.forEach((d) => (d.hourly || []).forEach((v, i) => { hours[i] += v; }));
-        const ph = new Array(24).fill(0); pstats.forEach((d) => (d.hourly || []).forEach((v, i) => { ph[i] += v; }));
-        series = hours.map((v, i) => ({ v, label: (i % 12 || 12) + (i < 12 ? ' AM' : ' PM'), short: i % 6 === 0 ? (i % 12 || 12) + (i < 12 ? 'am' : 'pm') : '' }));
+        const hours = new Array(24).fill(0), hv = new Array(24).fill(0);
+        Object.values(ppl).forEach((d) => { d.hourly.forEach((v, i) => { hours[i] += v; }); d.viewsHourly.forEach((v, i) => { hv[i] += v; }); });
+        const ph = new Array(24).fill(0); Object.values(pppl).forEach((d) => d.hourly.forEach((v, i) => { ph[i] += v; }));
+        series = hours.map((v, i) => ({ v, views: hv[i], label: (i % 12 || 12) + (i < 12 ? ' AM' : ' PM'), short: i % 6 === 0 ? (i % 12 || 12) + (i < 12 ? 'am' : 'pm') : '' }));
         prev = ph.map((v) => ({ v }));
         $('chart-note').textContent = 'by hour';
       } else {
-        const byDay = {}; stats.forEach((d) => { byDay[d.day] = (byDay[d.day] || 0) + (d.daily || 0); });
-        const pByDay = {}; pstats.forEach((d) => { pByDay[d.day] = (pByDay[d.day] || 0) + (d.daily || 0); });
+        const byDay = {}, vByDay = {}, pByDay = {};
+        Object.entries(ppl).forEach(([k, d]) => { byDay[k] = d.daily; vByDay[k] = d.views; });
+        Object.entries(pppl).forEach(([k, d]) => { pByDay[k] = d.daily; });
         const weekly = days > 90;
         series = []; prev = [];
         const d0 = new Date(s); const pd0 = new Date(pr.s);
         if (!weekly) {
           for (let i = 0; i < days; i++) {
             const d = new Date(d0); d.setDate(d0.getDate() + i); const pdd = new Date(pd0); pdd.setDate(pd0.getDate() + i);
-            series.push({ v: byDay[ymd(d)] || 0, label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), short: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
+            series.push({ v: byDay[ymd(d)] || 0, views: vByDay[ymd(d)] || 0, label: d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), short: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
             prev.push({ v: pByDay[ymd(pdd)] || 0 });
           }
-          $('chart-note').textContent = 'per day, including actions';
+          $('chart-note').textContent = 'per day';
         } else {
           for (let w = 0; w < Math.ceil(days / 7); w++) {
-            let v = 0, pv = 0; const ws = new Date(d0); ws.setDate(d0.getDate() + w * 7);
-            for (let k = 0; k < 7; k++) { const d = new Date(ws); d.setDate(ws.getDate() + k); v += byDay[ymd(d)] || 0; const pdd = new Date(pd0); pdd.setDate(pd0.getDate() + w * 7 + k); pv += pByDay[ymd(pdd)] || 0; }
-            series.push({ v, label: 'Week of ' + ws.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), short: ws.toLocaleDateString(undefined, { month: 'short' }) + (ws.getDate() <= 7 ? '' : '') });
+            let v = 0, pv = 0, vv = 0; const ws = new Date(d0); ws.setDate(d0.getDate() + w * 7);
+            for (let k = 0; k < 7; k++) { const d = new Date(ws); d.setDate(ws.getDate() + k); v += byDay[ymd(d)] || 0; vv += vByDay[ymd(d)] || 0; const pdd = new Date(pd0); pdd.setDate(pd0.getDate() + w * 7 + k); pv += pByDay[ymd(pdd)] || 0; }
+            series.push({ v, views: vv, label: 'Week of ' + ws.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), short: ws.toLocaleDateString(undefined, { month: 'short' }) + (ws.getDate() <= 7 ? '' : '') });
             prev.push({ v: pv });
           }
           series.forEach((x, i) => { if (i && series[i - 1].short === x.short) x.short = ''; });
-          $('chart-note').textContent = 'per week, including actions';
+          $('chart-note').textContent = 'per week';
         }
       }
       lastSeries = series; lastPrev = prev; chart(series, prev);
@@ -688,7 +712,7 @@ button.row:hover .name{color:var(--accent)}
     } catch (err) {
       if (err.auth) { setKey(''); showGate('That key didn’t work. Check it has Read statistics access and paste it again.'); }
       else { const b = $('err'); b.textContent = 'Couldn’t load everything: ' + (err.detail || err.message || err) + (err.blocked ? '.' : '. Try Refresh.'); b.style.display = 'block'; }
-    } finally { busy = false; document.body.classList.remove('loading'); }
+    } finally { busy = false; document.body.classList.remove('loading'); if (again) load(); }
   }
 
   // ---- visit log (CSV export of individual pageviews)
