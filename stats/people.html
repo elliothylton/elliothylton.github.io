@@ -290,6 +290,13 @@ button.row:hover .name{color:var(--accent)}
       <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="more">Show more</button></div>
     </div>
 
+    <div class="section-title">AI agents and bots</div>
+    <div class="card span12 keep">
+      <h2><span>Automated visits, kept out of the counts above</span><small>known bots and AI tools, automated browsers, cloud computers and cloud-hosting networks</small></h2>
+      <div id="agents"></div>
+      <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="agents-more">Show more</button></div>
+    </div>
+
     <div class="section-title">Latest replays</div>
     <div class="card span12 keep">
       <h2><span>Recorded visits</span><small id="reps-note">a replay shows up a few minutes after the visit ends</small></h2>
@@ -330,7 +337,7 @@ button.row:hover .name{color:var(--accent)}
   const refName = (r) => { if (!r || r === '$direct') return 'Direct or unknown'; return String(r).replace(/^www\./, ''); };
   const devName = (t) => ({ Desktop: 'Desktop', Mobile: 'Phone', Tablet: 'Tablet' }[t] || t || 'Unknown device');
 
-  let days = 7, gen = 0, people = [], shown = 30, recs = new Map(), openPid = null;
+  let days = 7, gen = 0, people = [], agents = [], everyone = [], shown = 30, agentsShown = 30, recs = new Map(), openPid = null;
 
   function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function getPid() { try { return localStorage.getItem(PID) || ''; } catch (e) { return ''; } }
@@ -374,6 +381,7 @@ button.row:hover .name{color:var(--accent)}
           argMaxIf(properties.$browser, timestamp, notEmpty(toString(properties.$browser))) AS browser,
           argMaxIf(properties.$os, timestamp, notEmpty(toString(properties.$os))) AS os,
           argMin(properties.$referring_domain, timestamp) AS ref,
+          argMaxIf(properties.agent_kind, timestamp, notEmpty(toString(properties.agent_kind))) AS agent,
           max(timestamp) AS last_seen
         FROM events WHERE ${since} GROUP BY pid ORDER BY last_seen DESC LIMIT 2000`),
       hogql(`SELECT toString(person_id) AS pid, properties.$session_id AS sid, min(timestamp) AS s, max(timestamp) AS e, countIf(event = '$pageview') AS views
@@ -412,15 +420,16 @@ button.row:hover .name{color:var(--accent)}
     $('k-visits-note').textContent = v ? 'about ' + dur(t / v) + ' each' : 'No visits yet';
     $('k-reps').textContent = fmt(recs.size);
   }
-  function renderPeople() {
-    const box = $('people'); box.textContent = '';
-    if (!people.length) { box.appendChild(el('div', 'notice', 'No visitors in this range yet. PostHog started recording on Dec 16, 2026, so try a longer range or check back after someone visits.')); $('more').classList.add('hidden'); return; }
+  function renderPeople(isAgents) {
+    const list = isAgents ? agents : people, lim = isAgents ? agentsShown : shown;
+    const box = $(isAgents ? 'agents' : 'people'), more = $(isAgents ? 'agents-more' : 'more'); box.textContent = '';
+    if (!list.length) { box.appendChild(el('div', 'notice', isAgents ? 'No AI agents or bots in this range. They are recorded here from Dec 19, 2026.' : 'No visitors in this range yet. PostHog started recording on Dec 16, 2026, so try a longer range or check back after someone visits.')); more.classList.add('hidden'); return; }
     const t = el('table', 'ppl'); const head = el('tr');
     [['Who'], ['Device', 'hide-sm'], ['Came from', 'hide-sm'], ['Pages they viewed'], ['Visits'], ['Time', 'hide-sm'], ['Last seen']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
     t.appendChild(head);
-    people.slice(0, shown).forEach((p) => {
+    list.slice(0, lim).forEach((p) => {
       const tr = el('tr', 'pr' + (openPid === p.pid ? ' on' : '')); tr.tabIndex = 0; tr.setAttribute('aria-expanded', openPid === p.pid ? 'true' : 'false');
-      const w = el('td', 'who'); w.appendChild(el('b', null, whereText(p))); w.appendChild(el('small', null, p.network || 'Network not known')); tr.appendChild(w);
+      const w = el('td', 'who'); w.appendChild(el('b', null, whereText(p))); w.appendChild(el('small', null, p.agent ? p.agent + (p.network && p.agent.indexOf(p.network) < 0 ? ' · ' + p.network : '') : (p.network || 'Network not known'))); tr.appendChild(w);
       const d = el('td', 'dev hide-sm'); d.appendChild(document.createTextNode(devName(p.device))); d.appendChild(el('small', null, [p.browser, p.os].filter(Boolean).join(' on '))); tr.appendChild(d);
       tr.appendChild(el('td', 'hide-sm', refName(p.ref)));
       const pg = el('td'); const chips = el('div', 'chips');
@@ -433,14 +442,14 @@ button.row:hover .name{color:var(--accent)}
       tr.appendChild(vc);
       tr.appendChild(el('td', 'n hide-sm', dur(p.time)));
       const lw = el('td', 'when'); lw.appendChild(document.createTextNode(ago(p.last))); lw.appendChild(el('small', null, p.last ? dayFmt.format(p.last) + ', ' + timeFmt.format(p.last) : '')); tr.appendChild(lw);
-      const toggle = () => { openPid = openPid === p.pid ? null : p.pid; renderPeople(); };
+      const toggle = () => { openPid = openPid === p.pid ? null : p.pid; renderPeople(isAgents); };
       tr.addEventListener('click', toggle);
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       t.appendChild(tr);
       if (openPid === p.pid) { const dr = el('tr'); const dc = el('td', 'detail'); dc.colSpan = 7; dr.appendChild(dc); t.appendChild(dr); renderDetail(p, dc); }
     });
     box.appendChild(t);
-    $('more').classList.toggle('hidden', people.length <= shown);
+    more.classList.toggle('hidden', list.length <= lim);
   }
 
   const detailCache = new Map();
@@ -512,12 +521,12 @@ button.row:hover .name{color:var(--accent)}
     const box = $('reps'); box.textContent = '';
     const list = [...recs.values()].sort((a, b) => toDate(b.start_time) - toDate(a.start_time)).slice(0, 24);
     if (!list.length) { box.appendChild(el('div', 'notice', 'No replays in this range yet. A replay appears a few minutes after a visit ends. If this stays empty, check that session replay is turned on in PostHog (Settings → Session replay).')); return; }
-    const pByPid = new Map(); people.forEach((p) => p.sessions.forEach((s) => pByPid.set(s.sid, p)));
+    const pByPid = new Map(); everyone.forEach((p) => p.sessions.forEach((s) => pByPid.set(s.sid, p)));
     const grid = el('div', 'reps');
     list.forEach((r) => {
       const p = pByPid.get(r.id);
       const b = el('button', 'rep' + (r.viewed ? ' seen' : '')); b.type = 'button';
-      const top = el('div', 'top'); top.appendChild(el('span', null, p ? whereText(p) : 'Visitor')); top.appendChild(el('span', null, '▶ ' + dur(r.recording_duration))); b.appendChild(top);
+      const top = el('div', 'top'); top.appendChild(el('span', null, p ? (p.agent ? 'AI agent · ' : '') + whereText(p) : 'Visitor')); top.appendChild(el('span', null, '▶ ' + dur(r.recording_duration))); b.appendChild(top);
       const st = toDate(r.start_time);
       b.appendChild(el('div', 'sub2', (st ? dayFmt.format(st) + ', ' + timeFmt.format(st) : '') + (p && p.network ? ' · ' + p.network : '')));
       b.appendChild(el('div', 'sub2', fmt(r.click_count || 0) + ' clicks · ' + dur(r.active_seconds || 0) + ' active' + (r.viewed ? ' · watched' : '')));
@@ -634,8 +643,8 @@ button.row:hover .name{color:var(--accent)}
     try {
       const data = await loadAll();
       if (my !== gen) return;
-      people = data; detailCache.clear();
-      renderKpis(); renderPeople(); renderReps();
+      everyone = data; people = data.filter((p) => !p.agent); agents = data.filter((p) => p.agent); detailCache.clear();
+      renderKpis(); renderPeople(); renderPeople(true); renderReps();
       $('updated').textContent = 'Updated ' + timeFmt.format(new Date()) + '.';
     } catch (e) {
       if (my !== gen) return;
@@ -644,6 +653,7 @@ button.row:hover .name{color:var(--accent)}
     } finally { if (my === gen) $('grid').classList.remove('loading'); }
   }
   function start() {
+    markOwner();
     $('pwgate').classList.add('hidden');
     if (!getKey() || !getPid()) { showGate(); return; }
     showApp(); refresh();
@@ -656,12 +666,13 @@ button.row:hover .name{color:var(--accent)}
     setCreds(pid, k); $('key-input').value = ''; start();
   });
   document.querySelectorAll('.seg button[data-days]').forEach((b) => b.addEventListener('click', () => {
-    days = parseInt(b.dataset.days, 10); shown = 30; openPid = null;
+    days = parseInt(b.dataset.days, 10); shown = 30; agentsShown = 30; openPid = null;
     document.querySelectorAll('.seg button[data-days]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     refresh();
   }));
   $('refresh').addEventListener('click', refresh);
   $('more').addEventListener('click', () => { shown += 30; renderPeople(); });
+  $('agents-more').addEventListener('click', () => { agentsShown += 30; renderPeople(true); });
 
   // ---- password gate (shared with the Overview page)
   const PW_SALT = 'a13b397e6f291021fc7ab909713a8d15';
@@ -675,12 +686,14 @@ button.row:hover .name{color:var(--accent)}
     return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
   }
   function pwPassed() { try { return localStorage.getItem(PW_OK) === PW_HASH.slice(0, 16); } catch (e) { return false; } }
+  // A device that has unlocked the stats is Elliot's, so the portfolio stops counting its visits (same site, same storage).
+  function markOwner() { try { localStorage.setItem('pfNoTrack', '1'); localStorage.setItem('skipgc', 't'); } catch (e) {} }
   $('pw-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     let ok = false;
     try { ok = (await pwHash($('pw-input').value)) === PW_HASH; } catch (err) { ok = false; }
     if (!ok) { $('pw-err').style.display = 'block'; $('pw-input').select(); return; }
-    try { localStorage.setItem(PW_OK, PW_HASH.slice(0, 16)); } catch (err) {}
+    try { localStorage.setItem(PW_OK, PW_HASH.slice(0, 16)); } catch (err) {} markOwner();
     $('pw-input').value = '';
     start();
   });

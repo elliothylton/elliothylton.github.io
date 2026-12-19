@@ -21,18 +21,85 @@
 <template id="__bundler_thumbnail" data-bg-color="#f8f9fa">
 <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="26" height="60" rx="4" fill="#228be6"/><rect x="42" y="10" width="68" height="26" rx="4" fill="#dee2e6"/><rect x="42" y="42" width="32" height="28" rx="4" fill="#dee2e6"/><rect x="78" y="42" width="32" height="28" rx="4" fill="#adb5bd"/></svg>
 </template>
-<!-- PostHog: per-visitor analytics + session replay. Live site only. -->
+<!-- Who is visiting: Elliot's own devices are never counted. Bots and AI agents (automated browsers, cloud computers,
+     cloud-hosting networks) are kept out of GoatCounter and the visitor counts, and recorded in PostHog as their own
+     category (visitor_type 'agent', agent_kind), so the People page can list them separately. -->
 <script>
-if (location.hostname === 'elliothylton.github.io') {
+(function () {
+  const live = location.hostname === 'elliothylton.github.io';
+  // Known crawler, AI and link-preview user agents. GoatCounter also drops some of these itself.
+  const BOT_RE = /bot\b|bot\/|crawl|spider|slurp|scrap|headless|phantom|puppeteer|playwright|selenium|webdriver|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|GPTBot|ChatGPT|OAI-SearchBot|OpenAI|Claude|anthropic|Perplexity|Google-Extended|Google-InspectionTool|Bytespider|Amazonbot|Applebot|cohere|YouBot|Diffbot|DuckAssist|meta-externalagent|facebookexternalhit|LinkedInBot|Slackbot|Twitterbot|Discordbot|TelegramBot|WhatsApp|SkypeUriPreview|preview|python|curl|wget|go-http|node-fetch|axios|okhttp|java\//i;
+  // Networks that are only cloud servers or hosting, where AI agents and scrapers run. Microsoft and Google are left in
+  // on purpose: their corporate offices share those networks, and recruiters there matter more than the bots.
+  const CLOUD_RE = /amazon|aws\b|digitalocean|linode|hetzner|\bovh|vultr|choopa|constant company|contabo|scaleway|leaseweb|m247|datacamp|cdn77|alibaba|tencent|hostinger|hostwinds|psychz|quadranet|colocrossing|servers\.com|oracle cloud|google cloud|azure|hosting|datacenter|data center|\bvps\b|cloud server/i;
+  // Software graphics: headless browsers and cloud virtual machines have no real GPU. Real laptops and phones do.
+  const SOFT_GPU_RE = /swiftshader|llvmpipe|softpipe|lavapipe|basic render/i;
+  // A short name for the kind of agent, from its user agent when it says who it is.
+  const AGENT_NAMES = /GPTBot|ChatGPT-User|ChatGPT|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|Claude|PerplexityBot|Perplexity-User|Perplexity|Google-Extended|Google-InspectionTool|Bytespider|Amazonbot|Applebot|meta-externalagent|facebookexternalhit|LinkedInBot|Slackbot|Twitterbot|Discordbot|TelegramBot|WhatsApp|SkypeUriPreview|HeadlessChrome|Lighthouse|python[\w-]*|curl|wget|okhttp|axios|node-fetch|go-http-client/i;
+  function reason() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('notrack')) { localStorage.setItem('pfNoTrack', '1'); localStorage.setItem('skipgc', 't'); }
+      if (q.has('track')) { localStorage.removeItem('pfNoTrack'); localStorage.removeItem('skipgc'); }
+      if (localStorage.getItem('pfNoTrack') === '1') return 'owner';
+    } catch (e) {}
+    const n = navigator;
+    const ua = n.userAgent || '';
+    if (BOT_RE.test(ua)) { const m = ua.match(AGENT_NAMES); return 'agent:' + (m ? 'Bot: ' + m[0] : 'Other bot'); }
+    if (n.webdriver || window._phantom || window.callPhantom || window.__nightmare || window.Cypress || window.__playwright__binding__ || window.__pwInitScripts) return 'agent:Automated browser';
+    try { if (/^(Etc\/)?(UTC|GMT|Universal|Zulu)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '')) return 'agent:Cloud computer (UTC clock)'; } catch (e) {}
+    try {
+      const gl = document.createElement('canvas').getContext('webgl');
+      const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      if (ext && SOFT_GPU_RE.test(String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || ''))) return 'agent:Cloud computer (no graphics chip)';
+    } catch (e) {}
+    return '';
+  }
+  // City, region, country and network (company or ISP), looked up once per tab session and shared with gcGeo.
+  let netP = null;
+  window.pfNet = function () {
+    if (netP) return netP;
+    let cached = null; try { cached = JSON.parse(sessionStorage.getItem('pfNet') || 'null'); } catch (e) {}
+    if (cached) return (netP = Promise.resolve(cached));
+    netP = fetch('https://ipinfo.io/json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => ({ city: d.city, region: d.region, country: d.country, org: String(d.org || '').replace(/^AS\d+\s+/, '') }))
+      .catch(() => fetch('https://ipwho.is/').then((r) => r.json()).then((d) => (d && d.success !== false
+        ? { city: d.city, region: d.region, country: d.country_code, org: (d.connection && (d.connection.org || d.connection.isp)) || '' } : null)))
+      .catch(() => null)
+      .then((x) => { try { if (x) sessionStorage.setItem('pfNet', JSON.stringify(x)); } catch (e) {} return x; });
+    return netP;
+  };
+  const why = live ? reason() : 'not-live';
+  window.pfAgent = why.indexOf('agent:') === 0 ? why.slice(6) : '';
+  // 'human' (counted everywhere), 'agent' (PostHog only, marked as an agent) or 'skip' (Elliot, or not the live site).
+  // A network lookup that fails or takes over 2.5s still counts as human.
+  window.pfKind = (why === 'owner' || why === 'not-live') ? Promise.resolve('skip')
+    : window.pfAgent ? Promise.resolve('agent')
+    : Promise.race([window.pfNet(), new Promise((r) => setTimeout(() => r(null), 2500))])
+      .then((x) => { if (x && CLOUD_RE.test(x.org || '')) { window.pfAgent = 'Cloud network: ' + String(x.org).slice(0, 60); return 'agent'; } return 'human'; });
+  window.pfSkip = why;
+  window.pfGate = window.pfKind.then((k) => k === 'human');
+})();
+</script>
+<!-- PostHog: per-visitor analytics + session replay. Live site only, and only once the visit passes the check above. -->
+<script>
+window.pfKind.then(function (kind) {
+    if (kind === 'skip') return;
+    const agent = kind === 'agent';
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_oVzNjjZhDCAoTcMKYzWfynBdJxLMUE5Gp97P9fCcUnTS', {
         api_host: 'https://us.i.posthog.com',
         defaults: '2026-08-30',
         person_profiles: 'always',
         capture_pageview: false,
-        session_recording: { maskAllInputs: true }
+        session_recording: { maskAllInputs: true },
+        // Agents are let through PostHog's own bot filter so they can be listed as agents.
+        opt_out_useragent_filter: agent
     });
-}
+    if (agent) { posthog.register({ visitor_type: 'agent', agent_kind: window.pfAgent }); posthog.setPersonProperties({ visitor_type: 'agent', agent_kind: window.pfAgent }); }
+});
+// Runs a PostHog call once the visit is known to be a person or an agent (calls made before then wait for it).
+function phCall(fn) { window.pfKind.then(function (kind) { if (kind !== 'skip' && window.posthog && typeof window.posthog.capture === 'function') fn(window.posthog); }); }
 </script>
 <script data-goatcounter="https://elliothylton.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1726,7 +1793,7 @@ function gcCount(o) {
     if (window.goatcounter && typeof window.goatcounter.count === 'function') { window.goatcounter.count(o); }
     else if (tries++ < 40) { setTimeout(send, 250); }
   };
-  send();
+  (window.pfGate || Promise.resolve(false)).then((ok) => { if (ok) send(); });
 }
 function pageEnter() {
   if (typeof window === 'undefined') return;
@@ -1743,7 +1810,7 @@ function gcView(v) {
   const n = v.indexOf('project') === 0 ? parseInt(v.slice(7), 10) : 0;
   const title = v === 'home' ? 'Home' : v === 'resume' ? 'Resume' : ((CASES[n] && CASES[n].title) || ('Project ' + n));
   gcCount({ path: v === 'home' ? '/' : '/' + v, title: title });
-  if (window.posthog && typeof window.posthog.capture === 'function') posthog.capture('$pageview', { view: v, page_title: title });
+  phCall((ph) => ph.capture('$pageview', { view: v, page_title: title }));
 }
 function gcEvent(path, title) { gcCount({ path: path, title: title, event: true }); }
 // Time on page and scroll depth: one event per page visit, sent when the visitor leaves it.
@@ -1783,31 +1850,22 @@ const gcEngage = (() => {
 })();
 // City and network (company or ISP), looked up once per browser session.
 function gcGeo() {
-  if (typeof location === 'undefined' || location.hostname !== 'elliothylton.github.io') return;
-  // A tab that already looked up its network this session still passes it to PostHog (it may have loaded after the lookup).
-  try {
-    const prev = sessionStorage.getItem('gcWho');
-    if (prev && window.posthog && typeof window.posthog.register === 'function') {
-      const [net, place] = prev.split('|');
-      if (net && net !== 'Unknown network') { posthog.register({ network: net }); posthog.setPersonProperties({ network: net }); }
-      if (place) posthog.register({ visitor_city: place.split(',')[0].trim() });
-    }
-  } catch (e) {}
-  try { if (sessionStorage.getItem('gcGeo')) return; sessionStorage.setItem('gcGeo', '1'); } catch (e) { return; }
+  if (typeof location === 'undefined' || location.hostname !== 'elliothylton.github.io' || !window.pfNet) return;
   const clean = (x) => String(x || '').replace(/[\/\\?#]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
-  const send = (city, region, country, org) => {
-    if (city || country) gcEvent('geo/' + clean([city, region, country].filter(Boolean).join(', ')), 'Visitor city');
-    if (org) gcEvent('net/' + clean(org), 'Visitor network');
-    if (org && window.posthog && typeof window.posthog.register === 'function') { posthog.register({ network: clean(org) }); posthog.setPersonProperties({ network: clean(org) }); }
-    if (city && window.posthog && typeof window.posthog.register === 'function') posthog.register({ visitor_city: clean(city) });
-    try { sessionStorage.setItem('gcWho', (clean(org) || 'Unknown network').replace(/\|/g, ' ') + '|' + clean([city, region, country].filter(Boolean).join(', ')).replace(/\|/g, ' ')); } catch (e) {}
-  };
-  fetch('https://ipinfo.io/json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => send(d.city, d.region, d.country, String(d.org || '').replace(/^AS\d+\s+/, '')))
-    .catch(() => fetch('https://ipwho.is/').then((r) => r.json()).then((d) => {
-      if (d && d.success !== false) send(d.city, d.region, d.country_code, (d.connection && (d.connection.org || d.connection.isp)) || '');
-    }))
-    .catch(() => {});
+  // Every page load passes network and city to PostHog (it may have loaded after an earlier tab's lookup).
+  window.pfNet().then((d) => {
+    if (!d) return;
+    const org = clean(d.org), place = clean([d.city, d.region, d.country].filter(Boolean).join(', '));
+    try { sessionStorage.setItem('gcWho', (org || 'Unknown network').replace(/\|/g, ' ') + '|' + place.replace(/\|/g, ' ')); } catch (e) {}
+    phCall((ph) => {
+      if (org) { ph.register({ network: org }); ph.setPersonProperties({ network: org }); }
+      if (d.city) ph.register({ visitor_city: clean(d.city) });
+    });
+    // GoatCounter gets city and network once per browser session.
+    try { if (sessionStorage.getItem('gcGeo')) return; sessionStorage.setItem('gcGeo', '1'); } catch (e) { return; }
+    if (d.city || d.country) gcEvent('geo/' + place, 'Visitor city');
+    if (org) gcEvent('net/' + org, 'Visitor network');
+  });
 }
 const PW_HASH = '9f59d149377879c35b8f387c78d254e02f21be2babe8a2d631a2f91c14d4f9fc';
 const PH = 'Placeholder \u2014 ';
