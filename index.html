@@ -886,6 +886,20 @@ a:hover{color:var(--accent-hover)}
 </x-import>
 </div>
 </section>
+<sc-if value="{{ cs.hasConcept }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section car" data-car="1">
+<div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Where it started</span><h3 class="cs-h">{{ cs.conceptTitle }}</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
+<p class="cs-body">{{ cs.conceptIntro }}</p>
+<div class="car-track car-wide" role="region" aria-label="Original concept" tabindex="0" onClick="{{ openImage }}">
+<sc-for list="{{ cs.concept }}" as="s" hint-placeholder-count="5">
+<figure class="cs-fig">
+<img data-zoom="1" src="{{ s.src }}" loading="lazy" alt="{{ s.caption }}">
+<figcaption>{{ s.caption }}</figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{ cs.hasChallenges }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">The challenge</span><h3 class="cs-h">{{ cs.challengeTitle }}</h3></div>
@@ -1152,20 +1166,6 @@ a:hover{color:var(--accent-hover)}
 <div class="{{ cs.reflectCls }}">
 <sc-for list="{{ cs.reflection }}" as="d" hint-placeholder-count="3">
 <div class="cs-card"><h4 class="cs-card-h">{{ d.title }}</h4><p class="cs-card-p">{{ d.text }}</p></div>
-</sc-for>
-</div>
-</section>
-</sc-if>
-<sc-if value="{{ cs.hasConcept }}" hint-placeholder-val="{{ false }}">
-<section class="cs-section car" data-car="1">
-<div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Where it started</span><h3 class="cs-h">{{ cs.conceptTitle }}</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
-<p class="cs-body">{{ cs.conceptIntro }}</p>
-<div class="car-track car-wide" role="region" aria-label="Original concept" tabindex="0" onClick="{{ openImage }}">
-<sc-for list="{{ cs.concept }}" as="s" hint-placeholder-count="5">
-<figure class="cs-fig">
-<img data-zoom="1" src="{{ s.src }}" loading="lazy" alt="{{ s.caption }}">
-<figcaption>{{ s.caption }}</figcaption>
-</figure>
 </sc-for>
 </div>
 </section>
