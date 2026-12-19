@@ -272,7 +272,6 @@ a:hover{color:var(--accent-hover)}
 .dl-status{min-height:18px;margin:-4px 0 0;font-size:13px;color:var(--text-dimmed)}
 .dl-status[data-error="true"]{color:var(--mantine-color-red-7)}
 @media (max-width:820px){.dl-card{grid-template-columns:1fr;gap:20px}.dl-action{padding-left:0;border-left:none;padding-top:20px;border-top:1px solid var(--border-subtle,#e6e8ec)}}
-.pc-media[data-locked="true"] .pc-nav,.pc-media[data-locked="true"] .pc-count{display:none!important}
 .pc-tag.pc-lock{display:inline-flex;align-items:center;gap:5px}
 .pc-media{position:relative;height:232px;border-radius:10px;overflow:hidden;border:1px solid var(--border-default);background:#0b1430}
 .pc-track{display:flex;height:100%;transition:transform 360ms cubic-bezier(.2,.7,.2,1)}
@@ -288,14 +287,6 @@ a:hover{color:var(--accent-hover)}
 .pc-badge{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase}
 .pc-tags{position:absolute;left:16px;top:16px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;max-width:80%}
 .pc-tag{font-family:var(--mantine-font-family-display);font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.2px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.pc-nav{position:absolute;top:50%;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#14213d;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);cursor:pointer;opacity:0;transition:opacity 140ms ease,transform 140ms ease}
-.pc-prev{left:10px}.pc-prev svg{transform:rotate(180deg)}
-.pc-next{right:10px}
-.pc-nav:hover{transform:scale(1.08)}
-.pc-nav:focus-visible{opacity:1;outline:2px solid var(--accent);outline-offset:2px}
-.pc-count{position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 9px;border-radius:999px;background:rgba(7,14,35,.72);color:#fff;font-size:12px;font-weight:600;opacity:0;transition:opacity 140ms ease}
-.pc:hover .pc-nav,.pc:hover .pc-count,.pc:focus-within .pc-nav,.pc:focus-within .pc-count{opacity:1}
-@media (hover:none){.pc-nav,.pc-count{opacity:1}}
 .pc-title{font-family:var(--mantine-font-family-display);font-size:17px;font-weight:700;color:var(--text-heading)}
 .pc-sub{font-size:13px;line-height:1.45;color:var(--text-dimmed);margin-top:4px;text-wrap:pretty}
 .res-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
@@ -595,7 +586,7 @@ a:hover{color:var(--accent-hover)}
 </div>
 
 <div class="wide proj-head" style="grid-column:1 / -1">
-<div><h2>My latest work and more</h2><p>I created all the work below with stakeholder guidance. Hover over an image to browse the project’s screens, or click into the card for more details.</p></div>
+<div><h2>My latest work and more</h2><p>I created all the work below with stakeholder guidance. Click into a card for more details.</p></div>
 </div>
 <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
 <div class="pc" style="grid-column:span 4;min-width:0;display:grid;border-radius:10px;transition:box-shadow 100ms ease" style-hover="background:linear-gradient(-60deg,var(--mantine-color-blue-4),var(--mantine-color-blue-7));padding:2px;margin:-2px;box-shadow:var(--mantine-shadow-md)">
@@ -608,13 +599,7 @@ a:hover{color:var(--accent-hover)}
 <img class="pc-back" src="{{ p.back }}" alt="" loading="lazy">
 <img class="pc-front" src="{{ p.front }}" alt="{{ p.title }}">
 </div>
-<sc-for list="{{ p.shots }}" as="s" hint-placeholder-count="3">
-<div class="pc-slide"><img src="{{ s }}" alt="" loading="lazy"></div>
-</sc-for>
 </div>
-<button type="button" class="pc-nav pc-prev" aria-label="Previous image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<button type="button" class="pc-nav pc-next" aria-label="Next image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<span class="pc-count"><span class="pc-cur">1</span> / {{ p.count }}</span>
 </div>
 <div>
 <div class="pc-title">{{ p.title }}</div>
@@ -694,13 +679,7 @@ a:hover{color:var(--accent-hover)}
 <img class="pc-back" src="{{ p.back }}" alt="" loading="lazy">
 <img class="pc-front" src="{{ p.front }}" alt="{{ p.title }}">
 </div>
-<sc-for list="{{ p.shots }}" as="s" hint-placeholder-count="3">
-<div class="pc-slide"><img src="{{ s }}" alt="" loading="lazy"></div>
-</sc-for>
 </div>
-<button type="button" class="pc-nav pc-prev" aria-label="Previous image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<button type="button" class="pc-nav pc-next" aria-label="Next image"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button>
-<span class="pc-count"><span class="pc-cur">1</span> / {{ p.count }}</span>
 </div>
 <div>
 <div class="pc-title">{{ p.title }}</div>
@@ -907,20 +886,6 @@ a:hover{color:var(--accent-hover)}
 </x-import>
 </div>
 </section>
-<sc-if value="{{ cs.hasConcept }}" hint-placeholder-val="{{ false }}">
-<section class="cs-section car" data-car="1">
-<div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Where it started</span><h3 class="cs-h">{{ cs.conceptTitle }}</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
-<p class="cs-body">{{ cs.conceptIntro }}</p>
-<div class="car-track car-wide" role="region" aria-label="Original concept" tabindex="0" onClick="{{ openImage }}">
-<sc-for list="{{ cs.concept }}" as="s" hint-placeholder-count="5">
-<figure class="cs-fig">
-<img data-zoom="1" src="{{ s.src }}" loading="lazy" alt="{{ s.caption }}">
-<figcaption>{{ s.caption }}</figcaption>
-</figure>
-</sc-for>
-</div>
-</section>
-</sc-if>
 <sc-if value="{{ cs.hasChallenges }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section">
 <div class="cs-sec-head"><span class="cs-kicker">The challenge</span><h3 class="cs-h">{{ cs.challengeTitle }}</h3></div>
@@ -1187,6 +1152,20 @@ a:hover{color:var(--accent-hover)}
 <div class="{{ cs.reflectCls }}">
 <sc-for list="{{ cs.reflection }}" as="d" hint-placeholder-count="3">
 <div class="cs-card"><h4 class="cs-card-h">{{ d.title }}</h4><p class="cs-card-p">{{ d.text }}</p></div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ cs.hasConcept }}" hint-placeholder-val="{{ false }}">
+<section class="cs-section car" data-car="1">
+<div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Where it started</span><h3 class="cs-h">{{ cs.conceptTitle }}</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
+<p class="cs-body">{{ cs.conceptIntro }}</p>
+<div class="car-track car-wide" role="region" aria-label="Original concept" tabindex="0" onClick="{{ openImage }}">
+<sc-for list="{{ cs.concept }}" as="s" hint-placeholder-count="5">
+<figure class="cs-fig">
+<img data-zoom="1" src="{{ s.src }}" loading="lazy" alt="{{ s.caption }}">
+<figcaption>{{ s.caption }}</figcaption>
+</figure>
 </sc-for>
 </div>
 </section>
@@ -2219,19 +2198,6 @@ class Component extends DCLogic {
         if (v.paused && !v.dataset.started) { v.dataset.started = '1'; const p = v.play(); if (p && p.catch) p.catch(() => { delete v.dataset.started; }); }
       });
     };
-    this.onCardNav = (e) => {
-      const btn = e.target && e.target.closest && e.target.closest('.pc-nav');
-      if (!btn) return;
-      e.preventDefault(); e.stopPropagation();
-      const m = btn.closest('.pc-media'); if (!m) return;
-      const n = m.querySelectorAll('.pc-slide').length || 1;
-      let i = +(m.dataset.idx || 0);
-      i = (i + (btn.classList.contains('pc-next') ? 1 : -1) + n) % n;
-      m.dataset.idx = String(i);
-      const t = m.querySelector('.pc-track'); if (t) t.style.transform = 'translateX(' + (-100 * i) + '%)';
-      const c = m.querySelector('.pc-cur'); if (c) c.textContent = String(i + 1);
-    };
-    document.addEventListener('click', this.onCardNav, true);
     this.carSync = (t) => {
       const c = t && t.closest && t.closest('[data-car]'); if (!c) return;
       const max = t.scrollWidth - t.clientWidth - 2;
@@ -2267,7 +2233,6 @@ class Component extends DCLogic {
     document.removeEventListener('mouseover', this.onVidOver);
     document.removeEventListener('mouseout', this.onVidOut);
     if (this.vidObs) this.vidObs.disconnect();
-    document.removeEventListener('click', this.onCardNav, true);
     document.removeEventListener('scroll', this.onCarScroll, true);
     document.removeEventListener('click', this.onCarClick);
     window.removeEventListener('resize', this.carSyncAll);
@@ -2285,8 +2250,6 @@ class Component extends DCLogic {
       coverStyle: '--pc-grad:' + ((CARD_ART[n] || {}).grad || '#0b1430'),
       front: (CARD_ART[n] || {}).front || PROJECT_IMAGES[n - 1],
       back: (CARD_ART[n] || {}).back || PROJECT_IMAGES[n - 1],
-      shots: this.canView(n) ? ((CASES[n] && CASES[n].shots) || []).map((x) => x.src) : [],
-      count: this.canView(n) ? 1 + (((CASES[n] && CASES[n].shots) || []).length) : 1,
       locked: !this.canView(n),
       lockedAttr: this.canView(n) ? 'false' : 'true',
     };
