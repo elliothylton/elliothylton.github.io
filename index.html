@@ -539,6 +539,7 @@ a:hover{color:var(--accent-hover)}
 .theme-btn .i-sun{display:none}
 :root[data-mantine-color-scheme='dark'] .theme-btn .i-sun{display:block}
 :root[data-mantine-color-scheme='dark'] .theme-btn .i-moon{display:none}
+.theme-switching *{transition:none!important}
 .nav-acts{display:flex;align-items:center;gap:8px;flex:none}
 /* Dark mode */
 :root[data-mantine-color-scheme='dark']{--mantine-color-dimmed:#a3a3a3;--border-subtle:var(--mantine-color-dark-5);--accent:var(--mantine-color-blue-4);--accent-hover:var(--mantine-color-blue-3);--surface:var(--surface-card);--surface-muted:var(--surface-subtle)}
@@ -2335,7 +2336,12 @@ class Component extends DCLogic {
   canView(n) { return this.state.unlocked || OPEN_PROJECTS.indexOf(n) !== -1; }
 
   setTheme(t) {
-    document.documentElement.setAttribute('data-mantine-color-scheme', t);
+    // Hover transitions are paused while the colors change, so everything switches at the same moment.
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-mantine-color-scheme', t);
+    clearTimeout(this.themeT);
+    this.themeT = setTimeout(() => root.classList.remove('theme-switching'), 80);
     this.setState({ theme: t });
   }
 
