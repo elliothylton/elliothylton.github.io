@@ -183,6 +183,8 @@ button.row:hover .name{color:var(--accent)}
 .chip.ret{background:var(--green-soft);color:var(--green)}
 .chip.click{background:#f1f3f5;color:var(--body);font-weight:500}
 .chip.rage{background:var(--red-soft);color:var(--red)}
+.chip.job{background:var(--violet-soft);color:var(--g1);text-decoration:none;white-space:normal}
+.chip.job:hover{text-decoration:underline}
 .chip .t{font-weight:500;opacity:.75}
 .sess{display:flex;flex-direction:column;gap:10px}
 .ses{display:grid;grid-template-columns:190px 1fr auto;gap:14px;align-items:start;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fff}
@@ -262,7 +264,7 @@ button.row:hover .name{color:var(--accent)}
       <div class="sub" id="range-label">&nbsp;</div>
     </div>
     <div class="controls">
-      <nav class="nav" aria-label="Dashboard pages"><a href="./">Overview</a><a href="people.html" aria-current="page">People and replays</a></nav>
+      <nav class="nav" aria-label="Dashboard pages"><a href="./">Overview</a><a href="people.html" aria-current="page">People and replays</a><a href="links.html">Job links</a></nav>
       <div class="seg" role="group" aria-label="Date range">
         <button type="button" data-days="1">24 hours</button>
         <button type="button" data-days="7" aria-pressed="true">7 days</button>
@@ -318,6 +320,7 @@ button.row:hover .name{color:var(--accent)}
 </div>
 
 <script src="vendor/rrweb-player.min.js"></script>
+<script src="jobs.js"></script>
 <script>
 (function () {
   const HOST = 'https://us.posthog.com';
@@ -371,7 +374,7 @@ button.row:hover .name{color:var(--accent)}
   // ---- data
   async function loadAll() {
     const since = 'timestamp >= now() - INTERVAL ' + days + ' DAY';
-    const [who, sess, pages, ever, recList] = await Promise.all([
+    const [who, sess, pages, ever, recList, refs, saved] = await Promise.all([
       hogql(`SELECT toString(person_id) AS pid,
           coalesce(nullIf(argMaxIf(properties.$geoip_city_name, timestamp, notEmpty(toString(properties.$geoip_city_name))), ''), argMaxIf(properties.visitor_city, timestamp, notEmpty(toString(properties.visitor_city)))) AS city,
           argMaxIf(properties.$geoip_subdivision_1_name, timestamp, notEmpty(toString(properties.$geoip_subdivision_1_name))) AS region,
@@ -391,12 +394,18 @@ button.row:hover .name{color:var(--accent)}
       hogql(`SELECT toString(person_id) AS pid, min(timestamp) AS first_seen, count(DISTINCT properties.$session_id) AS all_visits
         FROM events WHERE person_id IN (SELECT person_id FROM events WHERE ${since}) GROUP BY pid LIMIT 2000`),
       ph('/session_recordings/?limit=300&date_from=-' + days + 'd').then((r) => r.json()).then((j) => j.results || []).catch(() => []),
+      // Which job links each person came through, and the job each link was made for.
+      hogql(`SELECT toString(person_id) AS pid, properties.job_ref AS ref, max(timestamp) AS last_seen
+        FROM events WHERE timestamp >= now() - INTERVAL 365 DAY AND notEmpty(toString(properties.job_ref)) GROUP BY pid, ref ORDER BY last_seen DESC LIMIT 5000`).catch(() => []),
+      hogql(pfJobs.SAVED_SQL).catch(() => []),
     ]);
+    const jobs = pfJobs.merge(saved);
     const by = new Map();
     who.forEach((w) => by.set(w.pid, Object.assign(w, { sessions: [], pages: [], views: 0, time: 0, last: toDate(w.last_seen) })));
     sess.forEach((s) => { const p = by.get(s.pid); if (!p) return; const a = toDate(s.s), b = toDate(s.e); p.sessions.push({ sid: s.sid, start: a, end: b, views: s.views }); p.views += s.views || 0; p.time += Math.max(0, (b - a) / 1000); });
     pages.forEach((x) => { const p = by.get(x.pid); if (p && x.view) p.pages.push({ view: x.view, title: x.title, n: x.n }); });
     ever.forEach((x) => { const p = by.get(x.pid); if (p) { p.first = toDate(x.first_seen); p.allVisits = x.all_visits; } });
+    refs.forEach((x) => { const p = by.get(x.pid); if (p) (p.jobs = p.jobs || []).push(jobs[x.ref] || { code: x.ref }); });
     recs = new Map(recList.map((r) => [r.id, r]));
     const out = [...by.values()].filter((p) => p.sessions.length);
     out.forEach((p) => {
@@ -429,7 +438,9 @@ button.row:hover .name{color:var(--accent)}
     t.appendChild(head);
     list.slice(0, lim).forEach((p) => {
       const tr = el('tr', 'pr' + (openPid === p.pid ? ' on' : '')); tr.tabIndex = 0; tr.setAttribute('aria-expanded', openPid === p.pid ? 'true' : 'false');
-      const w = el('td', 'who'); w.appendChild(el('b', null, whereText(p))); w.appendChild(el('small', null, p.agent ? p.agent + (p.network && p.agent.indexOf(p.network) < 0 ? ' · ' + p.network : '') : (p.network || 'Network not known'))); tr.appendChild(w);
+      const w = el('td', 'who'); w.appendChild(el('b', null, whereText(p))); w.appendChild(el('small', null, p.agent ? p.agent + (p.network && p.agent.indexOf(p.network) < 0 ? ' · ' + p.network : '') : (p.network || 'Network not known')));
+      if (p.jobs) { const jb = el('div', 'chips'); jb.style.marginTop = '6px'; p.jobs.forEach((j) => { const a = el('a', 'chip job', pfJobs.label(j)); a.href = 'links.html?job=' + encodeURIComponent(j.code); a.title = 'Opened the link you made for this job'; a.addEventListener('click', (e) => e.stopPropagation()); a.addEventListener('keydown', (e) => e.stopPropagation()); jb.appendChild(a); }); w.appendChild(jb); }
+      tr.appendChild(w);
       const d = el('td', 'dev hide-sm'); d.appendChild(document.createTextNode(devName(p.device))); d.appendChild(el('small', null, [p.browser, p.os].filter(Boolean).join(' on '))); tr.appendChild(d);
       tr.appendChild(el('td', 'hide-sm', refName(p.ref)));
       const pg = el('td'); const chips = el('div', 'chips');
@@ -657,6 +668,9 @@ button.row:hover .name{color:var(--accent)}
     $('pwgate').classList.add('hidden');
     if (!getKey() || !getPid()) { showGate(); return; }
     showApp(); refresh();
+    // The Job links page opens a visit's replay here with ?replay=<session id>.
+    const want = new URLSearchParams(location.search).get('replay');
+    if (want && /^[\w-]+$/.test(want)) { try { history.replaceState(null, '', location.pathname); } catch (e) {} openReplay(want); }
   }
   $('key-form').addEventListener('submit', (e) => {
     e.preventDefault();

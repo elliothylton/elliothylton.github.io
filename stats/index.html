@@ -211,7 +211,7 @@ button.row:hover .name{color:var(--accent)}
       <div class="sub" id="range-label">&nbsp;</div>
     </div>
     <div class="controls">
-      <nav class="nav" aria-label="Dashboard pages"><a href="./" aria-current="page">Overview</a><a href="people.html">People and replays</a></nav>
+      <nav class="nav" aria-label="Dashboard pages"><a href="./" aria-current="page">Overview</a><a href="people.html">People and replays</a><a href="links.html">Job links</a></nav>
       <div class="seg" role="group" aria-label="Date range">
         <button type="button" data-days="1" aria-pressed="true">Today</button>
         <button type="button" data-days="7">7 days</button>
@@ -236,6 +236,12 @@ button.row:hover .name{color:var(--accent)}
     <div class="card span12">
       <h2><span>Visitors over time <small id="chart-note"></small></span><span class="legend"><span><i></i>This period</span><span><i class="prev"></i>Previous period</span></span></h2>
       <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+    </div>
+
+    <div class="section-title">Job postings</div>
+    <div class="card span12 keep">
+      <h2><span>Which applications opened your portfolio</span><small><a href="links.html">Make a link or see all</a></small></h2>
+      <div id="jobs"></div>
     </div>
 
     <div class="section-title">Pages and actions</div>
@@ -303,6 +309,7 @@ button.row:hover .name{color:var(--accent)}
   <p class="sub" style="margin-top:18px">Visitors counts people: each device once a day, from the city lookup the site does once per visit, so someone who comes back on 3 days counts 3 times in a 7-day range. Page counts are separate, so one person who opens 4 pages is 1 visitor and 4 page views. Not counted: visits from localhost and the Claude preview, this device and any other device where you've opened these stats, and bots and AI agents (known bot names, automated browsers, cloud computers and cloud-hosting networks), which are listed on the People page under AI agents and bots instead. To stop counting a phone you never open the stats on, visit elliothylton.github.io/?notrack on it once. <span id="updated"></span></p>
 </div>
 
+<script src="jobs.js"></script>
 <script>
 (function () {
   const SITE = 'https://elliothylton.goatcounter.com';
@@ -600,6 +607,7 @@ button.row:hover .name{color:var(--accent)}
   async function load() {
     if (!getKey()) return; if (busy) { again = true; return; } again = false; busy = true; const my = ++gen;
     $('err').style.display = 'none'; document.body.classList.add('loading');
+    pfJobs.overview($('jobs'), days);
     const { start, end, s, e } = range(); const pr = range(true);
     const opts = { year: 'numeric', month: 'short', day: 'numeric' };
     $('range-label').textContent = days === 1 ? 'Today, ' + s.toLocaleDateString(undefined, opts) : s.toLocaleDateString(undefined, opts) + ' – ' + new Date(e - 1).toLocaleDateString(undefined, opts);

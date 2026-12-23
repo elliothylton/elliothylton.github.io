@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Job links · Elliot Hylton</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--border:#e3e6ea;--border-soft:#eef0f3;
+  --text:#14171c;--body:#3b414a;--dim:#6b7280;--faint:#9aa1ab;
+  --g1:#7048e8;--g2:#2f7fe6;--g3:#15aabf;
+  --grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));
+  --accent:#2f7fe6;--accent-soft:#eaf2fd;--green:#2b8a3e;--green-soft:#ebfbee;--red:#c92a2a;--red-soft:#fff5f5;--amber:#e67700;--amber-soft:#fff4e6;--violet-soft:#f3f0ff;
+  --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--body);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
+.topbar{height:4px;background:var(--grad)}
+header.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:36px;height:36px}
+h1{font-family:Outfit,Inter,sans-serif;font-size:28px;line-height:1.15;margin:0;color:var(--text);letter-spacing:-.3px}
+h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13px;margin-top:2px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--border);background:var(--card);border-radius:8px;font-size:13px;font-weight:600;color:var(--body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.primary{background:var(--grad);border:0;color:#fff;height:40px;padding:0 18px;font-size:14px}
+.btn.primary:hover{filter:brightness(1.05);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.card h2{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h2 small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint)}
+.section-title{grid-column:span 12;font-family:Outfit,Inter,sans-serif;font-size:18px;font-weight:700;color:var(--text);margin:14px 0 -4px}
+.kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px}
+.kpi .label{font-size:12px;font-weight:600;color:var(--dim)}
+.kpi .value{font-family:Outfit,Inter,sans-serif;font-size:34px;font-weight:700;color:var(--text);line-height:1.1;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .note{font-size:12px;color:var(--faint)}
+.kpi.hero .value .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+.empty{color:var(--faint);font-size:13px;padding:8px 2px;list-style:none}
+.loadingrow{color:var(--faint);font-size:12px;padding:4px 10px;list-style:none}
+.chips{gap:4px}
+.who .chip{font-weight:500}
+.vl-net{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 6px 3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.vl-net button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 4px}
+@media (max-width:700px){.who .hide-sm{display:none}}
+.visits{display:flex;flex-direction:column;gap:8px}
+.visit{display:grid;grid-template-columns:170px 1fr;gap:14px;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fbfcfd}
+.visit .when{font-weight:600;color:var(--text);font-size:13px}
+.visit .when small{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.visit .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--dim);margin-bottom:8px}
+.visit .meta b{color:var(--body);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.notice{border:1px dashed var(--border);border-radius:10px;padding:16px;color:var(--body);background:#fbfcfd;font-size:13px}
+.err{background:var(--red-soft);border:1px solid #ffc9c9;color:var(--red);border-radius:10px;padding:12px 14px;margin-bottom:16px;display:none}
+/* gates */
+.gate{max-width:460px;margin:10vh auto 0}
+.gate .card{padding:28px}
+.gate h1{font-size:24px;margin-bottom:6px}
+.gate p{margin:0 0 14px;color:var(--body)}
+.gate ol{margin:0 0 18px;padding-left:20px;color:var(--body)}
+.gate ol li{margin:4px 0}
+.gate label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.gate input{width:100%;height:42px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:12px}
+.gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.gate .fine{font-size:12px;color:var(--faint);margin-top:12px}
+.hidden{display:none!important}
+/* people page */
+.nav{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
+.nav a{font-size:13px;font-weight:600;color:var(--dim);padding:6px 12px;border-radius:6px;text-decoration:none}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.nav a:hover{color:var(--accent)}
+.ppl{width:100%;border-collapse:collapse;font-size:13px}
+.ppl th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:0 10px 8px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ppl td{padding:11px 10px;border-top:1px solid var(--border-soft);vertical-align:top}
+.ppl tr.pr{cursor:pointer}
+.ppl tr.pr:hover td{background:#f7f9fb}
+.ppl tr.pr.on td{background:var(--accent-soft)}
+.ppl tr.pr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ppl .n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--text);white-space:nowrap}
+.ppl .when{white-space:nowrap;color:var(--body)}
+.ppl .when small{display:block;color:var(--faint);font-size:12px}
+.ppl td.detail{background:#fbfcfd;padding:14px 16px 16px}
+.chip.ret{background:var(--green-soft);color:var(--green)}
+.sess{display:flex;flex-direction:column;gap:10px}
+.ses{display:grid;grid-template-columns:190px 1fr auto;gap:14px;align-items:start;border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;background:#fff}
+.ses .when{font-weight:600;color:var(--text);font-size:13px}
+.ses .when small{display:block;font-weight:400;color:var(--faint);font-size:12px;margin-top:1px}
+.ses .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ses .arrow{color:var(--faint);font-size:12px}
+.btn.play{color:var(--accent);border-color:#c9dcf7;background:var(--accent-soft)}
+.hidden{display:none!important}
+/* job links page */
+.kpi{grid-column:span 4}
+.make{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:14px}
+.make label{display:block;font-size:13px;font-weight:600;color:var(--text)}
+.make label small{font-weight:400;color:var(--dim)}
+.make input{display:block;width:100%;height:42px;margin-top:6px;border:1px solid #c3c9d2;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;font-weight:400;color:var(--text);background:#fff}
+.make input:focus-visible,.tag input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.make-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:16px}
+.make-foot .acts{display:flex;gap:8px}
+.make-foot .btn{height:40px}
+.tag{display:flex;align-items:center;min-width:0;font-size:14px;color:var(--dim)}
+.tag input{width:240px;height:36px;margin-left:4px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font:inherit;font-weight:600;color:var(--text);background:#fbfcfd}
+.made{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--green-soft);color:var(--text)}
+.made b{overflow-wrap:anywhere}
+.made small{display:block;color:var(--body);font-size:12px}
+.formerr{color:var(--red);font-size:13px;margin:12px 0 0}
+.ppl td small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.ppl .job b{color:var(--text);font-weight:600}
+.ppl .job .exp{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+.ppl .job .exp:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ppl .btn{height:30px;padding:0 10px;font-size:12px}
+.ppl .code{color:var(--dim);font-size:12px;overflow-wrap:break-word;margin-top:2px}
+.none{color:var(--dim)}
+.rowacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#links{overflow-x:auto}
+@media (max-width:900px){.make{grid-template-columns:1fr}}
+@media (max-width:760px){.ses{grid-template-columns:1fr}.ppl .hide-sm{display:none}}
+@media (max-width:640px){.ppl .when small{display:none}.ppl .when{white-space:normal}}
+@media (max-width:520px){.wrap{padding:20px 14px 40px}.grid{gap:12px}.kpi{padding:12px}.kpi .value{font-size:26px}.kpi .note{display:none}h1{font-size:24px}.card{padding:16px}.tag{flex-wrap:wrap}.tag input{width:100%;margin:4px 0 0}.ppl td,.ppl th{padding-left:4px;padding-right:4px}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div id="pwgate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>Portfolio <span>visitors</span></h1>
+    <p>This page is private. Enter the password to continue.</p>
+    <form id="pw-form" autocomplete="off">
+      <label for="pw-input">Password</label>
+      <input id="pw-input" type="password" autocomplete="current-password">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Continue</button>
+    </form>
+    <p id="pw-err" class="fine" style="color:var(--red);display:none">That password isn’t right.</p>
+  </div>
+</div>
+
+<div id="gate" class="wrap gate hidden">
+  <div class="card keep">
+    <div class="brand" style="margin-bottom:16px"><img src="../assets/favicon.svg" alt=""><div class="sub">elliothylton.github.io</div></div>
+    <h1>Job <span>links</span></h1>
+    <p>Connect PostHog to make links and see which job postings open your portfolio.</p>
+    <ol>
+      <li>In PostHog, open <b>Settings → Project → General</b> and copy the <b>Project ID</b> (a number).</li>
+      <li>Open <a href="https://us.posthog.com/settings/user-api-keys" target="_blank" rel="noopener">Settings → Personal API keys</a> and create a key. Limit it to this project and give it <b>Read</b> access to <b>Query</b>, <b>Person</b> and <b>Session recording</b> only.</li>
+      <li>Paste both below.</li>
+    </ol>
+    <form id="key-form" autocomplete="off">
+      <label for="pid-input">Project ID</label>
+      <input id="pid-input" inputmode="numeric" spellcheck="false" autocomplete="off">
+      <label for="key-input">Personal API key</label>
+      <input id="key-input" type="password" spellcheck="false" autocomplete="off">
+      <button class="btn primary" type="submit" style="width:100%;justify-content:center">Show job links</button>
+    </form>
+    <p id="gate-err" class="fine" style="color:var(--red);display:none"></p>
+    <p class="fine">Your key is saved only in this browser and is sent only to PostHog.</p>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="head">
+    <div>
+      <div class="brand"><img src="../assets/favicon.svg" alt=""><h1>Job <span>links</span></h1></div>
+      <div class="sub">See which job postings open your portfolio</div>
+    </div>
+    <div class="controls">
+      <nav class="nav" aria-label="Dashboard pages"><a href="./">Overview</a><a href="people.html">People and replays</a><a href="links.html" aria-current="page">Job links</a></nav>
+      <button class="btn" type="button" id="refresh">Refresh</button>
+      <button class="btn" type="button" id="signout" title="Forget the password and PostHog key on this browser">Sign out</button>
+    </div>
+  </header>
+
+  <div id="err" class="err" role="alert"></div>
+
+  <div class="grid" id="grid">
+    <div class="card span12">
+      <h2 id="make-title">New link</h2>
+      <form id="make" autocomplete="off">
+        <div class="make">
+          <label>Company<input id="f-company" maxlength="80" required></label>
+          <label>Job posting<input id="f-title" maxlength="140" placeholder="Senior Product Designer" required></label>
+          <label>Link to the posting <small>(optional)</small><input id="f-url" maxlength="1000" inputmode="url" placeholder="https://"></label>
+        </div>
+        <div class="make-foot">
+          <label class="tag"><span>elliothylton.github.io/?r=</span><input id="f-code" maxlength="60" spellcheck="false" autocapitalize="off" aria-label="Link ending"></label>
+          <div class="acts"><button class="btn hidden" type="button" id="cancel">Cancel</button><button class="btn primary" type="submit" id="submit">Create and copy link</button></div>
+        </div>
+        <p id="form-err" class="formerr hidden" role="alert"></p>
+      </form>
+      <div id="made" role="status"></div>
+    </div>
+
+    <div class="card kpi"><span class="label">Links</span><span class="value" id="k-links">–</span><span class="note">Jobs you’re tracking</span></div>
+    <div class="card kpi hero"><span class="label">Opened</span><span class="value"><span class="n" id="k-open">–</span></span><span class="note">Jobs with at least one visit</span></div>
+    <div class="card kpi"><span class="label">Not opened</span><span class="value" id="k-not">–</span><span class="note">No visits yet</span></div>
+
+    <div class="card span12">
+      <h2><span>Job postings</span><small>click a job for each visit and its replay</small></h2>
+      <div id="links"><div class="loadingrow">Loading…</div></div>
+      <div style="margin-top:10px;text-align:center"><button class="btn hidden" type="button" id="show-arch"></button></div>
+    </div>
+  </div>
+
+  <p class="sub" style="margin-top:18px">Visits from the last 12 months. A later visit from the same browser counts for the same job, even without the link. A forwarded link counts for the job you made it for. Your own devices and known bots aren’t counted. <span id="updated"></span></p>
+</div>
+
+<script src="jobs.js"></script>
+<script>
+(function () {
+  const HOST = 'https://us.posthog.com';
+  const KEY = 'phStatsKey', PID = 'phStatsProject';
+  const PAGE_NAMES = { home: 'Home', resume: 'Resume', project1: 'Microsoft Trainers Portal', project5: 'Mission: WinPossible', project6: 'Azure Partner Resources Explorer', project7: 'Lennox Remote', project8: 'Canvas Notes' };
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const fmt = (n) => (n == null || isNaN(n) ? '–' : Number(n).toLocaleString());
+  const dur = (sec) => { sec = Math.max(0, Math.round(sec || 0)); if (sec < 60) return sec + 's'; const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60; return h ? h + 'h ' + m + 'm' : m + 'm' + (r ? ' ' + String(r).padStart(2, '0') + 's' : ''); };
+  const toDate = (s) => { if (!s) return null; const t = String(s); return new Date(/Z$|[+-]\d\d:?\d\d$/.test(t) ? t : t.replace(' ', 'T') + 'Z'); };
+  const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const ago = (d) => { if (!d) return ''; const s = (Date.now() - d.getTime()) / 1000; if (s < 90) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; const n = Math.round(s / 86400); return n === 1 ? 'yesterday' : n + ' days ago'; };
+  const pageName = (v, title) => PAGE_NAMES[v] || title || (v ? v : 'Page');
+  const devName = (t) => ({ Desktop: 'Desktop', Mobile: 'Phone', Tablet: 'Tablet' }[t] || t || 'Unknown device');
+  const SITE = 'https://elliothylton.github.io/?r=';
+  // Public project token, the same one the portfolio sends visits with. It can add events but not read them.
+  const INGEST = 'https://us.i.posthog.com/i/v0/e/', TOKEN = 'phc_oVzNjjZhDCAoTcMKYzWfynBdJxLMUE5Gp97P9fCcUnTS';
+  const { slug, local, setLocal } = pfJobs;
+
+  function getKey() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function getPid() { try { return localStorage.getItem(PID) || ''; } catch (e) { return ''; } }
+  function setCreds(pid, k) { try { if (k) { localStorage.setItem(KEY, k); localStorage.setItem(PID, pid); } else { localStorage.removeItem(KEY); localStorage.removeItem(PID); } } catch (e) {} }
+
+  // ---- PostHog API
+  async function ph(path, init) {
+    let r;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try { r = await fetch(HOST + '/api/projects/' + encodeURIComponent(getPid()) + path, Object.assign({ headers: { Authorization: 'Bearer ' + getKey(), 'Content-Type': 'application/json' } }, init || {})); }
+      catch (netErr) {
+        if (attempt < 3) { await new Promise((res) => setTimeout(res, 800 * (attempt + 1))); continue; }
+        const e = new Error('This browser can’t reach PostHog. An ad blocker or privacy setting is probably blocking us.posthog.com. Allow it for this page and press Refresh.'); e.net = true; throw e;
+      }
+      if (r.status === 429 || r.status >= 502) { await new Promise((res) => setTimeout(res, 1500 * (attempt + 1))); continue; }
+      break;
+    }
+    if (r.status === 401) { const e = new Error('PostHog didn’t accept that key. Check it and try again.'); e.auth = true; throw e; }
+    if (r.status === 403) { let d = ''; try { d = (await r.json()).detail || ''; } catch (x) {} const e = new Error('That key can’t read this project' + (d ? ': ' + d : '') + '. Give it Read access to Query, Person and Session recording for this project.'); e.auth = true; throw e; }
+    if (r.status === 404) { const e = new Error('PostHog couldn’t find project ' + getPid() + '. Check the Project ID.'); e.auth = true; throw e; }
+    if (!r.ok) { let m = ''; try { const j = await r.json(); m = j.detail || j.error || ''; } catch (x) {} throw new Error(m || ('PostHog answered ' + r.status)); }
+    return r;
+  }
+  async function hogql(query, values) {
+    const r = await ph('/query/', { method: 'POST', body: JSON.stringify({ query: { kind: 'HogQLQuery', query, values: values || {} } }) });
+    const j = await r.json();
+    const cols = j.columns || [];
+    return (j.results || []).map((row) => Object.fromEntries(cols.map((c, i) => [c, row[i]])));
+  }
+
+  // ---- job details (how they are stored: see jobs.js)
+  let jobs = {}, visits = {}, loaded = false, openCode = null, editing = null, showArch = false, gen = 0;
+
+  async function send(j) {
+    const r = await fetch(INGEST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      api_key: TOKEN, event: 'job_link_saved', distinct_id: 'job-links',
+      properties: { code: j.code, company: j.company, job_title: j.title, job_url: j.url, archived: j.archived ? 'yes' : 'no', saved_at: String(j.saved), created_at: String(j.created), $process_person_profile: false, $geoip_disable: true } }) });
+    if (!r.ok) throw new Error('PostHog answered ' + r.status);
+  }
+  async function save(j) {
+    j.saved = Date.now(); j.created = j.created || j.saved; j.synced = false;
+    jobs[j.code] = j;
+    const m = local(); m[j.code] = j; setLocal(m);
+    render();
+    try { await send(j); return true; } catch (e) { return false; }
+  }
+  const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+  const COMMON = new Set('product designer design ux ui uxui experience user interface the a an of and or for in at to with remote hybrid'.split(' '));
+  function suggest(company, title) {
+    const words = slug(title).split('-').filter((w) => w && !COMMON.has(w)).slice(0, 3);
+    const base = slug([slug(company).slice(0, 30)].concat(words).join('-'));
+    return base ? free(base) : '';
+  }
+  function free(base) { const used = (c) => jobs[c] || visits[c]; if (!used(base)) return base; let n = 2; while (used(base + '-' + n)) n++; return base + '-' + n; }
+
+  // ---- data
+  async function loadAll() {
+    const since = 'timestamp >= now() - INTERVAL 365 DAY';
+    const [saved, sess, pages] = await Promise.all([
+      hogql(pfJobs.SAVED_SQL),
+      hogql(`SELECT properties.job_ref AS ref, properties.$session_id AS sid, toString(person_id) AS pid, min(timestamp) AS s, max(timestamp) AS e,
+          coalesce(nullIf(argMaxIf(properties.$geoip_city_name, timestamp, notEmpty(toString(properties.$geoip_city_name))), ''), argMaxIf(properties.visitor_city, timestamp, notEmpty(toString(properties.visitor_city)))) AS city,
+          argMaxIf(properties.network, timestamp, notEmpty(toString(properties.network))) AS network,
+          argMaxIf(properties.$device_type, timestamp, notEmpty(toString(properties.$device_type))) AS device,
+          argMaxIf(properties.agent_kind, timestamp, notEmpty(toString(properties.agent_kind))) AS agent
+        FROM events WHERE ${since} AND notEmpty(toString(properties.job_ref)) AND properties.$session_id IS NOT NULL GROUP BY ref, sid, pid ORDER BY s DESC LIMIT 10000`),
+      hogql(`SELECT properties.job_ref AS ref, properties.$session_id AS sid, properties.view AS view, any(properties.page_title) AS title, count() AS n, min(timestamp) AS first_seen
+        FROM events WHERE ${since} AND event = '$pageview' AND notEmpty(toString(properties.job_ref)) GROUP BY ref, sid, view ORDER BY first_seen LIMIT 10000`),
+    ]);
+    const merged = pfJobs.merge(saved);
+    // Anything PostHog still doesn't list two minutes after it was saved is sent again.
+    Object.values(merged).forEach((j) => { if (!j.synced && Date.now() - j.saved > 120000) send(j).catch(() => {}); });
+    const v = {}, byKey = new Map();
+    sess.forEach((x) => {
+      if (x.agent) return;
+      const o = { sid: x.sid, pid: x.pid, start: toDate(x.s), end: toDate(x.e), city: x.city, network: x.network, device: x.device, pages: [] };
+      (v[x.ref] = v[x.ref] || []).push(o); byKey.set(x.ref + '|' + x.sid, o);
+    });
+    pages.forEach((x) => { const o = byKey.get(x.ref + '|' + x.sid); if (o && x.view) o.pages.push(x); });
+    Object.values(v).forEach((l) => l.sort((a, b) => b.start - a.start));
+    return { merged, v };
+  }
+
+  // ---- render
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  function copyBtn(code) {
+    const b = el('button', 'btn', 'Copy link'); b.type = 'button';
+    b.addEventListener('click', async (e) => { e.stopPropagation(); const ok = await copy(SITE + code); b.textContent = ok ? 'Copied' : 'Couldn’t copy'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600); });
+    return b;
+  }
+  const secs = (l) => l.reduce((a, s) => a + Math.max(0, (s.end - s.start) / 1000), 0);
+  function chipsFor(list, max) {
+    const seen = new Map(); list.forEach((s) => s.pages.forEach((x) => { const k = pageName(x.view, x.title); seen.set(k, (seen.get(k) || 0) + Number(x.n || 0)); }));
+    const box = el('div', 'chips'); const all = [...seen.entries()].sort((a, b) => b[1] - a[1]);
+    all.slice(0, max).forEach(([k]) => box.appendChild(el('span', 'chip', k)));
+    if (all.length > max) box.appendChild(el('span', 'chip new', '+' + (all.length - max) + ' more'));
+    return box;
+  }
+  function render() {
+    // Tags typed by hand have visits but no details yet.
+    const all = Object.values(jobs).concat(Object.keys(visits).filter((c) => !jobs[c]).map((c) => ({ code: c, unknown: true })));
+    const act = all.filter((j) => !j.archived), arch = all.filter((j) => j.archived);
+    const seen = act.filter((j) => visits[j.code]);
+    $('k-links').textContent = fmt(act.length);
+    $('k-open').textContent = loaded ? fmt(seen.length) : '–';
+    $('k-not').textContent = loaded ? fmt(act.length - seen.length) : '–';
+    const sa = $('show-arch'); sa.classList.toggle('hidden', !arch.length); sa.textContent = (showArch ? 'Hide' : 'Show') + ' archived (' + arch.length + ')';
+    const box = $('links'); box.textContent = '';
+    const list = showArch ? act.concat(arch) : act;
+    if (!list.length) { box.appendChild(el('div', 'notice', loaded ? 'No links yet. Add a company and job posting above to make the first one.' : 'Loading…')); return; }
+    const when = (j) => (visits[j.code] ? visits[j.code][0].start.getTime() : 0);
+    list.sort((a, b) => (!!a.archived - !!b.archived) || when(b) - when(a) || (b.created || 0) - (a.created || 0));
+    const t = el('table', 'ppl'), head = el('tr');
+    [['Job'], ['Opened'], ['Pages they viewed', 'hide-sm'], ['Time', 'hide-sm'], ['Last visit'], ['']].forEach(([h, c]) => head.appendChild(el('th', c || null, h)));
+    t.appendChild(head);
+    list.forEach((j) => {
+      const vs = visits[j.code] || [], on = openCode === j.code;
+      const tr = el('tr', 'pr' + (on ? ' on' : ''));
+      const jc = el('td', 'job'), x = el('button', 'exp'); x.type = 'button'; x.setAttribute('aria-expanded', String(on)); x.dataset.code = j.code;
+      x.appendChild(el('b', null, j.unknown ? 'No details yet' : j.company)); if (j.archived) { x.appendChild(document.createTextNode(' ')); x.appendChild(el('span', 'chip new', 'Archived')); }
+      if (j.title) x.appendChild(el('small', null, j.title));
+      jc.appendChild(x); jc.appendChild(el('div', 'code', '?r=' + j.code)); tr.appendChild(jc);
+      const oc = el('td', 'n');
+      if (vs.length) { const n = new Set(vs.map((s) => s.pid)).size; oc.appendChild(el('span', 'chip ret', n + (n === 1 ? ' person' : ' people'))); oc.appendChild(el('small', null, vs.length + (vs.length === 1 ? ' visit' : ' visits'))); }
+      else oc.appendChild(el('span', 'none', loaded ? 'Not yet' : '…'));
+      tr.appendChild(oc);
+      const pc = el('td', 'hide-sm'); pc.appendChild(chipsFor(vs, 4)); tr.appendChild(pc);
+      tr.appendChild(el('td', 'n hide-sm', vs.length ? dur(secs(vs)) : ''));
+      const lc = el('td', 'when'); if (vs.length) { lc.appendChild(document.createTextNode(ago(vs[0].start))); lc.appendChild(el('small', null, dayFmt.format(vs[0].start) + ', ' + timeFmt.format(vs[0].start))); } tr.appendChild(lc);
+      const cc = el('td'); cc.appendChild(copyBtn(j.code)); tr.appendChild(cc);
+      tr.addEventListener('click', () => { openCode = on ? null : j.code; render(); const b = [...document.querySelectorAll('.exp')].find((q) => q.dataset.code === j.code); if (b) b.focus({ preventScroll: true }); });
+      t.appendChild(tr);
+      if (on) { const dr = el('tr'), dc = el('td', 'detail'); dc.colSpan = 6; dr.appendChild(dc); t.appendChild(dr); detail(j, vs, dc); }
+    });
+    box.appendChild(t);
+  }
+  function detail(j, vs, box) {
+    const acts = el('div', 'rowacts');
+    const act = (label, fn) => { const b = el('button', 'btn', label); b.type = 'button'; b.addEventListener('click', fn); acts.appendChild(b); };
+    if (safeUrl(j.url)) { const a = el('a', 'btn', 'Open job posting ↗'); a.href = safeUrl(j.url); a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.appendChild(a); }
+    act(j.unknown ? 'Add company and job' : 'Edit details', () => edit(j));
+    if (!j.unknown) act(j.archived ? 'Move back to list' : 'Archive', async () => { openCode = null; const ok = await save(Object.assign({}, j, { archived: !j.archived })); if (!ok) note(j.code, false, 'Change'); });
+    box.appendChild(acts);
+    const list = el('div', 'sess'); box.appendChild(list);
+    if (!vs.length) list.appendChild(el('div', 'empty', 'Nobody has opened this link yet.'));
+    vs.forEach((s) => {
+      const c = el('div', 'ses'), w = el('div', 'when', dayFmt.format(s.start) + ', ' + timeFmt.format(s.start));
+      w.appendChild(el('small', null, dur((s.end - s.start) / 1000) + ' · ' + devName(s.device))); c.appendChild(w);
+      const mid = el('div'); mid.appendChild(chipsFor([s], 12)); mid.appendChild(el('small', null, [s.city, s.network].filter(Boolean).join(' · ') || 'Location not known')); c.appendChild(mid);
+      const a = el('a', 'btn play', 'Watch replay'); a.href = 'people.html?replay=' + encodeURIComponent(s.sid); c.appendChild(a);
+      list.appendChild(c);
+    });
+  }
+
+  // ---- form
+  let codeTouched = false;
+  const formErr = (m) => { $('form-err').textContent = m || ''; $('form-err').classList.toggle('hidden', !m); };
+  function autoCode() { if (!codeTouched && !editing) $('f-code').value = suggest($('f-company').value, $('f-title').value); }
+  function resetForm() {
+    editing = null; codeTouched = false; $('make').reset(); formErr('');
+    $('f-code').readOnly = false; $('make-title').textContent = 'New link'; $('submit').textContent = 'Create and copy link'; $('cancel').classList.add('hidden');
+  }
+  function edit(j) {
+    resetForm(); editing = j; $('made').textContent = '';
+    $('f-company').value = j.company || ''; $('f-title').value = j.title || ''; $('f-url').value = j.url || ''; $('f-code').value = j.code; $('f-code').readOnly = true;
+    $('make-title').textContent = 'Edit link details'; $('submit').textContent = 'Save details'; $('cancel').classList.remove('hidden');
+    $('make').scrollIntoView({ block: 'center' }); $('f-company').focus({ preventScroll: true });
+  }
+  function note(code, ok, what, copied) {
+    const box = $('made'); box.textContent = ''; const m = el('div', 'made'), l = el('div');
+    l.appendChild(el('b', null, SITE + code));
+    l.appendChild(el('small', null, what + (copied ? ' and copied.' : '.') + (ok ? '' : ' It’s only on this browser for now because PostHog couldn’t be reached. An ad blocker may be blocking us.i.posthog.com. This page will try again the next time you open it.')));
+    m.appendChild(l); m.appendChild(copyBtn(code)); box.appendChild(m);
+  }
+  ['f-company', 'f-title'].forEach((id) => $(id).addEventListener('input', autoCode));
+  $('f-code').addEventListener('input', () => { codeTouched = !!$('f-code').value; });
+  $('f-code').addEventListener('blur', () => { $('f-code').value = slug($('f-code').value); autoCode(); });
+  $('cancel').addEventListener('click', resetForm);
+  $('make').addEventListener('submit', async (e) => {
+    e.preventDefault(); formErr(''); $('made').textContent = '';
+    const company = $('f-company').value.trim(), title = $('f-title').value.trim();
+    let url = $('f-url').value.trim(); if (url && !/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url;
+    if (!company || !title) { formErr('Add the company and the job posting.'); return; }
+    if (url && !safeUrl(url)) { formErr('That posting link doesn’t look right. It should start with https://'); return; }
+    const was = editing, code = was ? was.code : slug($('f-code').value) || suggest(company, title);
+    if (!code) { formErr('Type a link ending using letters or numbers.'); return; }
+    if (!was && (jobs[code] || visits[code])) { formErr('You already have a link ending in “' + code + '”. Try “' + free(code) + '”.'); return; }
+    const copied = was ? false : await copy(SITE + code);
+    resetForm(); openCode = null;
+    const ok = await save({ code, company, title, url: safeUrl(url), archived: !!(was && was.archived), created: was && was.created });
+    note(code, ok, was ? 'Details saved' : 'Link created', copied);
+  });
+  $('show-arch').addEventListener('click', () => { showArch = !showArch; render(); });
+
+  // ---- flow
+  function showGate(msg) {
+    $('app').classList.add('hidden'); $('gate').classList.remove('hidden');
+    $('pid-input').value = getPid();
+    const ge = $('gate-err'); ge.textContent = msg || ''; ge.style.display = msg ? 'block' : 'none';
+    setTimeout(() => (getPid() ? $('key-input') : $('pid-input')).focus(), 0);
+  }
+  async function refresh() {
+    const my = ++gen; $('err').style.display = 'none';
+    try {
+      const d = await loadAll(); if (my !== gen) return;
+      // Keep anything saved while this was loading.
+      Object.values(local()).forEach((j) => { if (!d.merged[j.code] || j.saved > d.merged[j.code].saved) d.merged[j.code] = j; });
+      jobs = d.merged; visits = d.v; loaded = true; setLocal(jobs);
+      // Other stats pages link to one job with ?job=<tag>.
+      const want = pfJobs.slug(new URLSearchParams(location.search).get('job'));
+      if (want) { try { history.replaceState(null, '', location.pathname); } catch (e) {} openCode = want; if (jobs[want] && jobs[want].archived) showArch = true; }
+      render();
+      if (want) { const b = [...document.querySelectorAll('.exp')].find((q) => q.dataset.code === want); if (b) b.scrollIntoView({ block: 'center' }); }
+      autoCode();
+      $('updated').textContent = 'Updated ' + timeFmt.format(new Date()) + '.';
+    } catch (e) {
+      if (my !== gen) return;
+      if (e.auth) { try { localStorage.removeItem(KEY); } catch (x) {} showGate(e.message); return; }
+      $('err').textContent = e.message; $('err').style.display = 'block';
+    }
+  }
+  function start() {
+    markOwner(); $('pwgate').classList.add('hidden');
+    if (!getKey() || !getPid()) { showGate(); return; }
+    $('gate').classList.add('hidden'); $('app').classList.remove('hidden');
+    jobs = local(); render(); refresh();
+  }
+  $('key-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const pid = $('pid-input').value.trim(), k = $('key-input').value.trim();
+    if (!/^\d+$/.test(pid)) { showGate('The Project ID is a number, shown in PostHog under Settings → Project → General.'); return; }
+    if (!k) { showGate('Paste your personal API key.'); return; }
+    setCreds(pid, k); $('key-input').value = ''; start();
+  });
+  $('refresh').addEventListener('click', refresh);
+
+  // ---- password gate (shared with the Overview page)
+  const PW_SALT = 'a13b397e6f291021fc7ab909713a8d15';
+  const PW_HASH = '33360e62d5c5cf4d750673a015daa6072fdf5ddeea5cf41e0cffa14d5e300ae6';
+  const PW_OK = 'statsPwOk';
+  async function pwHash(v) {
+    const enc = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', enc.encode(v), 'PBKDF2', false, ['deriveBits']);
+    const salt = new Uint8Array(PW_SALT.match(/../g).map((x) => parseInt(x, 16)));
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 250000 }, base, 256);
+    return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  function pwPassed() { try { return localStorage.getItem(PW_OK) === PW_HASH.slice(0, 16); } catch (e) { return false; } }
+  // A device that has unlocked the stats is Elliot's, so the portfolio stops counting its visits (same site, same storage).
+  function markOwner() { try { localStorage.setItem('pfNoTrack', '1'); localStorage.setItem('skipgc', 't'); } catch (e) {} }
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let ok = false;
+    try { ok = (await pwHash($('pw-input').value)) === PW_HASH; } catch (err) { ok = false; }
+    if (!ok) { $('pw-err').style.display = 'block'; $('pw-input').select(); return; }
+    try { localStorage.setItem(PW_OK, PW_HASH.slice(0, 16)); } catch (err) {} markOwner();
+    $('pw-input').value = '';
+    start();
+  });
+  $('signout').addEventListener('click', () => {
+    // Jobs already in PostHog are forgotten here too; any that never reached it are kept so they aren't lost.
+    setLocal(Object.fromEntries(Object.entries(local()).filter(([, j]) => !j.synced)));
+    setCreds('', ''); try { localStorage.removeItem(PW_OK); } catch (e) {}
+    jobs = {}; visits = {}; loaded = false; openCode = null; resetForm(); $('made').textContent = '';
+    $('app').classList.add('hidden'); $('gate').classList.add('hidden'); $('pw-err').style.display = 'none'; $('pwgate').classList.remove('hidden');
+  });
+  if (pwPassed()) start(); else { $('pwgate').classList.remove('hidden'); setTimeout(() => $('pw-input').focus(), 0); }
+})();
+</script>
+</body>
+</html>

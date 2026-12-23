@@ -100,6 +100,13 @@ window.pfKind.then(function (kind) {
 });
 // Runs a PostHog call once the visit is known to be a person or an agent (calls made before then wait for it).
 function phCall(fn) { window.pfKind.then(function (kind) { if (kind !== 'skip' && window.posthog && typeof window.posthog.capture === 'function') fn(window.posthog); }); }
+// Job links: elliothylton.github.io/?r=<tag> says which application the visit came from. The tag stays with this
+// browser, so a later visit without it still counts for the same job. Links are made and read at /stats/links.html.
+(function () {
+  let ref = '';
+  try { ref = (new URLSearchParams(location.search).get('r') || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, ''); } catch (e) {}
+  if (ref) phCall(function (ph) { ph.register({ job_ref: ref }); ph.capture('job_link_opened', { job_ref: ref }); });
+})();
 </script>
 <script data-goatcounter="https://elliothylton.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 </head>
