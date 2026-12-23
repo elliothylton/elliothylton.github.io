@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Light or dark, set before the first paint: the visitor's saved choice, otherwise their device's setting. -->
+<script>
+(function () {
+  let t = ''; try { t = localStorage.getItem('pfTheme') || ''; } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-mantine-color-scheme', t);
+})();
+</script>
+<style>html[data-mantine-color-scheme='dark']{background:#1f1f1f;color-scheme:dark}</style>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Elliot Hylton · AI-first Product Designer (UX/UI)</title>
 <meta name="description" content="Elliot Hylton is an AI-first Product Designer (UX/UI) in Seattle and Los Angeles with 11+ years designing complex web, Windows and iOS applications, design systems and working prototypes.">
@@ -203,7 +212,7 @@ a:hover{color:var(--accent-hover)}
 .tool-tile[data-duo="true"]{flex-direction:column;gap:9px;padding:10px 20px}
 .tool-tile[data-duo="true"] img{width:auto;max-width:100%;height:28px}
 .tool-tile[data-duo="true"] .co-logo2{height:10.4px}
-.co-duo-sep{display:block;width:12px;height:12px;background:linear-gradient(var(--text-dimmed),var(--text-dimmed)) center/12px 2px no-repeat,linear-gradient(var(--text-dimmed),var(--text-dimmed)) center/2px 12px no-repeat;opacity:.7;transform:translateY(-1px)}
+.co-duo-sep{flex:none;display:block;width:12px;height:12px;background:linear-gradient(var(--text-dimmed),var(--text-dimmed)) center/12px 2px no-repeat,linear-gradient(var(--text-dimmed),var(--text-dimmed)) center/2px 12px no-repeat;opacity:.7;transform:translateY(-1px)}
 .co-tile{display:flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:10px;min-height:72px;box-sizing:border-box;background:var(--surface-card);border:1px solid var(--border-default)}
 .co-tile img{display:block;width:100%;max-width:140px;height:30px;object-fit:contain}
 .loc-map{position:relative;flex:1;min-height:180px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,var(--surface-subtle),var(--surface-card));border:1px solid var(--border-default)}
@@ -298,7 +307,7 @@ a:hover{color:var(--accent-hover)}
 .pc-sub{font-size:13px;line-height:1.45;color:var(--text-dimmed);margin-top:4px;text-wrap:pretty}
 .res-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
 .res-bottom>*{display:grid}
-@media (max-width:600px){.shell main{padding:20px 16px!important}.hc{min-height:0}.co-grid{grid-auto-rows:72px}.loc-map{min-height:220px;flex:none}.res-main .eds-paper{padding:20px!important}.role-badge{display:none!important}}
+@media (max-width:600px){.shell main{padding:20px 16px!important}.hc{min-height:0}.co-grid{grid-auto-rows:72px}.loc-map{min-height:220px;flex:none}.res-main .eds-paper{padding:20px!important}.role-badge{display:none!important}.tool-tile[data-duo="true"]{gap:5px;padding:6px 14px}.tool-tile[data-duo="true"] img:not(.co-logo2){height:22px}}
 @media (max-width:820px){.res-bottom{grid-template-columns:1fr}.res-link{display:inline-flex;align-items:center;min-height:40px}}
 .cs-brief{display:flex;flex-direction:column;gap:14px}
 .cs-brief-intro{margin:0;font-size:15px;line-height:1.5;color:var(--text-dimmed)}
@@ -483,7 +492,7 @@ a:hover{color:var(--accent-hover)}
 .car-btn:hover:not(:disabled){transform:scale(1.06);box-shadow:0 10px 22px -10px rgba(20,40,90,.55)}
 .car-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .car-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
-.car-prev svg{transform:rotate(180deg)}
+.car-prev svg,.car-prev .eds-icon{transform:rotate(180deg)}
 .car-track{--bleed:32px;display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;margin:0 calc(-1 * var(--bleed)) 0 0;padding:6px var(--bleed) 14px 0;scrollbar-width:thin;scrollbar-color:var(--border-default,#d0d5dd) transparent;outline:none}
 .car-track:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .car-track::-webkit-scrollbar{height:6px}.car-track::-webkit-scrollbar-thumb{background:var(--border-default,#d0d5dd);border-radius:6px}.car-track::-webkit-scrollbar-track{background:transparent}
@@ -524,6 +533,32 @@ a:hover{color:var(--accent-hover)}
 @media (max-width:1150px){.cols{grid-template-columns:1fr!important}}
 .nav-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nav-body{display:flex;flex-direction:column;flex:1}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:0;border-radius:8px;border:1px solid var(--border-default);background:var(--surface-card);color:var(--text-nav);cursor:pointer;transition:background-color 100ms ease,color 100ms ease}
+.theme-btn:hover{background:var(--surface-hover);color:var(--text-heading)}
+.theme-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme-btn .i-sun{display:none}
+:root[data-mantine-color-scheme='dark'] .theme-btn .i-sun{display:block}
+:root[data-mantine-color-scheme='dark'] .theme-btn .i-moon{display:none}
+.nav-acts{display:flex;align-items:center;gap:8px;flex:none}
+/* Dark mode */
+:root[data-mantine-color-scheme='dark']{--mantine-color-dimmed:#a3a3a3;--border-subtle:var(--mantine-color-dark-5);--accent:var(--mantine-color-blue-4);--accent-hover:var(--mantine-color-blue-3);--surface:var(--surface-card);--surface-muted:var(--surface-subtle)}
+:root[data-mantine-color-scheme='dark'] .sk{--sk-grad:linear-gradient(-60deg,var(--mantine-color-cyan-4),var(--mantine-color-blue-4),var(--mantine-color-violet-4),var(--mantine-color-blue-4),var(--mantine-color-cyan-4))}
+:root[data-mantine-color-scheme='dark'] .cs-stat-value,:root[data-mantine-color-scheme='dark'] .cs-kicker{background-image:linear-gradient(-60deg,var(--mantine-color-cyan-4),var(--mantine-color-blue-4),var(--mantine-color-violet-4))}
+:root[data-mantine-color-scheme='dark'] .dl-desc{color:var(--text-dimmed)}
+:root[data-mantine-color-scheme='dark'] .dl-tag.wip{background:#4a3000;color:#ffd591}
+:root[data-mantine-color-scheme='dark'] .lock-sub a,:root[data-mantine-color-scheme='dark'] .cs-post-cta,:root[data-mantine-color-scheme='dark'] .cs-post-src svg,:root[data-mantine-color-scheme='dark'] .dl-note svg,:root[data-mantine-color-scheme='dark'] .rs-chip .eds-icon,:root[data-mantine-color-scheme='dark'] .ff-arrow{color:var(--mantine-color-blue-4)}
+:root[data-mantine-color-scheme='dark'] .cs-dl-top:hover{color:var(--mantine-color-blue-3)}
+:root[data-mantine-color-scheme='dark'] .lock-error,:root[data-mantine-color-scheme='dark'] .dl-status[data-error="true"],:root[data-mantine-color-scheme='dark'] .fn-row.is-max .fn-drop,:root[data-mantine-color-scheme='dark'] .fn-row.is-max .fn-label::after{color:var(--mantine-color-red-4)}
+:root[data-mantine-color-scheme='dark'] .tool-tile img{filter:brightness(0) invert(1)}
+:root[data-mantine-color-scheme='dark'] .tool-tile img[src*="/dark/"]{filter:none}
+:root[data-mantine-color-scheme='dark'] .tool-tile img[src$="cursor.svg"],:root[data-mantine-color-scheme='dark'] .tool-tile img[data-tint]{filter:invert(1) hue-rotate(180deg)}
+:root[data-mantine-color-scheme='dark'] .cs-check .eds-icon,:root[data-mantine-color-scheme='dark'] .cs-check{color:var(--mantine-color-blue-2)}
+:root[data-mantine-color-scheme='dark'] .res-preview::after{display:none}
+:root[data-mantine-color-scheme='dark'] .cs-ps-problem{background:#2e1f1f;border-color:#5a2d2d}
+:root[data-mantine-color-scheme='dark'] .cs-ps-solution{background:#1b2733;border-color:#24476a}
+:root[data-mantine-color-scheme='dark'] .car-btn{background:var(--mantine-color-dark-6)}
+:root[data-mantine-color-scheme='dark'] .px-zone .car-btn{background:#2f6bff}
+:root[data-mantine-color-scheme='dark'] .cs-wip{background:#3a2f0b;border-color:#7a5f10;color:#ffe8a3}
 .nav-menu-btn{display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border-default);background:var(--surface-card);color:var(--text-heading);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .nav-menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nav-burger{display:inline-flex;flex-direction:column;gap:3px;width:16px}
@@ -546,7 +581,10 @@ a:hover{color:var(--accent-hover)}
 <span style="display:block;font-family:var(--mantine-font-family-display);font-weight:700;font-size:20px;letter-spacing:-0.4px;color:var(--text-heading)">Elliot <span style="color:var(--text-dimmed);font-weight:500">Hylton</span></span>
 <span style="display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;color:var(--text-dimmed)">Product designer</span>
 </a>
+<div class="nav-acts">
+<button type="button" class="theme-btn" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" onClick="{{ toggleTheme }}"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg></button>
 <button type="button" class="nav-menu-btn" aria-expanded="{{ menuOpenAttr }}" aria-controls="nav-body" onClick="{{ toggleMenu }}"><span class="nav-burger" aria-hidden="true"><i></i><i></i><i></i></span><span>{{ menuLabel }}</span></button>
+</div>
 </div>
 <div id="nav-body" class="nav-body" data-open="{{ menuOpenAttr }}">
 <div style="flex:1;display:flex;flex-direction:column;gap:2px">
@@ -642,7 +680,7 @@ a:hover{color:var(--accent-hover)}
 <div class="hc-head"><span class="hc-label">Companies I have worked with</span></div>
 <div class="co-grid">
 <sc-for list="{{ companies }}" as="c" hint-placeholder-count="4">
-<button type="button" class="tool-tile" data-duo="{{ c.duo }}" aria-label="{{ c.name }}" aria-expanded="{{ c.expanded }}" onClick="{{ c.onClick }}"><img src="{{ c.logo }}" alt="" aria-hidden="true"><sc-if value="{{ c.hasLogo2 }}" hint-placeholder-val="{{ false }}"><span class="co-duo-sep" aria-hidden="true"></span><img class="co-logo2" src="{{ c.logo2 }}" alt="" aria-hidden="true"></sc-if></button>
+<button type="button" class="tool-tile" data-duo="{{ c.duo }}" aria-label="{{ c.name }}" aria-expanded="{{ c.expanded }}" onClick="{{ c.onClick }}"><img src="{{ c.logo }}" data-tint="{{ c.tint }}" alt="" aria-hidden="true"><sc-if value="{{ c.hasLogo2 }}" hint-placeholder-val="{{ false }}"><span class="co-duo-sep" aria-hidden="true"></span><img class="co-logo2" src="{{ c.logo2 }}" alt="" aria-hidden="true"></sc-if></button>
 </sc-for>
 </div>
 <sc-if value="{{ hasCompanyBlurb }}" hint-placeholder-val="{{ false }}">
@@ -1878,6 +1916,9 @@ function gcGeo() {
 const PW_HASH = '9f59d149377879c35b8f387c78d254e02f21be2babe8a2d631a2f91c14d4f9fc';
 const PH = 'Placeholder \u2014 ';
 
+// Dark mode versions of the logos that mix brand colors with dark lettering. The rest are recolored in CSS.
+const DARK_LOGOS = { Claude: 'claude', Figma: 'figma', Microsoft: 'microsoft', 'Hexagon + Skanska': 'hexagon' };
+const themedLogo = (x, theme) => (theme === 'dark' && DARK_LOGOS[x.name] ? 'assets/logos/dark/' + DARK_LOGOS[x.name] + '.svg' : x.logo);
 const TOOLS = [
   { name: 'Claude', logo: 'assets/tools/claude.svg', blurb: 'I use Claude and Claude Code to design and build client applications as fully working code, so very little development is needed after handoff.' },
   { name: 'ChatGPT', logo: 'assets/tools/chatgpt.svg', blurb: 'I mainly use ChatGPT and Codex for conversations, copywriting and email help, and for building personal applications.' },
@@ -2000,7 +2041,7 @@ const NAV = [
 const VIEWS = ['home', 'resume', 'project1', 'project5', 'project6', 'project7', 'project8'];
 
 class Component extends DCLogic {
-  state = { view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', dlModal: false, unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '', dlStatus: '', dlError: false };
+  state = { theme: document.documentElement.getAttribute('data-mantine-color-scheme') || 'light', view: 'home', skill: 0, company: -1, tool: -1, city: '', menuOpen: false, lightbox: '', dlModal: false, unlocked: (() => { try { return localStorage.getItem('pfAccess') === '1'; } catch (e) { return false; } })(), pwError: '', dlStatus: '', dlError: false };
 
   downloadApp(e) {
     if (e && e.preventDefault) e.preventDefault();
@@ -2152,6 +2193,13 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    // Follow the device's light/dark setting while the visitor hasn't picked one here.
+    this.themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    this.onThemeMq = (e) => {
+      let saved = ''; try { saved = localStorage.getItem('pfTheme') || ''; } catch (err) { /* noop */ }
+      if (!saved) this.setTheme(e.matches ? 'dark' : 'light');
+    };
+    if (this.themeMq && this.themeMq.addEventListener) this.themeMq.addEventListener('change', this.onThemeMq);
     this.onPwSubmit = (e) => {
       if (e.target && (e.target.id === 'dl-form' || e.target.id === 'dl-form-m')) {
         e.preventDefault();
@@ -2254,6 +2302,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    if (this.themeMq && this.themeMq.removeEventListener) this.themeMq.removeEventListener('change', this.onThemeMq);
     window.removeEventListener('message', this.onMapMsg);
     window.removeEventListener('hashchange', this.onHash);
     window.removeEventListener('keydown', this.onKey);
@@ -2284,6 +2333,11 @@ class Component extends DCLogic {
     };
   }
   canView(n) { return this.state.unlocked || OPEN_PROJECTS.indexOf(n) !== -1; }
+
+  setTheme(t) {
+    document.documentElement.setAttribute('data-mantine-color-scheme', t);
+    this.setState({ theme: t });
+  }
 
   go(view) {
     return (e) => {
@@ -2335,14 +2389,22 @@ class Component extends DCLogic {
       isHome: view === 'home',
       menuOpenAttr: this.state.menuOpen ? 'true' : 'false',
       menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      themeLabel: this.state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: () => {
+        const t = this.state.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('pfTheme', t); } catch (e) { /* noop */ }
+        this.setTheme(t);
+      },
       toggleMenu: () => this.setState((st) => ({ menuOpen: !st.menuOpen })),
-      tools: TOOLS.map((t, i) => ({ ...t, expanded: this.state.tool === i ? 'true' : 'false', onClick: () => this.setState((st) => ({ tool: st.tool === i ? -1 : i })) })),
+      tools: TOOLS.map((t, i) => ({ ...t, logo: themedLogo(t, this.state.theme), expanded: this.state.tool === i ? 'true' : 'false', onClick: () => this.setState((st) => ({ tool: st.tool === i ? -1 : i })) })),
       hasToolBlurb: this.state.tool >= 0,
       toolName: this.state.tool >= 0 ? TOOLS[this.state.tool].name : '',
       toolBlurb: this.state.tool >= 0 ? TOOLS[this.state.tool].blurb : '',
       companies: COMPANIES.map((c, i) => ({
         ...c,
         expanded: this.state.company === i ? 'true' : 'false',
+        logo: themedLogo(c, this.state.theme),
+        tint: c.name === 'Epicor' ? 'true' : undefined,
         duo: c.logo2 ? 'true' : 'false',
         hasLogo2: !!c.logo2,
         logoStyle: 'display:block;width:100%;height:34px;background-image:url(\'' + c.logo + '\');background-repeat:no-repeat;background-position:center;background-size:contain;',
