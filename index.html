@@ -888,6 +888,25 @@ a:hover{color:var(--accent-hover)}
 </section>
 <sc-if value="{{ cs.hasConcept }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section car" data-car="1">
+<div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Inside the experience</span><h3 class="cs-h">Key screens</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
+<div class="car-track car-wide" role="region" aria-label="Key screens" tabindex="0" onClick="{{ openImage }}">
+<sc-for list="{{ cs.shots }}" as="s" hint-placeholder-count="6">
+<figure class="cs-fig">
+<sc-if value="{{ s.isVideo }}" hint-placeholder-val="{{ false }}">
+<div class="cs-vid">
+<video data-zoom="1" data-hover="1" src="{{ s.video }}" poster="{{ s.src }}" aria-label="{{ s.caption }}" muted loop playsinline preload="metadata"></video>
+<span class="cs-play" aria-hidden="true"><span class="cs-play-dot"></span><span class="cs-play-hover">Hover to play</span><span class="cs-play-tap">Tap to play</span></span>
+</div>
+</sc-if>
+<sc-if value="{{ s.isImage }}" hint-placeholder-val="{{ true }}">
+<img data-zoom="1" src="{{ s.src }}" loading="lazy" alt="{{ s.caption }}">
+</sc-if>
+<figcaption>{{ s.caption }}</figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+<section class="cs-section car" data-car="1">
 <div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Where it started</span><h3 class="cs-h">{{ cs.conceptTitle }}</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
 <p class="cs-body">{{ cs.conceptIntro }}</p>
 <div class="car-track car-wide" role="region" aria-label="Original concept" tabindex="0" onClick="{{ openImage }}">
@@ -1095,7 +1114,7 @@ a:hover{color:var(--accent-hover)}
 <label class="lock-label" for="dl-input">Password</label>
 <input id="dl-input" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status" data-error="{{ dlErrorAttr }}">
 <p id="dl-status" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
-<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" type="submit" variant="filled" fullWidth="{{ true }}" rightIcon="download" hint-size="100%,36px">Download games</x-import>
+<x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Button" type="submit" variant="filled" fullWidth="{{ true }}" rightIcon="download" hint-size="100%,36px">Download now</x-import>
 <p class="dl-status" style="margin:0">One ZIP file, 1.9 MB</p>
 </div>
 </form>
@@ -1104,6 +1123,7 @@ a:hover{color:var(--accent-hover)}
 </sc-if>
 
 
+<sc-if value="{{ cs.noConcept }}" hint-placeholder-val="{{ false }}">
 <section class="cs-section car" data-car="1">
 <div class="car-head"><div class="cs-sec-head"><span class="cs-kicker">Inside the experience</span><h3 class="cs-h">Key screens</h3></div><div class="car-nav"><button type="button" class="car-btn car-prev" data-car-dir="-1" aria-label="Previous slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button><button type="button" class="car-btn car-next" data-car-dir="1" aria-label="Next slides"><x-import component-from-global-scope="ElliotDashboardDesignSystem_5f3478.Icon" name="chevron-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></button></div></div>
 <div class="car-track car-wide" role="region" aria-label="Key screens" tabindex="0" onClick="{{ openImage }}">
@@ -1123,6 +1143,7 @@ a:hover{color:var(--accent-hover)}
 </sc-for>
 </div>
 </section>
+</sc-if>
 
 
 <sc-if value="{{ cs.hasPhotos }}" hint-placeholder-val="{{ false }}">
@@ -1227,7 +1248,7 @@ a:hover{color:var(--accent-hover)}
 <label class="lock-label" for="dl-input-m">Password</label>
 <input id="dl-input-m" class="lock-input" type="password" name="password" autocomplete="current-password" aria-describedby="dl-status-m" data-error="{{ dlErrorAttr }}">
 <p id="dl-status-m" class="dl-status" role="status" data-error="{{ dlErrorAttr }}">{{ dlStatus }}</p>
-<button type="submit" class="app-dl-btn dlm-go"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download games</button>
+<button type="submit" class="app-dl-btn dlm-go"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download now</button>
 </form>
 </sc-if>
 </div>
@@ -1729,7 +1750,7 @@ const CARD_ART = {
   8: { grad: 'linear-gradient(135deg,#8b6cf0 0%,#6a4fe0 50%,#3b2c8f 100%)', tagline: 'Personal project \u00b7 macOS', front: 'assets/projects/canvasnotes/01-canvas-light.jpg', back: 'assets/projects/canvasnotes/02-canvas-dark.jpg' },
 };
 const FACT_ICONS = { 'Project type': 'heart', 'Platform': 'device-desktop-analytics', 'Built with': 'color-swatch', 'Works with': 'home-2', 'Client': 'building-bank', 'Delivered through': 'briefcase', 'Event': 'map-pin', 'My role': 'pencil', 'Audience': 'users', 'Account types': 'user', 'Timeline': 'calendar' };
-const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDownload: !!(c.app || c.hasGames), dlLabel: c.app ? 'Download app' : 'Download games', hasStats: false, hasGames: false, wip: false, kicker: 'Case study' }, c, {
+const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDownload: !!(c.app || c.hasGames), dlLabel: c.app ? 'Download app' : 'Download now', hasStats: false, hasGames: false, wip: false, kicker: 'Case study' }, c, {
   hasPosts: !!(c.posts && c.posts.length),
   posts: c.posts || [],
   hasBuilt: !!c.builtOn,
@@ -1737,6 +1758,7 @@ const caseView = (c) => Object.assign({ hasApp: !!c.app, app: c.app || {}, hasDo
   infographic: c.infographic || {},
   builtKicker: 'Built on',
   hasConcept: !!c.concept,
+  noConcept: !c.concept,
   concept: c.concept || [],
   hasChallenges: !!c.challenges,
   challenges: (c.challenges || []).map((d, i) => Object.assign({ n: i + 1 }, d)),
