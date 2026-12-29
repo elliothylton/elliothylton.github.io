@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Light or dark, set before the first paint: the visitor's saved choice, otherwise their device's setting. -->
+<!-- Light or dark, set before the first paint: the visitor's saved choice, otherwise dark. -->
 <script>
 (function () {
   let t = ''; try { t = localStorage.getItem('pfTheme') || ''; } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (t !== 'light') t = 'dark';
   document.documentElement.setAttribute('data-mantine-color-scheme', t);
 })();
 </script>
@@ -2235,13 +2235,6 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    // Follow the device's light/dark setting while the visitor hasn't picked one here.
-    this.themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    this.onThemeMq = (e) => {
-      let saved = ''; try { saved = localStorage.getItem('pfTheme') || ''; } catch (err) { /* noop */ }
-      if (!saved) this.setTheme(e.matches ? 'dark' : 'light');
-    };
-    if (this.themeMq && this.themeMq.addEventListener) this.themeMq.addEventListener('change', this.onThemeMq);
     this.onPwSubmit = (e) => {
       if (e.target && (e.target.id === 'dl-form' || e.target.id === 'dl-form-m')) {
         e.preventDefault();
@@ -2357,7 +2350,6 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
-    if (this.themeMq && this.themeMq.removeEventListener) this.themeMq.removeEventListener('change', this.onThemeMq);
     window.removeEventListener('message', this.onMapMsg);
     window.removeEventListener('hashchange', this.onHash);
     window.removeEventListener('popstate', this.onPop);
