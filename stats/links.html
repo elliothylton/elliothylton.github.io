@@ -198,7 +198,7 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
           <label>Link to the posting <small>(optional)</small><input id="f-url" maxlength="1000" inputmode="url" placeholder="https://"></label>
         </div>
         <div class="make-foot">
-          <label class="tag"><span>elliothylton.github.io/?r=</span><input id="f-code" maxlength="60" spellcheck="false" autocapitalize="off" aria-label="Link ending"></label>
+          <label class="tag"><span>elliothylton.github.io/?r=</span><input id="f-code" maxlength="60" spellcheck="false" autocapitalize="off" aria-label="Link number"></label>
           <div class="acts"><button class="btn hidden" type="button" id="cancel">Cancel</button><button class="btn primary" type="submit" id="submit">Create and copy link</button></div>
         </div>
         <p id="form-err" class="formerr hidden" role="alert"></p>
@@ -287,13 +287,8 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
     try { await send(j); return true; } catch (e) { return false; }
   }
   const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
-  const COMMON = new Set('product designer design ux ui uxui experience user interface the a an of and or for in at to with remote hybrid'.split(' '));
-  function suggest(company, title) {
-    const words = slug(title).split('-').filter((w) => w && !COMMON.has(w)).slice(0, 3);
-    const base = slug([slug(company).slice(0, 30)].concat(words).join('-'));
-    return base ? free(base) : '';
-  }
-  function free(base) { const used = (c) => jobs[c] || visits[c]; if (!used(base)) return base; let n = 2; while (used(base + '-' + n)) n++; return base + '-' + n; }
+  // A random five-digit number that isn't in use, so a link says nothing about the job or how many links there are.
+  function newCode() { let c; do { c = String(10000 + crypto.getRandomValues(new Uint32Array(1))[0] % 90000); } while (jobs[c] || visits[c]); return c; }
 
   // ---- data
   async function loadAll() {
@@ -400,11 +395,11 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
   }
 
   // ---- form
-  let codeTouched = false;
   const formErr = (m) => { $('form-err').textContent = m || ''; $('form-err').classList.toggle('hidden', !m); };
-  function autoCode() { if (!codeTouched && !editing) $('f-code').value = suggest($('f-company').value, $('f-title').value); }
+  // The number waits in the box and stays put while the rest of the form is filled in.
+  function autoCode() { if (!editing && !slug($('f-code').value)) $('f-code').value = newCode(); }
   function resetForm() {
-    editing = null; codeTouched = false; $('make').reset(); formErr('');
+    editing = null; $('make').reset(); autoCode(); formErr('');
     $('f-code').readOnly = false; $('make-title').textContent = 'New link'; $('submit').textContent = 'Create and copy link'; $('cancel').classList.add('hidden');
   }
   function edit(j) {
@@ -419,8 +414,6 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
     l.appendChild(el('small', null, what + (copied ? ' and copied.' : '.') + (ok ? '' : ' It’s only on this browser for now because PostHog couldn’t be reached. An ad blocker may be blocking us.i.posthog.com. This page will try again the next time you open it.')));
     m.appendChild(l); m.appendChild(copyBtn(code)); box.appendChild(m);
   }
-  ['f-company', 'f-title'].forEach((id) => $(id).addEventListener('input', autoCode));
-  $('f-code').addEventListener('input', () => { codeTouched = !!$('f-code').value; });
   $('f-code').addEventListener('blur', () => { $('f-code').value = slug($('f-code').value); autoCode(); });
   $('cancel').addEventListener('click', resetForm);
   $('make').addEventListener('submit', async (e) => {
@@ -429,9 +422,8 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
     let url = $('f-url').value.trim(); if (url && !/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url;
     if (!company || !title) { formErr('Add the company and the job posting.'); return; }
     if (url && !safeUrl(url)) { formErr('That posting link doesn’t look right. It should start with https://'); return; }
-    const was = editing, code = was ? was.code : slug($('f-code').value) || suggest(company, title);
-    if (!code) { formErr('Type a link ending using letters or numbers.'); return; }
-    if (!was && (jobs[code] || visits[code])) { formErr('You already have a link ending in “' + code + '”. Try “' + free(code) + '”.'); return; }
+    const was = editing, code = was ? was.code : slug($('f-code').value) || newCode();
+    if (!was && (jobs[code] || visits[code])) { formErr('You already have a link ending in “' + code + '”. Try “' + newCode() + '”.'); return; }
     const copied = was ? false : await copy(SITE + code);
     resetForm(); openCode = null;
     const ok = await save({ code, company, title, url: safeUrl(url), archived: !!(was && was.archived), created: was && was.created });
@@ -470,7 +462,7 @@ h1 span,.gradtext{background:var(--grad);-webkit-background-clip:text;background
     markOwner(); $('pwgate').classList.add('hidden');
     if (!getKey() || !getPid()) { showGate(); return; }
     $('gate').classList.add('hidden'); $('app').classList.remove('hidden');
-    jobs = local(); render(); refresh();
+    jobs = local(); render(); autoCode(); refresh();
   }
   $('key-form').addEventListener('submit', (e) => {
     e.preventDefault();
